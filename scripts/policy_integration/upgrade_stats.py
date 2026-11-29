@@ -38,7 +38,7 @@ def upgrade(profile):
         wrapper='\n'.join(["$ErrorActionPreference='Stop'",
             '$env:PYTHONPATH='+ps(os.pathsep.join([str(ROOT/'src'),str(ROOT)])),
             "$env:PYTHONUTF8='1'","$env:PYTHONDONTWRITEBYTECODE='1'",
-            '& '+ps(policy['mcp_python'])+" -B -m vgar_policy.stats_open --profile (Join-Path $PSScriptRoot 'profile')",
+            '& '+ps(policy['mcp_python'])+" -B -m vgar_policy.stats_open --profile (Join-Path $PSScriptRoot "+ps(profile.name)+")",
             'exit $LASTEXITCODE',''])
         launcher=profile.parent/'Resume-Stats.ps1'
         if launcher.exists() and launcher.read_text(encoding='utf-8')!=wrapper:

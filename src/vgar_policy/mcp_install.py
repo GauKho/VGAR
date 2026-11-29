@@ -8,8 +8,10 @@ from .config import PolicyConfig, write_json
 from .install import install
 
 
-def install_mcp(template, repo, output, opencode, *, coding_model="opencode/big-pickle", selectors=("tests",)):
-    config = install(template, repo, output, opencode, coding_model=coding_model, selectors=selectors)
+def install_mcp(template, repo, output, opencode, *, coding_model="opencode/big-pickle", selectors=("tests",),
+                xdg_data=None, xdg_cache=None):
+    config = install(template, repo, output, opencode, coding_model=coding_model, selectors=selectors,
+                     xdg_data=xdg_data, xdg_cache=xdg_cache)
     policy = PolicyConfig.load(config.policy_config)
     output = Path(config.policy_config).parent
     profile = json.loads(Path(config.opencode_config).read_text(encoding="utf-8"))

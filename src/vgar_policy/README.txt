@@ -11,6 +11,9 @@ Install the policy extra into the CPU environment, and policy-inference into the
 CUDA worker environment. Both must use this same release. Create a new external
 profile with explicit local paths using:
   python -m vgar_policy.setup --help
+Use --opencode-data-home and --opencode-cache-home for writable external folders,
+or point data-home at the existing OpenCode provider-login directory. Generate
+a new profile on each machine; do not transfer machine-specific profile JSONs.
 Prepare the base using scripts/policy_integration/prepare_base_model.py --output
 <external model directory>. It downloads the public pinned snapshot, verifies
 checksums and writes verified_weights.json. Use --verify-only for a read-only,

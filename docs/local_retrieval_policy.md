@@ -75,6 +75,8 @@ $profileDirectory = 'D:\vgar-work\profiles\target-policy-01'  # must be new
 $modelDirectory = 'D:\vgar-work\models\Qwen3-1.7B'            # about 4.07 GB
 $adapterDirectory = Join-Path $vgar 'artifacts\policy\xlam-namefirst'
 $opencode = 'D:\tools\opencode\opencode.exe'                 # version 2.4.2
+$opencodeDataHome = 'D:\vgar-work\opencode-user-data'        # writable; or existing OpenCode data home
+$opencodeCacheHome = 'D:\vgar-work\opencode-cache'           # writable
 
 # 2. Install once. No venv activation is needed.
 Set-Location -LiteralPath $vgar
@@ -101,6 +103,7 @@ if ($adapterHash -ne '59172f917d199c74e9f5d064b8224dd1d2d141435615bed0deaa96540a
   --repo $repo --output $profileDirectory --opencode $opencode `
   --model-path $modelDirectory --adapter-path $adapterDirectory `
   --worker-python $py --mcp-python $py `
+  --opencode-data-home $opencodeDataHome --opencode-cache-home $opencodeCacheHome `
   --coding-model 'opencode/big-pickle' --selector tests
 if ($LASTEXITCODE -ne 0) { throw 'Policy profile setup failed' }
 
@@ -130,10 +133,24 @@ that could override this profile. OpenCode can also discover parent-directory
 configuration; preflight rejects any unexpected loaded configuration document.
 Setup creates absolute paths for this machine,
 ON/OFF OpenCode configs, launch/resume scripts and a setup receipt. It does not
-edit target source. The provider credentials remain in OpenCode's normal user
-data directory beside the supplied binary (`user-data`). Reuse the appropriate
-OpenCode installation/provider configuration; this installer does not provision
-provider accounts. `--coding-model` must be set to an available coding model.
+edit target source. `--opencode-data-home` chooses the data directory that holds
+OpenCode's provider logins; choose the existing data home to reuse them. A new
+directory starts without those saved logins, so configure the provider inside
+the launched OpenCode if needed. `--opencode-cache-home` chooses a writable cache
+directory. Both must be outside the target repository. When omitted, these flags
+retain the original portable-install defaults: `user-data` and `user-cache`
+beside the binary. For an installation in a read-only program directory, supply
+the writable paths explicitly as above. `--coding-model` must name an available
+coding model; the installer does not provision provider accounts.
+
+All paths under `D:\...` in the examples are placeholders. Source/plugin paths
+are derived from the installed checkout; adapter metadata uses the public model
+ID. The generated external profile intentionally stores absolute paths for the
+machine where setup was run. **Regenerate that profile on each recipient machine**
+rather than copying a profile/session JSON from the training machine. Keep the
+checkout, target, environment and model at their configured locations; regenerate
+the profile after moving them. This verification targets Windows PowerShell,
+not a claim that the launch scripts support every operating system.
 
 Preflight checks the pinned coding model configuration and actual four-server
 MCP connection. It sends no model request and runs no GPU inference; this alone

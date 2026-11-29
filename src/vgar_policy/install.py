@@ -32,6 +32,10 @@ def install(template: Path, repo: Path, output: Path, opencode: Path, *, coding_
     plugin = package_directory(cfg.source_root,'vgar_policy') / 'opencode_plugin'
     if not (plugin / 'package.json').is_file():
         raise ValueError('VGAR Stats plugin is missing from this source release')
+    data_home = no_links(Path(xdg_data or opencode.parent / 'user-data')).resolve()
+    cache_home = no_links(Path(xdg_cache or opencode.parent / 'user-cache')).resolve()
+    if any(path.is_relative_to(repo) for path in (data_home, cache_home)):
+        raise ValueError('OpenCode data/cache must be outside the target repository')
     output.mkdir(parents=True, exist_ok=False)
     temp = output / "runtime/tmp"
     temp.mkdir(parents=True)
@@ -53,8 +57,7 @@ def install(template: Path, repo: Path, output: Path, opencode: Path, *, coding_
         "mcp": {"timeout": {"startup": 60000, "catalog": 45000, "execution": 900000}, "servers": servers}})
     workflow = WorkflowConfig(policy_config=str(output / "policy.json"), opencode_binary=str(opencode),
         opencode_config=str(output / "opencode.json"), coding_model=coding_model,
-        xdg_data_home=str(xdg_data or opencode.parent / "user-data"),
-        xdg_cache_home=str(xdg_cache or opencode.parent / "user-cache"))
+        xdg_data_home=str(data_home), xdg_cache_home=str(cache_home))
     write_json(output / "workflow.json", workflow.model_dump())
     # Single-quote PowerShell literals correctly, including paths with apostrophes.
     def ps(value):

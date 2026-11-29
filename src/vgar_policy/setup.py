@@ -18,7 +18,7 @@ ADAPTER_SHA256='59172f917d199c74e9f5d064b8224dd1d2d141435615bed0deaa96540ab6a229
 
 def configure(*, repo, output, opencode, model_path, adapter_path, worker_python,
               coding_model, mcp_python=None, source_root=None, selectors=('tests',),
-              adapter_sha256=ADAPTER_SHA256):
+              adapter_sha256=ADAPTER_SHA256, opencode_data_home=None, opencode_cache_home=None):
     output=Path(output).resolve();model_path=Path(model_path).resolve();adapter_path=Path(adapter_path).resolve()
     if output.exists():raise FileExistsError('Choose a new external profile directory.')
     receipt=json.loads((model_path/'verified_weights.json').read_text(encoding='utf-8-sig'))
@@ -41,7 +41,8 @@ def configure(*, repo, output, opencode, model_path, adapter_path, worker_python
                                      dir=output.parent,delete=False) as handle:
         json.dump(config.model_dump(),handle);template=Path(handle.name)
     try:
-        workflow=install_mcp(template,Path(repo),output,Path(opencode),coding_model=coding_model,selectors=selectors)
+        workflow=install_mcp(template,Path(repo),output,Path(opencode),coding_model=coding_model,selectors=selectors,
+                             xdg_data=opencode_data_home,xdg_cache=opencode_cache_home)
     finally:
         template.unlink(missing_ok=True)  # This exact temporary file was created above.
     write_json(output/'setup-receipt.json',{'model_id':MODEL_ID,'model_revision':MODEL_REVISION,
@@ -58,13 +59,17 @@ def main():
     parser.add_argument('--coding-model',required=True)
     parser.add_argument('--mcp-python',type=Path)
     parser.add_argument('--source-root',type=Path)
+    parser.add_argument('--opencode-data-home',type=Path,
+                        help='Writable OpenCode data home; use the existing provider login directory when available')
+    parser.add_argument('--opencode-cache-home',type=Path,help='Writable OpenCode cache directory outside the target repo')
     parser.add_argument('--selector',action='append')
     parser.add_argument('--adapter-sha256',default=ADAPTER_SHA256)
     args=parser.parse_args()
     configure(repo=args.repo,output=args.output,opencode=args.opencode,model_path=args.model_path,
               adapter_path=args.adapter_path,worker_python=args.worker_python,coding_model=args.coding_model,
               mcp_python=args.mcp_python,source_root=args.source_root,selectors=args.selector or ('tests',),
-              adapter_sha256=args.adapter_sha256)
+              adapter_sha256=args.adapter_sha256,opencode_data_home=args.opencode_data_home,
+              opencode_cache_home=args.opencode_cache_home)
     print('Created optional policy profile:',args.output)
 
 

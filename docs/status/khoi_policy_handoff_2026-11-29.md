@@ -35,6 +35,10 @@ distribution follow-up adds checks of the real committed weights, portable
 metadata and base download/verification helper using small fixtures and no
 real network download. The updated CPU suite passed **124 tests**. Existing local
 base files were also checked with `--verify-only`, without download or inference.
+The subsequent path audit passed **128 CPU tests**, including a different source
+checkout, arbitrary profile names, apostrophes/spaces, and explicit OpenCode
+data/cache homes. Setup now exposes those writable locations; the upgrade wrapper
+uses the actual profile directory name. Generated profiles remain machine-local.
 
 - **115 Python tests passed**: policy execution/fallback, evidence, allowlists,
   quotas, cancellation, ON/OFF, cache, telemetry, setup and package layout.

@@ -242,7 +242,9 @@ Follow the [complete model setup and usage commands](docs/local_retrieval_policy
 create a CUDA environment, run `scripts/policy_integration/prepare_base_model.py`
 to download and verify the pinned base, then create a new external profile using
 the bundled adapter. The guide covers the first launch, existing local model
-files, ON/OFF, logs and statistics. It requires OpenCode 2.4.2 and a compatible
+files, caller-selected OpenCode data/cache directories, ON/OFF, logs and
+statistics. Generate the external profile separately on each machine; do not
+copy another machine's generated path configuration. It requires OpenCode 2.4.2 and a compatible
 NVIDIA GPU for local retrieval.
 
 - **ON:** three core MCPs plus `vgar-policy`; the trained local policy retrieves
