@@ -29,3 +29,7 @@ src/vgar/graph/__init__.py -text
 # Keep the current evaluated M2 scoring implementation byte-identical as well.
 src/vgar/evaluation/retrieval/compare.py -text
 src/vgar/evaluation/retrieval/scoring.py -text
+
+# Release adapter and its hash manifest must preserve exact bytes on every clone.
+artifacts/policy/xlam-namefirst/** -text
+artifacts/policy/xlam-namefirst/adapter_model.safetensors binary

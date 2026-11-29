@@ -1,0 +1,23 @@
+{
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapter_label": "xlam_namefirst_20261124",
+  "source_run": "20261124T095827643889Z",
+  "weights_numerically_unchanged": true,
+  "configuration_changes": {
+    "base_model_name_or_path": "Replaced the training machine path with the public model ID.",
+    "revision": "Pinned the same base revision used by VGAR."
+  },
+  "original_config_sha256": "9d8376f48f48a65f15699eaa102b7460bd0ec6e506db5b83a915ed90fb38c522",
+  "tokenizer_source": "Pinned base-model snapshot; the runtime uses its tokenizer.",
+  "files": {
+    "adapter_config.json": {
+      "bytes": 1007,
+      "sha256": "8ccd4e90eb4e36144efcd9bb3ce5cc8889b480aae42a1f6b3c3c86df06bf8ddc"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 6437272,
+      "sha256": "59172f917d199c74e9f5d064b8224dd1d2d141435615bed0deaa96540ab6a229"
+    }
+  }
+}

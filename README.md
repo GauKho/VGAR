@@ -231,6 +231,29 @@ equivalent configuration structure. To run without MCP, set `disabled=true` on
 the servers. Disabling only the optional policy instead retains the three core
 servers, as described in the local policy guide.
 
+### Optional local finetuned retrieval
+
+The trained xLAM name-first **LoRA adapter is included in this repository** at
+[`artifacts/policy/xlam-namefirst`](artifacts/policy/xlam-namefirst/README.md)
+(6.44 MB). Clone this branch normally; no Git LFS, separate adapter download or
+retraining is needed. The Qwen3-1.7B base model (about 4.07 GB) stays outside Git.
+
+Follow the [complete model setup and usage commands](docs/local_retrieval_policy.md#install-and-configure):
+create a CUDA environment, run `scripts/policy_integration/prepare_base_model.py`
+to download and verify the pinned base, then create a new external profile using
+the bundled adapter. The guide covers the first launch, existing local model
+files, ON/OFF, logs and statistics. It requires OpenCode 2.4.2 and a compatible
+NVIDIA GPU for local retrieval.
+
+- **ON:** three core MCPs plus `vgar-policy`; the trained local policy retrieves
+  source-backed locations and the external coding model edits/tests.
+- **OFF:** the same coding model and three core MCPs; the local policy is disabled.
+- **Stats:** `/vgarstat` or Ctrl+G in OpenCode; D toggles Details. A PowerShell
+  `vgarstat` command can monitor the same session while coding is active.
+
+Use a clean target workspace for the external profile rather than overwriting
+the project configuration created by the three-server quick start above.
+
 ### Optional: `run_pytest`
 
 `run_relevant_tests` works with the configuration above. `run_pytest` (one pytest selector) is stricter: also give `vgar-execution` `VGAR_LEASE_ROOT=$repo` and the selectors it may run as a JSON list, for example `-e 'VGAR_ALLOWED_SELECTORS=["tests"]'`. Without them every call answers `ROOT_NOT_LEASED` or `SELECTOR_REJECTED`.

@@ -58,6 +58,9 @@ node_modules/
 /tore -- README.md pyproject.toml
 .workspaces/
 
+# Base model downloads stay external; only the selected small LoRA is versioned.
+/artifacts/policy/base-model/
+
 # Keep the saved SWE-bench ablation outputs in this handoff branch.
 !/results/
 /results/*

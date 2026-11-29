@@ -3,6 +3,8 @@
   "model_id": "Qwen/Qwen3-1.7B",
   "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
   "adapter_label": "xlam_namefirst_20261124",
+  "adapter_directory_in_checkout": "artifacts/policy/xlam-namefirst",
+  "base_model_inventory": "configs/policy/base-model-files.json",
   "adapter_sha256": "59172f917d199c74e9f5d064b8224dd1d2d141435615bed0deaa96540ab6a229",
   "policy_profile": "xlam-tools-v1",
   "max_calls": 6,

@@ -3,13 +3,19 @@ OPTIONAL VGAR LOCAL RETRIEVAL POLICY
 The existing Graph, Repository and Execution MCPs remain unchanged. ON adds
 vgar-policy.retrieve_code and delegates retrieval to Qwen3-1.7B with the selected
 xLAM name-first adapter. The coding model still edits and tests. OFF removes only
-the optional service and its instruction. Weights are not included in this package.
+the optional service and its instruction. The source checkout includes the trained
+6.44 MB adapter in artifacts/policy/xlam-namefirst. Base weights are external;
+Python wheels do not embed either weight set.
 
 Install the policy extra into the CPU environment, and policy-inference into the
 CUDA worker environment. Both must use this same release. Create a new external
 profile with explicit local paths using:
   python -m vgar_policy.setup --help
-The base cache must contain its original verified_weights.json receipt. The
+Prepare the base using scripts/policy_integration/prepare_base_model.py --output
+<external model directory>. It downloads the public pinned snapshot, verifies
+checksums and writes verified_weights.json. Use --verify-only for a read-only,
+offline check. This helper is explicit; setup/starting MCP never downloads weights.
+Pass <checkout>/artifacts/policy/xlam-namefirst as --adapter-path. The
 selected adapter SHA256 is checked before installation. Nothing is downloaded or
 loaded by setup. See docs/local_retrieval_policy.md in the source checkout for
 full installation instructions, exact pins, budgets and known limitations.

@@ -27,32 +27,102 @@ accuracy or successful repair.
 | Request / native tool timeout | 240 s / 45 s |
 | Decoding | Greedy; thinking disabled; seed 41 |
 
-The package contains no weights. The local model directory needs the original
-`verified_weights.json` receipt; the worker verifies its listed file hashes.
-Setup checks the receipt identity and adapter SHA without loading weights.
-Setup does not download, copy or train a model.
+The source repository includes the selected **6,437,272-byte LoRA adapter** in
+[`artifacts/policy/xlam-namefirst`](../artifacts/policy/xlam-namefirst/README.md).
+A normal Git clone retrieves it; Git LFS and a separate adapter download are not
+required. Its weight bytes match the selected training output exactly. The
+adapter config replaces the training machine's path with the public model ID
+and pinned revision; its LoRA settings are unchanged.
+
+The approximately **4.07 GB base model** is downloaded separately, outside the
+checkout. The helper below downloads only the seven pinned model/tokenizer files,
+checks their sizes/SHA256, then writes `verified_weights.json`. The worker checks
+that receipt's file hashes again before inference. The installable Python wheel
+does not embed weights; a wheel-only deployment must copy this adapter directory
+from the source release and pass its path explicitly. No training is needed to use it.
 
 ## Install and configure
+
+Clone a branch/release that contains the adapter. For this prepared development
+branch, **after it has been published**:
+
+```powershell
+git clone --branch khoi/integrate-policy-20261129 https://github.com/GauKho/VGAR.git 'D:\path\to\VGAR'
+```
 
 Use Python 3.11 or 3.12, OpenCode **2.4.2**, and a CUDA-compatible environment
 for inference. The tested worker versions are torch 2.9.1+cu128, transformers
 4.57.6, peft 0.18.0, bitsandbytes 0.48.2 and accelerate 1.12.0. CPU MCP and GPU
 worker interpreters may be separate; install the same checkout into both.
 Choose the torch CUDA wheel appropriate for the machine before installing
-`policy-inference`. Existing compatible environments can be reused.
+`policy-inference`. Existing compatible environments can be reused. The worker
+requires CUDA and checks for at least 4.5 GiB of free GPU memory before loading.
+That startup check does not guarantee that every request will fit in GPU memory.
+
+The following uses one Python environment for MCP and inference. CPU MCP and GPU
+worker environments can also be separate, as long as both install this same
+checkout. Set the paths for the recipient machine; none refer to the training
+machine. Use a clean target workspace without a project OpenCode config rather
+than overwriting an existing core-only setup.
 
 ```powershell
-# In this checkout; replace every path in angle brackets.
-& '<CPU Python>' -m pip install -e '.[policy]'
-& '<GPU Python>' -m pip install -e '.[policy-inference]'
-& '<CPU Python>' -m vgar_policy.setup `
-  --repo '<absolute path to clean target repo>' `
-  --output '<new absolute external profile directory>' `
-  --opencode '<absolute path to opencode.exe>' `
-  --model-path '<local Qwen cache>' --adapter-path '<local adapter directory>' `
-  --worker-python '<GPU Python>' --mcp-python '<CPU Python>' `
+# 1. Change these paths. The profile and base model must be outside the target.
+$ErrorActionPreference = 'Stop'
+$vgar = 'D:\path\to\VGAR'                 # checkout of this branch
+$py = "$vgar\.venv-policy\Scripts\python.exe"
+$repo = 'D:\work\target-clean'             # repository the coding agent edits
+$profileDirectory = 'D:\vgar-work\profiles\target-policy-01'  # must be new
+$modelDirectory = 'D:\vgar-work\models\Qwen3-1.7B'            # about 4.07 GB
+$adapterDirectory = Join-Path $vgar 'artifacts\policy\xlam-namefirst'
+$opencode = 'D:\tools\opencode\opencode.exe'                 # version 2.4.2
+
+# 2. Install once. No venv activation is needed.
+Set-Location -LiteralPath $vgar
+py -3.11 -m venv .venv-policy
+# Install the appropriate CUDA-enabled torch 2.9.1 wheel first.
+# Tested CUDA 12.8 example (requires a compatible NVIDIA driver):
+& $py -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+if ($LASTEXITCODE -ne 0) { throw 'CUDA torch installation failed' }
+& $py -m pip install -e '.[policy-inference]'
+if ($LASTEXITCODE -ne 0) { throw 'VGAR policy dependency installation failed' }
+
+# 3. Download/verify the public pinned base; never loads a model or starts CUDA.
+& $py scripts\policy_integration\prepare_base_model.py --output $modelDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Base-model preparation failed' }
+
+# 4. Confirm the bundled trained adapter is present and has the expected hash.
+$adapterHash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $adapterDirectory 'adapter_model.safetensors')).Hash.ToLowerInvariant()
+if ($adapterHash -ne '59172f917d199c74e9f5d064b8224dd1d2d141435615bed0deaa96540ab6a229') {
+  throw 'Bundled adapter is missing or differs from the selected training run'
+}
+
+# 5. Create a new external profile. This step performs no inference or download.
+& $py -m vgar_policy.setup `
+  --repo $repo --output $profileDirectory --opencode $opencode `
+  --model-path $modelDirectory --adapter-path $adapterDirectory `
+  --worker-python $py --mcp-python $py `
   --coding-model 'opencode/big-pickle' --selector tests
+if ($LASTEXITCODE -ne 0) { throw 'Policy profile setup failed' }
+
+# 6. Connect four MCP servers without sending a coding/model prompt.
+& $py -m vgar_policy.preflight --config (Join-Path $profileDirectory 'workflow.json') --policy-mcp
+if ($LASTEXITCODE -ne 0) { throw 'MCP preflight failed' }
+
+# 7. Open OpenCode; then type the task normally.
+& (Join-Path $profileDirectory 'start.ps1') -Mode on
+# On a separate fresh comparison workspace/profile: start.ps1 -Mode off.
 ```
+
+The base is a public Hugging Face snapshot; the helper requires no API key and
+does not call a judge or coding model. Run it again to reuse valid files and
+download only missing/mismatched files. Use `--verify-only` for checksums without
+network access or writes. If internet is unavailable, copy the same seven base
+files from a prepared machine, then run the helper normally: valid files are
+reused and only the local verification receipt is written. The base inventory is
+[`configs/policy/base-model-files.json`](../configs/policy/base-model-files.json).
+
+The selected adapter already exists in the clone; do not substitute another
+Qwen size or adapter run while keeping this profile's hash pin.
 
 The output must not already exist and must be outside the target repository.
 The target must have no project `opencode.json`, `opencode.jsonc` or `.opencode`
@@ -65,12 +135,6 @@ data directory beside the supplied binary (`user-data`). Reuse the appropriate
 OpenCode installation/provider configuration; this installer does not provision
 provider accounts. `--coding-model` must be set to an available coding model.
 
-```powershell
-& '<CPU Python>' -m vgar_policy.preflight --config '<profile>/workflow.json' --policy-mcp
-& '<profile>/start.ps1' -Mode on
-# Type the task in OpenCode. Optional: -IssueFile '<absolute issue text file>'.
-```
-
 Preflight checks the pinned coding model configuration and actual four-server
 MCP connection. It sends no model request and runs no GPU inference; this alone
 does not establish retrieval quality.
@@ -82,6 +146,13 @@ MCP servers and the same coding model; it omits policy instructions and never
 loads local weights. Compare ON/OFF using separate workspaces at the same source
 commit, issue, coding model and tests. Reusing a repaired repo invalidates the
 comparison. This package does not add a new benchmark or change old results.
+
+To run OFF from the same installed profile, start a separate session with
+`& (Join-Path $profileDirectory 'start.ps1') -Mode off`. OFF retains the three
+original MCPs and coding model, without a local-policy worker. Optional
+`-IssueFile '<absolute issue text file>'` prefills a task in either mode. Reopen
+an existing session with `& (Join-Path $profileDirectory 'resume.ps1')` rather
+than starting a new run.
 
 The worker starts only when retrieval is requested. Repeated identical requests
 within the service session reuse the cache while revalidating source evidence.
