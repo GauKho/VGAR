@@ -21,6 +21,7 @@ Scope and source of truth: the project proposal (*VGAR-MCP: Verified Graph-Augme
 
 - [Optional local retrieval policy and live stats](docs/local_retrieval_policy.md)
 - [Quick start](#quick-start)
+- [OpenCode quick start (Windows)](#opencode)
 - [Installation](#installation)
 - [Attach the servers to a coding agent](#attach-the-servers-to-a-coding-agent)
 - [Working session](#working-session-proposal-1011)
@@ -36,6 +37,9 @@ Scope and source of truth: the project proposal (*VGAR-MCP: Verified Graph-Augme
 - [Security](#security)
 
 ## Quick start
+
+For Windows with OpenCode, use the complete [OpenCode quick start](#opencode).
+The commands in this section use Claude Code.
 
 Install once, then attach the three servers to each repository you work on. Each configuration serves one repository only (proposal §10.5, path jail: "chỉ truy cập repo được allowlist").
 
@@ -67,7 +71,7 @@ claude mcp list                       # the three servers show "Connected"
 claude
 ```
 
-For OpenCode, see [OpenCode](#opencode). A first prompt can be:
+For the complete Windows PowerShell setup with SCIP/LSP, see [OpenCode quick start](#opencode). A first prompt can be:
 
 ```text
 Build the code graph of this repository, then find where the checkout total is computed
@@ -92,6 +96,8 @@ pip install -e ".[dev,history,code-graph]"
 | `history` | dulwich | commit history (layer 4), `get_related_context` with history |
 | `code-graph` | networkx | `G_code` helpers |
 | `plot` | matplotlib | optional plots in evaluation scripts |
+| `policy` | jsonschema | optional local retrieval MCP and profile setup |
+| `policy-inference` | pinned local model libraries | CUDA worker for the optional retrieval policy; see its separate guide |
 
 Optional graph backends need Docker: JARVIS (`--enable-jarvis`) and Joern (`--joern`), see [Build a graph ahead of time](#build-a-graph-ahead-of-time).
 
@@ -111,15 +117,67 @@ Replace every `<ABSOLUTE ...>` placeholder. The database file may not exist yet.
 
 ### OpenCode
 
-Run in the root of the repository (`opencode.json` is written there), with `$py`, `$repo` and `$data` set as in the [Quick start](#quick-start):
+Windows PowerShell quick start for the **three core MCP servers**, using CineHub
+as an example. Replace the paths in step 0. `$repo` is the project root containing
+`pyproject.toml`, **not** its nested `cinehub` package. Install Node.js/npm and
+OpenCode first; the runtime installers need `node` and `npm.cmd` on `PATH`.
+The commands below configure SCIP with LSP fallback explicitly.
+
+For the optional fourth MCP, model setup and `/vgarstat`, use the separate
+[local retrieval policy guide](docs/local_retrieval_policy.md). Its launcher uses
+an external profile instead of the project `opencode.json` created here.
 
 ```powershell
-New-Item -ItemType Directory -Force $data | Out-Null
+# 0. Paths: change these for your machine.
+$ErrorActionPreference = 'Stop'
+$vgar = "D:\kltn\vgar_mcp_mvp_demo"       # this VGAR checkout
+$py   = "$vgar\.venv\Scripts\python.exe"
+$node = "C:\Program Files\nodejs\node.exe"
+$scip = "$vgar\artifacts\m1\w7-w8\scip-runtime\node_modules\@sourcegraph\scip-python\index.js"
+$lsp  = "$vgar\artifacts\m1\w5-w6\lsp-runtime\node_modules\pyright\langserver.index.js"
+$repo = "D:\kltn\cinehub_workspace_main_clean"  # project root, not ...\cinehub
+$dataRoot = "D:\kltn\vgar-work\data\cinehub"   # outside the target repository
+
+# 1. Install VGAR once; reuse an existing prepared environment.
+Set-Location -LiteralPath $vgar
+if (-not (Test-Path -LiteralPath $py)) { python -m venv .venv }
+& $py -m pip install -e ".[dev,history,code-graph]"
+
+# 2. Install pinned SCIP/LSP runtimes once; skip files already present.
+if (-not (Test-Path -LiteralPath $scip)) {
+  powershell -ExecutionPolicy Bypass -File scripts\install_scip_runtime.ps1
+}
+if (-not (Test-Path -LiteralPath $lsp)) {
+  powershell -ExecutionPolicy Bypass -File scripts\install_lsp_runtime.ps1
+}
+Test-Path -LiteralPath $node, $scip, $lsp, "$vgar\scripts\scip_windows_compat.cjs"
+# All four results must be True before continuing.
+
+# 3. Prepare Git once. Existing repositories keep their history and changes.
+Set-Location -LiteralPath $repo
+$newRepository = -not (Test-Path -LiteralPath (Join-Path $repo '.git'))
+if ($newRepository) { git init }
+git config --local core.autocrlf false
+$exclude = git rev-parse --git-path info/exclude
+Add-Content -LiteralPath $exclude -Value @('opencode.json', 'opencode.jsonc', '__pycache__/', '.pytest_cache/')
+if ($newRepository) {
+  git add -A
+  git commit -m "CineHub base"
+}
+git status --short
+
+# 4. Use a new data directory for each run; retain earlier graphs and logs.
+$data = Join-Path $dataRoot (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+New-Item -ItemType Directory -Path $data | Out-Null
+
+# 5. Add the three servers; these commands write $repo\opencode.json.
+Set-Location -LiteralPath $repo
 
 opencode.cmd mcp add vgar-graph `
   --env PYTHONUTF8=1 --env VGAR_GRAPH_BACKEND=sqlite `
   --env VGAR_REPOSITORY_ROOT=$repo --env VGAR_GRAPH_DATABASE=$data\graph.db `
   --env VGAR_MCP_AUDIT_LOG=$data\graph.jsonl `
+  --env "VGAR_NODE=$node" --env VGAR_SCIP_ENTRY=$scip --env VGAR_LSP_ENTRY=$lsp `
   -- $py -m vgar.mcp.servers.graph_server
 
 opencode.cmd mcp add vgar-execution `
@@ -133,16 +191,45 @@ opencode.cmd mcp add vgar-repository `
   --env VGAR_MCP_AUDIT_LOG=$data\repository.jsonl `
   -- $py -m vgar.mcp.servers.repository_server
 
-opencode.cmd mcp list
+# 6. Reapply these settings AFTER every mcp add (it replaces server fields).
+$f = Join-Path $repo 'opencode.json'
+$cfg = Get-Content -LiteralPath $f -Raw | ConvertFrom-Json
+foreach ($name in 'vgar-graph', 'vgar-execution', 'vgar-repository') {
+  $server = $cfg.mcp.servers.$name
+  $server | Add-Member -NotePropertyName codemode -NotePropertyValue $false -Force
+  $server | Add-Member -NotePropertyName protocol -NotePropertyValue '2026-07-28' -Force
+}
+if (-not $cfg.mcp.timeout) {
+  $cfg.mcp | Add-Member -NotePropertyName timeout -NotePropertyValue ([pscustomobject]@{}) -Force
+}
+$cfg.mcp.timeout | Add-Member -NotePropertyName execution -NotePropertyValue 900000 -Force
+[IO.File]::WriteAllText($f, ($cfg | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding($false)))
+
+# 7. Verify configuration, then open OpenCode in the target repository.
+$cfg.mcp.servers.'vgar-graph'.environment  # includes VGAR_NODE, VGAR_SCIP_ENTRY, VGAR_LSP_ENTRY
+opencode.cmd mcp list                    # all three servers should be connected
+opencode.cmd
 ```
 
-Call `opencode.cmd`, not `opencode`: under Windows PowerShell 5.1 the npm shim `opencode.ps1` drops the `--`, and OpenCode prints its help instead of adding the server. Running `mcp add` again replaces the server, including fields you edited by hand.
+Use `opencode.cmd` for the npm installation: under Windows PowerShell 5.1 its
+`opencode.ps1` shim can drop `--`. If using the standalone distribution, substitute
+the absolute path to `opencode.exe` (with PowerShell's `&` call operator).
+Running `mcp add` again replaces server fields; repeat step 6 afterwards.
 
-Then edit `opencode.json` as in [`opencode.example.jsonc`](configs/mcp_server/opencode.example.jsonc):
+`codemode=false` exposes the tools directly instead of through generated
+JavaScript. `protocol=2026-07-28` pins the MCP protocol, and the execution timeout
+allows up to 900 seconds for a first graph build. Other timeout fields are retained.
 
-- add `"codemode": false` to each server. With Code Mode on (OpenCode's default) the model calls tools from generated JavaScript and must write `tools["vgar-graph"]`; it often guesses `tools.vgar_graph` and gets `Unknown tool`. Turned off, the tools are exposed directly and tool calls can be counted;
-- add `"timeout": { "execution": 900000 }` under `"mcp"`, long enough for a first build;
-- for a run without MCP, set `"disabled": true` on the servers.
+`core.autocrlf=false` keeps Git from automatically converting line endings during
+new Git operations. It does not repair existing byte differences or guarantee that
+`SOURCE_DIFFERS_FROM_SNAPSHOT` cannot occur. Do not normalize or recommit an existing
+repository just to follow this setup. Step 4 retains prior run data; do not delete
+a data directory while a server is using it.
+
+See [`opencode.example.jsonc`](configs/mcp_server/opencode.example.jsonc) for the
+equivalent configuration structure. To run without MCP, set `disabled=true` on
+the servers. Disabling only the optional policy instead retains the three core
+servers, as described in the local policy guide.
 
 ### Optional: `run_pytest`
 
@@ -161,8 +248,8 @@ Then edit `opencode.json` as in [`opencode.example.jsonc`](configs/mcp_server/op
 | `VGAR_GRAPH_BUILD_TIMEOUT_SECONDS` | graph | limit for one build or update (default 900) |
 | `VGAR_MCP_LOG_LEVEL` | all | `WARNING` (default), `INFO`, `DEBUG`; logs go to stderr |
 | `VGAR_MCP_METRICS_LOG` | all | per-call metrics JSONL (default `<audit log name>.metrics.jsonl` next to the audit log) |
-| `VGAR_SCIP_ENTRY`, `VGAR_LSP_ENTRY` | graph | absolute path of scip-python `index.js` / pyright `langserver.index.js`; default: the pinned runtime when installed (see below) |
-| `VGAR_SCIP=off`, `VGAR_LSP=off` | graph | keep that resolver off |
+| `VGAR_NODE` | graph | absolute Node.js executable; otherwise `node` must be on the server's `PATH` |
+| `VGAR_SCIP_ENTRY`, `VGAR_LSP_ENTRY` | graph | absolute path of scip-python `index.js` / pyright `langserver.index.js`; explicitly enable the corresponding resolver |
 
 ### Symbol resolvers (proposal §5.4)
 
@@ -173,7 +260,13 @@ powershell -ExecutionPolicy Bypass -File scripts/install_scip_runtime.ps1
 powershell -ExecutionPolicy Bypass -File scripts/install_lsp_runtime.ps1
 ```
 
-The graph server then resolves calls with SCIP; LSP runs only when SCIP fails; when neither runs, the built-in static resolver is used. `layers` in the result of `build_or_update_graph` says which one ran and why the others did not. Their run folders go to `scip-runs/` and `lsp-runs/` next to `VGAR_GRAPH_DATABASE` (the 3 newest are kept). With a resolver on, every build is a full build.
+Pass the installed entry paths through `VGAR_SCIP_ENTRY` and `VGAR_LSP_ENTRY`, as
+in the OpenCode setup above; installing the files alone does not enable a served
+resolver. With both configured, SCIP runs first and LSP is a fallback. When
+neither runs, the built-in static resolver is used. `layers` in the result of
+`build_or_update_graph` says which one ran and why the others did not. Their run
+folders go to `scip-runs/` and `lsp-runs/` next to `VGAR_GRAPH_DATABASE` (the 3 newest
+are kept). With a resolver on, every build is a full build.
 
 ## Working session (proposal §10–§11)
 
