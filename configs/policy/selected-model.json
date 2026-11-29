@@ -1,0 +1,17 @@
+{
+  "purpose": "Reference pins for vgar_policy.setup; not a runtime PolicyConfig",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "adapter_label": "xlam_namefirst_20261124",
+  "adapter_sha256": "59172f917d199c74e9f5d064b8224dd1d2d141435615bed0deaa96540ab6a229",
+  "policy_profile": "xlam-tools-v1",
+  "max_calls": 6,
+  "max_turns": 8,
+  "context_tokens": 3072,
+  "max_new_tokens": 192,
+  "choice_candidates": 16,
+  "observation_bytes": 4000,
+  "max_seconds": 240,
+  "tool_timeout": 45,
+  "seed": 41
+}

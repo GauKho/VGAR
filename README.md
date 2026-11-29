@@ -19,6 +19,7 @@ Scope and source of truth: the project proposal (*VGAR-MCP: Verified Graph-Augme
 
 ## Contents
 
+- [Optional local retrieval policy and live stats](docs/local_retrieval_policy.md)
 - [Quick start](#quick-start)
 - [Installation](#installation)
 - [Attach the servers to a coding agent](#attach-the-servers-to-a-coding-agent)
