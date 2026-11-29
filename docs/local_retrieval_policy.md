@@ -43,11 +43,10 @@ from the source release and pass its path explicitly. No training is needed to u
 
 ## Install and configure
 
-Clone a branch/release that contains the adapter. For this prepared development
-branch, **after it has been published**:
+Clone the development branch containing the adapter:
 
 ```powershell
-git clone --branch khoi/integrate-policy-20261129 https://github.com/GauKho/VGAR.git 'D:\path\to\VGAR'
+git clone --branch finetune-dev-20261129 https://github.com/GauKho/VGAR.git 'D:\path\to\VGAR'
 ```
 
 Use Python 3.11 or 3.12, OpenCode **2.4.2**, and a CUDA-compatible environment

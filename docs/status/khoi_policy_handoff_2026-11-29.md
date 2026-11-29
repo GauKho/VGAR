@@ -1,7 +1,7 @@
 # Optional retrieval MCP and live stats handoff
 
 Base: `VGAR-MCP` at `1648fec2fc95eef19f8289cf0c43d412afcd48e5`.
-Development branch: `khoi/integrate-policy-20261129`.
+Development branch: `finetune-dev-20261129`.
 
 The change packages Khôi's existing local retrieval integration in `vgar_policy`
 and adds its installer/configuration reference, runtime tests and English live
@@ -9,7 +9,8 @@ statistics. Core code in `src/vgar` is unchanged. The selected 6.44 MB LoRA adap
 is now included at `artifacts/policy/xlam-namefirst`, with a checksum manifest and
 portable config. Base weights, datasets, session databases and old result logs
 are not added. Saved team ablation results retain their
-existing content. This is a local handoff branch; no GitHub push was performed.
+existing content. The extension has its own development branch; the official
+team checkout is kept separate.
 
 Use [the installation and operation guide](../local_retrieval_policy.md) for
 explicit paths and ON/OFF behavior. Reference model pins and inference limits
