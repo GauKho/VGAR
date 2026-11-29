@@ -27,7 +27,6 @@ Scope and source of truth: the project proposal (*VGAR-MCP: Verified Graph-Augme
 - [Working session](#working-session-proposal-1011)
 - [Token usage and latency](#token-usage-and-latency)
 - [Troubleshooting](#troubleshooting)
-- [Build a graph ahead of time](#build-a-graph-ahead-of-time)
 - [Tools, resources and prompt](#tools-resources-and-prompt)
 - [Logging and debugging](#logging-and-debugging)
 - [Layers](#layers)
@@ -99,7 +98,7 @@ pip install -e ".[dev,history,code-graph]"
 | `policy` | jsonschema | optional local retrieval MCP and profile setup |
 | `policy-inference` | pinned local model libraries | CUDA worker for the optional retrieval policy; see its separate guide |
 
-Optional graph backends need Docker: JARVIS (`--enable-jarvis`) and Joern (`--joern`), see [Build a graph ahead of time](#build-a-graph-ahead-of-time).
+Optional graph backends JARVIS (`--enable-jarvis`) and Joern (`--joern`) require Docker.
 
 ## Attach the servers to a coding agent
 
@@ -347,22 +346,6 @@ This prints totals and writes `mcp_metrics.md` / `mcp_metrics.json` (calls, erro
 | `ROOT_NOT_LEASED` / `SELECTOR_REJECTED` from `run_pytest` | See [Optional: `run_pytest`](#optional-run_pytest), or use `run_relevant_tests` |
 
 MCP Inspector, host log locations and more errors: [`docs/mcp_server/debugging.md`](docs/mcp_server/debugging.md).
-
-## Build a graph ahead of time
-
-Useful for evaluation runs (one graph per SWE-bench task at `base_commit`), or so the read tools answer before the agent's first build. It does not shorten the agent's first `build_or_update_graph` call: the incremental cache lives in the server process, so that call is still a full build (on a large repository, let it run past one `TIMEOUT` and call again, or raise the timeouts). Later calls are incremental.
-
-```powershell
-python -m vgar.cli index <repo> --db D:/graphs/<repo>.db      # static graph; prints "<n> nodes -> <db>"
-python -m vgar.cli doctor                                     # print the resolved settings
-```
-
-With JARVIS, Joern or a SCIP/LSP resolver, build the graph JSON with all options, then load it:
-
-```powershell
-python scripts/build_graph.py <repo> graph.json --repo-key <key> --revision <sha> --enable-jarvis --joern
-python scripts/load_graph_fixture.py graph.json D:/graphs/<repo>.db
-```
 
 ## Tools, resources and prompt
 
