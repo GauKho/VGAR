@@ -120,7 +120,10 @@ Windows PowerShell quick start for the **three core MCP servers**, using CineHub
 as an example. Replace the paths in step 0. `$repo` is the project root containing
 `pyproject.toml`, **not** its nested `cinehub` package. Install Node.js/npm and
 OpenCode first; the runtime installers need `node` and `npm.cmd` on `PATH`.
-The commands below configure SCIP with LSP fallback explicitly.
+The commands below configure SCIP with LSP fallback explicitly, plus the optional
+tree-sitter-graph (TSG) layer: a `tree-sitter-graph` 0.12 CLI and a `TREE_SITTER_DIR`
+holding `config.json` and the compiled tree-sitter-python v0.23.6 grammar (`lib\python.dll`).
+Drop the two `VGAR_TSG_*` settings to run without TSG.
 
 For the optional fourth MCP, model setup and `/vgarstat`, use the separate
 [local retrieval policy guide](docs/local_retrieval_policy.md). Its launcher uses
@@ -134,6 +137,8 @@ $py   = "$vgar\.venv\Scripts\python.exe"
 $node = "C:\Program Files\nodejs\node.exe"
 $scip = "$vgar\artifacts\m1\w7-w8\scip-runtime\node_modules\@sourcegraph\scip-python\index.js"
 $lsp  = "$vgar\artifacts\m1\w5-w6\lsp-runtime\node_modules\pyright\langserver.index.js"
+$tsg    = "D:\tools\tsg\bin\tree-sitter-graph.exe"   # TSG: CLI 0.12
+$tsgDir = "D:\tools\tsg\tsdir"                       # TSG: config.json + lib\python.dll (grammar v0.23.6)
 $repo = "D:\kltn\cinehub_workspace_main_clean"  # project root, not ...\cinehub
 $dataRoot = "D:\kltn\vgar-work\data\cinehub"   # outside the target repository
 
@@ -149,8 +154,9 @@ if (-not (Test-Path -LiteralPath $scip)) {
 if (-not (Test-Path -LiteralPath $lsp)) {
   powershell -ExecutionPolicy Bypass -File scripts\install_lsp_runtime.ps1
 }
-Test-Path -LiteralPath $node, $scip, $lsp, "$vgar\scripts\scip_windows_compat.cjs"
-# All four results must be True before continuing.
+Test-Path -LiteralPath $node, $scip, $lsp, "$vgar\scripts\scip_windows_compat.cjs", `
+  $tsg, "$tsgDir\config.json", "$tsgDir\lib\python.dll"   # TSG: last three
+# All seven results must be True before continuing.
 
 # 3. Prepare Git once. Existing repositories keep their history and changes.
 Set-Location -LiteralPath $repo
@@ -177,6 +183,8 @@ opencode.cmd mcp add vgar-graph `
   --env VGAR_REPOSITORY_ROOT=$repo --env VGAR_GRAPH_DATABASE=$data\graph.db `
   --env VGAR_MCP_AUDIT_LOG=$data\graph.jsonl `
   --env "VGAR_NODE=$node" --env VGAR_SCIP_ENTRY=$scip --env VGAR_LSP_ENTRY=$lsp `
+  --env VGAR_TSG_EXECUTABLE=$tsg --env VGAR_TSG_TREE_SITTER_DIR=$tsgDir `
+  --env VGAR_RETRIEVAL_VARIABLE_REFERENCES=1 --env VGAR_IMPACT_FOLLOW_VARIABLE_READERS=1 `
   -- $py -m vgar.mcp.servers.graph_server
 
 opencode.cmd mcp add vgar-execution `
@@ -205,8 +213,8 @@ $cfg.mcp.timeout | Add-Member -NotePropertyName execution -NotePropertyValue 900
 [IO.File]::WriteAllText($f, ($cfg | ConvertTo-Json -Depth 50), (New-Object Text.UTF8Encoding($false)))
 
 # 7. Verify configuration, then open OpenCode in the target repository.
-$cfg.mcp.servers.'vgar-graph'.environment  # includes VGAR_NODE, VGAR_SCIP_ENTRY, VGAR_LSP_ENTRY
-opencode.cmd mcp list                    # all three servers should be connected
+$cfg.mcp.servers.'vgar-graph'.environment  # VGAR_NODE, VGAR_SCIP_ENTRY, VGAR_LSP_ENTRY, VGAR_TSG_*, the two flags
+opencode.cmd mcp list                      # all three servers should be connected
 opencode.cmd
 ```
 
@@ -214,6 +222,15 @@ Use `opencode.cmd` for the npm installation: under Windows PowerShell 5.1 its
 `opencode.ps1` shim can drop `--`. If using the standalone distribution, substitute
 the absolute path to `opencode.exe` (with PowerShell's `&` call operator).
 Running `mcp add` again replaces server fields; repeat step 6 afterwards.
+Paste the steps one block at a time: a lost line after a trailing backtick joins the
+next command (for example `git status --short`) onto `opencode.cmd mcp add`. Do not rerun
+step 4 alone, or the servers added earlier and later point at different data folders.
+With TSG configured, the `layers` part of a `build_or_update_graph` result shows
+`tsg` with `status: ready`; `fallback` gives the reason. The `VGAR_TSG_*` paths must be absolute.
+TSG facts reach the agent's tools only through the two opt-in settings on `vgar-graph` (step 5 sets both;
+remove them for a run without): `VGAR_RETRIEVAL_VARIABLE_REFERENCES=1` lets `get_related_context` follow variables an anchor reads or
+writes (Field / GlobalVariable) and their other readers; `--env VGAR_IMPACT_FOLLOW_VARIABLE_READERS=1`
+lets `analyze_patch_impact` report the functions reading a changed variable. Both are off by default.
 
 `codemode=false` exposes the tools directly instead of through generated
 JavaScript. `protocol=2026-07-28` pins the MCP protocol, and the execution timeout
