@@ -135,6 +135,16 @@ def test_host_can_set_the_candidate_limit_of_related_context(server, monkeypatch
     assert payload["diagnostics"]["config"]["max_candidates"] == 7
 
 
+def test_host_can_turn_on_variable_references_in_related_context(server, monkeypatch):
+    document, audit = server
+    monkeypatch.delenv("VGAR_RETRIEVAL_MAX_CANDIDATES", raising=False)
+    for value, expected in (("1", True), ("", False)):
+        monkeypatch.setenv("VGAR_RETRIEVAL_VARIABLE_REFERENCES", value)
+        assert _related(document)["status"] == "PASS"
+        payload = [json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()][-1]["payload"]
+        assert payload["diagnostics"]["config"].get("use_variable_references", False) is expected
+
+
 def test_without_the_host_setting_related_context_keeps_the_default_limit(server, monkeypatch):
     from vgar.graph.retrieval import RESOURCE_LIMIT_CANDIDATES
     document, audit = server

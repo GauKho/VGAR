@@ -262,7 +262,11 @@ def get_related_context(anchor_ids: list[str], graph_version: str, task_id: str,
     def call():
         legacy_binding(graph_version=graph_version, task_id=task_id)
         limit = os.getenv("VGAR_RETRIEVAL_MAX_CANDIDATES", "").strip()   # host setting (§10.5 resource limit)
-        config = RetrievalConfig(max_candidates=int(limit)) if limit else None
+        settings: dict[str, Any] = {"max_candidates": int(limit)} if limit else {}
+        # Host opt-in (spec 2026-11-15 §4): follow tree-sitter-graph reader edges (variables and their readers).
+        if os.getenv("VGAR_RETRIEVAL_VARIABLE_REFERENCES", "").strip().lower() in {"1", "true", "yes", "on"}:
+            settings["use_variable_references"] = True
+        config = RetrievalConfig(**settings) if settings else None
         data = graph_service.get_related_context(anchor_ids, effective, graph_version=graph_version,
                                                  task_id=task_id, issue_text=issue_text, failing_tests=failing_tests,
                                                  config=config)
