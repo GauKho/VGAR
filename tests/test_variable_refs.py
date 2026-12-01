@@ -61,6 +61,72 @@ def test_imported_name_is_marked_imported():
     assert set(variable_accesses(OTHER.encode())) == {_acc("use", "imported", "", "LIMIT", "read")}
 
 
+def test_import_inside_module_level_try_is_marked_imported():
+    source = "try:\n    from app import LIMIT\nexcept ImportError:\n    LIMIT = 1\n\n\ndef use():\n    return LIMIT\n"
+    assert set(variable_accesses(source.encode())) == {_acc("use", "imported", "", "LIMIT", "read")}
+
+
+def test_import_inside_a_function_does_not_mark_the_global():
+    source = "LIMIT = 1\n\n\ndef f():\n    from app import LIMIT\n    return LIMIT\n\n\ndef g():\n    return LIMIT\n"
+    assert _acc("g", "global", "", "LIMIT", "read") in set(variable_accesses(source.encode()))
+
+
+def test_del_of_a_field_is_a_write():
+    source = "class C:\n    def close(self):\n        del self.stream\n"
+    assert set(variable_accesses(source.encode())) == {_acc("C.close", "field", "C", "stream", "write")}
+
+
+MODULE_ATTR = (
+    "import pkg.cfg\n"
+    "import pkg.cfg as c2\n"
+    "from pkg import cfg\n"
+    "def read():\n"
+    "    return cfg.LIMIT, c2.RATE, pkg.cfg.NAME\n"
+    "def write():\n"
+    "    cfg.LIMIT = 1\n"
+    "    cfg.COUNT += 1\n"
+    "def shadow_param(cfg):\n"
+    "    return cfg.LIMIT\n"
+    "def shadow_scopes():\n"
+    "    xs = [cfg.A for cfg in range(3)]\n"
+    "    f = lambda cfg: cfg.B\n"
+    "    def inner(cfg):\n"
+    "        return cfg.C\n"
+    "    return xs, f, inner\n"
+    "def local_assign():\n"
+    "    cfg = object()\n"
+    "    return cfg.D\n"
+    "def nested_reader():\n"
+    "    return [cfg.E for _ in range(2)]\n"
+    "def method_on_global():\n"
+    "    cfg.TABLE.flag = 1\n"
+    "    return cfg.RATES.get(1)\n"
+)
+
+
+def test_module_attribute_reads_and_writes():
+    found = set(variable_accesses(MODULE_ATTR.encode()))
+    assert _acc("read", "module", "cfg", "LIMIT", "read") in found
+    assert _acc("read", "module", "c2", "RATE", "read") in found
+    assert _acc("read", "module", "pkg.cfg", "NAME", "read") in found
+    assert _acc("write", "module", "cfg", "LIMIT", "write") in found
+    assert _acc("write", "module", "cfg", "COUNT", "read_write") in found
+    assert _acc("nested_reader", "module", "cfg", "E", "read") in found
+    # cfg.RATES.get(...) reads cfg.RATES; cfg.TABLE.flag = 1 reads cfg.TABLE (it sets an attribute of it)
+    assert _acc("method_on_global", "module", "cfg", "RATES", "read") in found
+    assert _acc("method_on_global", "module", "cfg", "TABLE", "read") in found
+
+
+def test_shadowed_module_name_gives_no_module_attribute():
+    found = {a for a in variable_accesses(MODULE_ATTR.encode()) if a.kind == "module"}
+    assert not any(a.function in {"shadow_param", "shadow_scopes", "local_assign"} for a in found)
+
+
+def test_attribute_of_a_non_imported_name_is_not_a_module_attribute():
+    source = "SETTINGS = object()\n\n\ndef f():\n    return SETTINGS.debug\n"
+    assert not any(a.kind == "module" for a in variable_accesses(source.encode()))
+
+
 def test_syntax_error_gives_nothing():
     assert variable_accesses(b"def f(:\n") == []
 
@@ -143,6 +209,50 @@ def test_relative_import_resolves_to_the_package_global(tmp_path, monkeypatch):
     reads = _reads(PythonGraphBuilder(repo_key="t/repo", repository_revision="rev", tsg=tsg).build(tmp_path))
     assert reads[("pkg.use.use", "pkg.cfg.LIMIT")] == ("read", 0.8, "heuristic")
     assert reads[("pkg.sub.deep.deep", "pkg.cfg.LIMIT")] == ("read", 0.8, "heuristic")
+
+
+def test_module_attribute_resolves_only_to_repo_module_globals(tmp_path, monkeypatch):
+    (tmp_path / "src" / "pkg").mkdir(parents=True)
+    files = {"src/pkg/__init__.py": "",
+             "src/pkg/cfg.py": "LIMIT = 10\nSETTINGS = object()\n",
+             "src/pkg/use.py": ("from pkg import cfg\nimport pkg.cfg as c2\nfrom pkg.cfg import SETTINGS\n\n\n"
+                                "def use():\n    return cfg.LIMIT + c2.LIMIT\n\n\n"
+                                "def debug():\n    return SETTINGS.LIMIT\n")}
+    for path, text in files.items():
+        (tmp_path / path).write_text(text, encoding="utf-8")
+    empty = TsgFileFacts(nodes={0: {"type": "Discard"}}, edges=[])
+    facts = {"src/pkg/__init__.py": empty,
+             "src/pkg/cfg.py": TsgFileFacts(nodes={0: {"type": "Discard"}, 1: _f("GlobalVariable", "LIMIT", 1, 0, 1, 10),
+                                                   2: _f("GlobalVariable", "SETTINGS", 2, 0, 2, 19)}, edges=[]),
+             "src/pkg/use.py": TsgFileFacts(nodes={0: {"type": "Discard"}, 1: _f("Function", "use", 6, 0, 7, 33),
+                                                   2: _f("Function", "debug", 10, 0, 11, 25)},
+                                            edges=[(0, 1, "HAS_METHOD"), (0, 2, "HAS_METHOD")])}
+    monkeypatch.setattr(tsg_extractor, "check_available", lambda config: (None, "tree-sitter-graph 0.12.0"))
+    monkeypatch.setattr(tsg_extractor, "run_file", lambda config, root, path: facts[path])
+    tsg = TsgConfig(executable=tmp_path / "tsg", tree_sitter_dir=tmp_path)
+    reads = _reads(PythonGraphBuilder(repo_key="t/repo", repository_revision="rev", tsg=tsg).build(tmp_path))
+    assert reads[("pkg.use.use", "pkg.cfg.LIMIT")] == ("read", 0.8, "heuristic")
+    # SETTINGS is an object, not a module: SETTINGS.LIMIT must not point at pkg.cfg.LIMIT or anywhere else.
+    assert not any(source == "pkg.use.debug" and target != "pkg.cfg.SETTINGS" for source, target in reads)
+
+
+def test_property_reads_go_to_the_getter_not_the_setter(tmp_path, monkeypatch):
+    source = ("X = 1\nclass Q:\n    @property\n    def enc(self):\n        return X\n"
+              "    @enc.setter\n    def enc(self, v):\n        self._e = v\n")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "m.py").write_text(source, encoding="utf-8")
+    facts = TsgFileFacts(nodes={0: {"type": "Discard"}, 1: _f("GlobalVariable", "X", 1, 0, 1, 5),
+                                2: _f("Class", "Q", 2, 0, 8, 19), 3: _f("Method", "enc", 4, 4, 5, 16),
+                                4: _f("Method", "enc", 7, 4, 8, 19)},
+                         edges=[(2, 3, "HAS_METHOD"), (2, 4, "HAS_METHOD")])
+    monkeypatch.setattr(tsg_extractor, "check_available", lambda config: (None, "tree-sitter-graph 0.12.0"))
+    monkeypatch.setattr(tsg_extractor, "run_file", lambda config, root, path: facts)
+    tsg = TsgConfig(executable=tmp_path / "tsg", tree_sitter_dir=tmp_path)
+    document = PythonGraphBuilder(repo_key="t/repo", repository_revision="rev", tsg=tsg).build(tmp_path)
+    nodes = {n["id"]: n for n in document["nodes"]}
+    sources = {e["source_id"] for e in document["edges"] if e["provenance"]["rule_id"] == "python.layer1.reads.v1"
+               and nodes[e["target_id"]]["qualified_name"] == "m.X"}
+    assert len(sources) == 1 and not next(iter(sources)).endswith(".setter")
 
 
 def test_no_edges_without_tsg_nodes(tmp_path):

@@ -1804,12 +1804,20 @@ class PythonGraphBuilder:
         """REFERENCES from a function to the GlobalVariable / Field nodes it reads or writes (spec 2026-11-15 §2).
 
         Only targets tree-sitter-graph created get an edge; a name imported with ``from m import X`` is
-        resolved through the module's import table to ``m``'s global (heuristic, confidence 0.8).
+        resolved through the module's import table to ``m``'s global (heuristic, confidence 0.8), and so is
+        ``m.X`` / ``pkg.m.X`` when the dotted prefix resolves to a repo module (not an object such as
+        ``SETTINGS.X``).
         """
-        functions = {(n["path"], n["qualified_name"]): n for n in self.nodes
-                     if n["type"] in {"Function", "Method", "Test"}}
+        # A property's setter/deleter shares the getter's qualified name; keep the getter for its reads.
+        functions: dict[tuple[str, str], dict[str, Any]] = {}
+        for n in self.nodes:
+            if n["type"] in {"Function", "Method", "Test"}:
+                key = (n["path"], n["qualified_name"])
+                if key not in functions or not n["id"].endswith((".setter", ".deleter")):
+                    functions[key] = n
         variables = {n["qualified_name"]: n for n in self.nodes if n["type"] in {"GlobalVariable", "Field"}}
         modules = {state.path: state for state in self.modules.values()}
+        module_names = {state.module_name for state in self.modules.values()}
         tables = self._import_tables()
         edges: dict[tuple[str, str], tuple[set[str], bool]] = {}
         for path in paths:
@@ -1824,6 +1832,11 @@ class PythonGraphBuilder:
                     target = variables.get(origin) if origin else None
                 elif access.kind == "field":
                     target = variables.get(f"{module.module_name}.{access.owner}.{access.name}")
+                elif access.kind == "module":
+                    head, _, rest = access.owner.partition(".")
+                    base = table.get(head)
+                    origin = f"{base}.{rest}" if base and rest else base
+                    target = variables.get(f"{origin}.{access.name}") if origin in module_names else None
                 else:
                     target = variables.get(f"{module.module_name}.{access.name}")
                 if function is None or target is None or target["type"] == "Field" and access.kind != "field":
@@ -1831,7 +1844,7 @@ class PythonGraphBuilder:
                 key = (function["id"], target["id"])
                 kinds, _ = edges.get(key, (set(), False))
                 edges[key] = (kinds | ({"read", "write"} if access.access == "read_write" else {access.access}),
-                              access.kind == "imported")
+                              access.kind in {"imported", "module"})
         for (source_id, target_id), (kinds, heuristic) in sorted(edges.items()):
             self._add_edge("REFERENCES", source_id, target_id, confidence=0.8 if heuristic else 1.0,
                            resolution="heuristic" if heuristic else "exact", rule_id="python.layer1.reads.v1",

@@ -47,6 +47,8 @@ FAKE_FACTS = TsgFileFacts(
              "end_col": 21},
         13: {"type": "Identifier", "name": "sku", "kind": "normal", "line": 6, "col": 10, "end_line": 6,
              "end_col": 13},
+        # A class-body assignment also matches the module-scope rule, typed Discard there (dropped).
+        14: {"type": "Discard", "name": "size", "line": 3, "col": 4, "end_line": 3, "end_col": 13},
     },
     edges=[(2, 4, "HAS_METHOD"), (0, 7, "HAS_METHOD"), (2, 3, "CONTAINS"), (2, 5, "CONTAINS"),
            (4, 6, "HAS_CALLSITE"), (7, 8, "HAS_CALLSITE"), (0, 10, "HAS_CALLSITE"),
@@ -285,10 +287,18 @@ CFG_FACTS = TsgFileFacts(
         12: _call("os.getenv", 9, 16, 39),
         13: _read("LAMBDA_KEY", "getenv", "os.getenv", 9, 16, 39),
         14: _call("os.getenv", 10, 8, 26),
+        # Class attribute without annotation (Field), and class/def-body assignments typed Discard (dropped).
+        15: {"type": "Field", "name": "url", "line": 4, "col": 4, "end_line": 4, "end_col": 30},
+        16: {"type": "Discard", "name": "url", "line": 4, "col": 4, "end_line": 4, "end_col": 30},
+        17: {"type": "Discard", "name": "a", "line": 6, "col": 4, "end_line": 6, "end_col": 32},
+        18: {"type": "Discard", "name": "b", "line": 7, "col": 4, "end_line": 7, "end_col": 32},
+        19: {"type": "Discard", "name": "f", "line": 9, "col": 4, "end_line": 9, "end_col": 39},
+        20: {"type": "Discard", "name": "c", "line": 10, "col": 4, "end_line": 10, "end_col": 26},
     },
     edges=[(0, 2, "HAS_CALLSITE"), (0, 3, "REFERENCES"), (0, 5, "REFERENCES"), (0, 6, "HAS_METHOD"),
            (6, 7, "HAS_CALLSITE"), (6, 8, "REFERENCES"), (6, 9, "HAS_CALLSITE"), (6, 10, "REFERENCES"),
-           (6, 11, "REFERENCES"), (6, 12, "HAS_CALLSITE"), (6, 13, "REFERENCES"), (6, 14, "HAS_CALLSITE")],
+           (6, 11, "REFERENCES"), (6, 12, "HAS_CALLSITE"), (6, 13, "REFERENCES"), (6, 14, "HAS_CALLSITE"),
+           (4, 15, "CONTAINS")],
 )
 OTHER_FACTS = TsgFileFacts(
     nodes={
@@ -407,6 +417,52 @@ def test_real_cli_config_reads(tmp_path: Path) -> None:
     assert config is not None
     for path, (_, facts) in files.items():
         assert _canonical(tsg_extractor.run_file(config, root, path)) == _canonical(facts), path
+
+
+SYMBOLS_SOURCE = (
+    "import sys\n"
+    "LIMIT = 1\n"
+    "try:\n"
+    "    import json\n"
+    "    HAS_JSON = True\n"
+    "except ImportError:\n"
+    "    HAS_JSON = False\n"
+    "if sys.platform == 'win32':\n"
+    "    SEP = '\\\\'\n"
+    "class Status:\n"
+    "    OK = 'ok'\n"
+    "    code: int = 200\n"
+    "    def __init__(self):\n"
+    "        self.a, self.b = 1, 2\n"
+    "        local = 3\n"
+    "        def inner():\n"
+    "            self.hidden = local\n"
+    "    @classmethod\n"
+    "    def setup(cls):\n"
+    "        cls.registry = {}\n"
+    "def f():\n"
+    "    TEMP = 1\n"
+    "    return TEMP\n"
+)
+
+
+@needs_cli
+def test_real_cli_class_attributes_cls_tuples_and_block_globals(tmp_path: Path) -> None:
+    root = _write(tmp_path, {"src/sym.py": SYMBOLS_SOURCE})
+    document = _build(root, TsgConfig.from_env())
+    validate_graph_document(document)
+    found = {(n["type"], n["qualified_name"]): n["properties"]["assignment_lines"]
+             for n in document["nodes"] if n["type"] in {"GlobalVariable", "Field"}}
+    assert found == {
+        ("GlobalVariable", "sym.LIMIT"): [2],
+        ("GlobalVariable", "sym.HAS_JSON"): [5, 7],      # #4: inside module-level try/except
+        ("GlobalVariable", "sym.SEP"): [9],              # #4: inside module-level if
+        ("Field", "sym.Status.OK"): [11],                # #1: class attribute without annotation
+        ("Field", "sym.Status.code"): [12],
+        ("Field", "sym.Status.a"): [14],                 # #3: tuple target
+        ("Field", "sym.Status.b"): [14],
+        ("Field", "sym.Status.registry"): [20],          # #2: cls.x in a classmethod
+    }  # no local/TEMP (def locals), no hidden (nested def)
 
 
 @needs_cli

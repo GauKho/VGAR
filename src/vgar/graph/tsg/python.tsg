@@ -17,6 +17,7 @@ inherit .enclosing_def  ; def whose body we are in, else .discard
 inherit .self_class     ; class owning `self` in a method body, else .discard
 inherit .def_kind       ; type for a def placed here: "Function" / "Method"
 inherit .def_class      ; class owning a def placed here, else .discard
+inherit .global_kind    ; type for a `NAME = ...` placed here: "GlobalVariable" at module scope, else "Discard"
 
 (module) @mod
 {
@@ -26,6 +27,7 @@ inherit .def_class      ; class owning a def placed here, else .discard
   let @mod.self_class = @mod.discard
   let @mod.def_kind = "Function"
   let @mod.def_class = @mod.discard
+  let @mod.global_kind = "GlobalVariable"
 }
 
 (class_definition name: (identifier) @name body: (block) @body) @class
@@ -36,6 +38,7 @@ inherit .def_class      ; class owning a def placed here, else .discard
   let @class.enclosing_def = @class.discard
   let @body.def_kind = "Method"
   let @body.def_class = @class.node
+  let @body.global_kind = "Discard"
 }
 
 (function_definition name: (identifier) @name body: (block) @body) @func
@@ -50,6 +53,7 @@ inherit .def_class      ; class owning a def placed here, else .discard
   let @body.self_class = @func.def_class
   let @body.def_kind = "Function"
   let @body.def_class = @body.discard
+  let @body.global_kind = "Discard"
 }
 
 ;; @overload / @typing.overload stubs
@@ -69,15 +73,16 @@ inherit .def_class      ; class owning a def placed here, else .discard
   attr (@call.enclosing_def -> @call.node) type = "HAS_CALLSITE"
 }
 
-;; Module-level assignment: COUPONS = {...}
-(module (expression_statement (assignment left: (identifier) @name) @asg))
+;; Module-scope assignment, also inside module-level if/try/with/for: COUPONS = {...}.
+;; The same statement in a class or def body gets type "Discard" (global_kind) and is dropped.
+(expression_statement (assignment left: (identifier) @name) @asg)
 {
-  node @asg.node
-  attr (@asg.node) type = "GlobalVariable", name = (source-text @name), pos = @asg
+  node @asg.global
+  attr (@asg.global) type = @asg.global_kind, name = (source-text @name), pos = @asg
 }
 
-;; Annotated class-body field: `code: str` (dataclass style)
-(class_definition body: (block (expression_statement (assignment left: (identifier) @name type: (_)) @asg))) @class
+;; Class-body attribute, annotated or not: `code: str` (dataclass style), `http_status = 409`
+(class_definition body: (block (expression_statement (assignment left: (identifier) @name) @asg))) @class
 {
   node @asg.node
   attr (@asg.node) type = "Field", name = (source-text @name), pos = @asg
@@ -244,12 +249,23 @@ inherit .def_class      ; class owning a def placed here, else .discard
   attr (@write.config) write = "yes"
 }
 
-;; Instance field: self.x = ... (owner is .discard outside a method body)
+;; Instance field: self.x = ..., or cls.x = ... in a classmethod (owner is .discard outside a method body)
 ((assignment left: (attribute object: (identifier) @_obj attribute: (identifier) @name)) @asg
- (#eq? @_obj "self"))
+ (#match? @_obj "^(self|cls)$"))
 {
   node @asg.node
   attr (@asg.node) type = "Field", name = (source-text @name), pos = @asg
   edge @asg.self_class -> @asg.node
   attr (@asg.self_class -> @asg.node) type = "CONTAINS"
+}
+
+;; Instance fields in a tuple target: self.a, self.b = ... (one Field per attribute, ranged on it)
+((assignment left: [(pattern_list (attribute object: (identifier) @_obj attribute: (identifier) @name) @attr)
+                    (tuple_pattern (attribute object: (identifier) @_obj attribute: (identifier) @name) @attr)])
+ (#match? @_obj "^(self|cls)$"))
+{
+  node @attr.node
+  attr (@attr.node) type = "Field", name = (source-text @name), pos = @attr
+  edge @attr.self_class -> @attr.node
+  attr (@attr.self_class -> @attr.node) type = "CONTAINS"
 }
