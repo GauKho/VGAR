@@ -87,7 +87,8 @@ def test_pyproject_dependencies_match_the_spec():
     assert names == {"mcp", "pydantic", "packaging", "filelock", "python-dotenv", "tree-sitter",
                      "tree-sitter-python", "pyyaml", "tokenizers", "jinja2", "pyarrow"}
     assert "mcp==2.2.0" in project["dependencies"]
-    assert set(project["optional-dependencies"]) == {"dev", "history", "plot", "code-graph"}
+    assert set(project["optional-dependencies"]) == {"dev", "history", "plot", "code-graph",
+                                                     "policy", "policy-inference"}
 
 
 def test_verification_tools_survive():
