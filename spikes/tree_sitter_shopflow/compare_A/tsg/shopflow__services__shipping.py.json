@@ -1,0 +1,236 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 1,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "name": {
+        "type": "string",
+        "string": "shipping_fee"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "estimate_delivery"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "name": {
+        "type": "string",
+        "string": "to_money"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "to_money"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "str"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/shipping.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "add_business_days"
+      },
+      "line": {
+        "type": "int",
+        "int": 16
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  }
+]

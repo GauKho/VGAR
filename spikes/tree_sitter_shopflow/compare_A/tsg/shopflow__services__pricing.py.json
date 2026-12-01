@@ -1,0 +1,662 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 21,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 15
+      },
+      "name": {
+        "type": "string",
+        "string": "PriceQuote"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Class"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 23
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "name": {
+        "type": "string",
+        "string": "order_weight"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "quote_order"
+      },
+      "line": {
+        "type": "int",
+        "int": 30
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 14
+      },
+      "name": {
+        "type": "string",
+        "string": "dataclass"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "sum"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 25
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "products.require"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 26
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "combine_rates"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 37
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "tier_discount_rate"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "coupon_rate"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "percent_of"
+      },
+      "line": {
+        "type": "int",
+        "int": 38
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "shipping_fee"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      },
+      "name": {
+        "type": "string",
+        "string": "order_weight"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 41
+      },
+      "name": {
+        "type": "string",
+        "string": "percent_of"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "to_money"
+      },
+      "line": {
+        "type": "int",
+        "int": 42
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 43
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "PriceQuote"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "subtotal"
+      },
+      "line": {
+        "type": "int",
+        "int": 16
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "discount"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "shipping"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "tax"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 19
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "total"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/pricing.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 20
+      }
+    }
+  }
+]

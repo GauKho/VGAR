@@ -1,0 +1,684 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 1,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_email"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "validate_sku"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_quantity"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 5
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "re.compile"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "re.compile"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 6
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 10
+      },
+      "name": {
+        "type": "string",
+        "string": "isinstance"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "EMAIL_RE.match"
+      },
+      "line": {
+        "type": "int",
+        "int": 10
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "email.strip"
+      },
+      "line": {
+        "type": "int",
+        "int": 10
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "email.strip().lower"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "email.strip"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "isinstance"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 16
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "sku.strip().upper"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 18
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "sku.strip"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 19
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "SKU_RE.match"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 20
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 25
+      },
+      "name": {
+        "type": "string",
+        "string": "isinstance"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "isinstance"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 25
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 26
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "EMAIL_RE"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "line": {
+        "type": "int",
+        "int": 5
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "SKU_RE"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/validators.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 6
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      }
+    }
+  }
+]

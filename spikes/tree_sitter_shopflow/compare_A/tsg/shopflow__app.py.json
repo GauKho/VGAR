@@ -1,0 +1,1160 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 31,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 32,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 33,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 34,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 35,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 36,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 37,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "App"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "register_customer"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "register_product"
+      },
+      "line": {
+        "type": "int",
+        "int": 31
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 21,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 35
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "seed"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 22,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 23,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 24,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 25,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 26,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 27,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 28,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 29,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 30,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "build_app"
+      },
+      "line": {
+        "type": "int",
+        "int": 46
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "customers.add"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 28
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Customer"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 28
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 28
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_email"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "products.add"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Product"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_sku"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 36
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "register_product"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      },
+      "name": {
+        "type": "string",
+        "string": "register_product"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 38
+      },
+      "name": {
+        "type": "string",
+        "string": "register_product"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "register_product"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 39
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "register_product"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "register_customer"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 41
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "register_customer"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 42
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "register_customer"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 43
+      }
+    }
+  },
+  {
+    "id": 22,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 47
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "ProductRepository"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 47
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "CustomerRepository"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      }
+    }
+  },
+  {
+    "id": 24,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "OrderRepository"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 47
+      }
+    }
+  },
+  {
+    "id": 25,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 48
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "InventoryService"
+      }
+    }
+  },
+  {
+    "id": 26,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "Notifier"
+      },
+      "line": {
+        "type": "int",
+        "int": 49
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      }
+    }
+  },
+  {
+    "id": 27,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "OrderService"
+      },
+      "line": {
+        "type": "int",
+        "int": 50
+      }
+    }
+  },
+  {
+    "id": 28,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 51
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "App"
+      }
+    }
+  },
+  {
+    "id": 29,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 51
+      },
+      "name": {
+        "type": "string",
+        "string": "ApiHandler"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 30,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "seed"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 53
+      }
+    }
+  },
+  {
+    "id": 31,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "products"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      }
+    }
+  },
+  {
+    "id": 32,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 19
+      },
+      "name": {
+        "type": "string",
+        "string": "customers"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 33,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 20
+      },
+      "name": {
+        "type": "string",
+        "string": "orders"
+      }
+    }
+  },
+  {
+    "id": 34,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "inventory"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 21
+      }
+    }
+  },
+  {
+    "id": 35,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "notifier"
+      },
+      "line": {
+        "type": "int",
+        "int": 22
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 36,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 23
+      },
+      "name": {
+        "type": "string",
+        "string": "service"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 37,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "api"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/app.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      }
+    }
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 1,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "line": {
+        "type": "int",
+        "int": 4
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "is_business_day"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      },
+      "name": {
+        "type": "string",
+        "string": "add_business_days"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 5
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "d.weekday"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "ValueError"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 10
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "timedelta"
+      },
+      "line": {
+        "type": "int",
+        "int": 14
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/utils/dates.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "is_business_day"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      }
+    }
+  }
+]

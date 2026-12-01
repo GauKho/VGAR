@@ -1,0 +1,415 @@
+[
+  {
+    "id": 0,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "ProductRepository"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "__init__"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 14
+      },
+      "name": {
+        "type": "string",
+        "string": "active"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "find_low_stock"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 20
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "search"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "super().__init__"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "super"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.list_all"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.active"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 21
+      },
+      "name": {
+        "type": "string",
+        "string": "keyword.strip().lower"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 21
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "keyword.strip"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.active"
+      },
+      "line": {
+        "type": "int",
+        "int": 22
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/product_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 22
+      },
+      "name": {
+        "type": "string",
+        "string": "p.name.lower"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  }
+]

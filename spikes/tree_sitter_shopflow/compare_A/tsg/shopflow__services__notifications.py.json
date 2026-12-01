@@ -1,0 +1,531 @@
+[
+  {
+    "id": 0,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "Message"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      },
+      "name": {
+        "type": "string",
+        "string": "Notifier"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "__init__"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "_send"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 21
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "order_placed"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 26
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "order_shipped"
+      },
+      "line": {
+        "type": "int",
+        "int": 33
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "order_cancelled"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 22
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "Message"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.outbox.append"
+      },
+      "line": {
+        "type": "int",
+        "int": 23
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 27
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self._send"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "self._send"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 34
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "eta.isoformat"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self._send"
+      },
+      "line": {
+        "type": "int",
+        "int": 41
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "to"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "subject"
+      },
+      "line": {
+        "type": "int",
+        "int": 13
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "body"
+      },
+      "line": {
+        "type": "int",
+        "int": 14
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "outbox"
+      },
+      "line": {
+        "type": "int",
+        "int": 19
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/notifications.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  }
+]

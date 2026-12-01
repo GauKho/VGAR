@@ -1,0 +1,227 @@
+[
+  {
+    "id": 0,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 7
+      },
+      "name": {
+        "type": "string",
+        "string": "CustomerRepository"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Class"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 10
+      },
+      "name": {
+        "type": "string",
+        "string": "__init__"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "find_by_email"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 13
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "name": {
+        "type": "string",
+        "string": "super().__init__"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "super"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 14
+      },
+      "name": {
+        "type": "string",
+        "string": "email.strip"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/customer_repo.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.list_all"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      }
+    }
+  }
+]

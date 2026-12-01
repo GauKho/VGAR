@@ -1,0 +1,382 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 6
+      },
+      "name": {
+        "type": "string",
+        "string": "Product"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 16
+      },
+      "name": {
+        "type": "string",
+        "string": "available"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "to_dict"
+      },
+      "line": {
+        "type": "int",
+        "int": 19
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 23
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "str"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "sku"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 7
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "name"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "price"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 10
+      },
+      "name": {
+        "type": "string",
+        "string": "stock"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "reserved"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "weight_kg"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "active"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/product.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 13
+      }
+    }
+  }
+]

@@ -1,0 +1,725 @@
+[
+  {
+    "id": 0,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 23,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 7
+      },
+      "name": {
+        "type": "string",
+        "string": "InventoryService"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "__init__"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "reserve"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 21
+      },
+      "name": {
+        "type": "string",
+        "string": "release"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "commit"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 21,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 22,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 35
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "restock"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "validate_quantity"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "self.products.require"
+      },
+      "line": {
+        "type": "int",
+        "int": 13
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 15
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "OutOfStockError"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 19
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.update"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 22
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_quantity"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.require"
+      },
+      "line": {
+        "type": "int",
+        "int": 23
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "max"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 25
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.update"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 28
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_quantity"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 29
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.require"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 31
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.update"
+      },
+      "line": {
+        "type": "int",
+        "int": 33
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 36
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "validate_quantity"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.require"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.products.update"
+      },
+      "line": {
+        "type": "int",
+        "int": 39
+      }
+    }
+  },
+  {
+    "id": 23,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "products"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/inventory.py"
+      }
+    }
+  }
+]

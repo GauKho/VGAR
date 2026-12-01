@@ -1,0 +1,725 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 1,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "_revenue_orders"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "name": {
+        "type": "string",
+        "string": "total_revenue"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 16
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "average_order_value"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "line": {
+        "type": "int",
+        "int": 20
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      },
+      "name": {
+        "type": "string",
+        "string": "top_products"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 21,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 22,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "revenue_by_day"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "line": {
+        "type": "int",
+        "int": 36
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 17
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "sum_money"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 17
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "_revenue_orders"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 21
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "_revenue_orders"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 23
+      },
+      "name": {
+        "type": "string",
+        "string": "to_money"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "to_money"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "total_revenue"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 24
+      },
+      "name": {
+        "type": "string",
+        "string": "len"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "Counter"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 28
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 29
+      },
+      "name": {
+        "type": "string",
+        "string": "_revenue_orders"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "sorted"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "counter.items"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "defaultdict"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "_revenue_orders"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 38
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "buckets[order.created_at].append"
+      },
+      "line": {
+        "type": "int",
+        "int": 39
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 40
+      },
+      "name": {
+        "type": "string",
+        "string": "sum_money"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "sorted"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "buckets.items"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "name": {
+        "type": "string",
+        "string": "REVENUE_STATUSES"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/reporting.py"
+      }
+    }
+  }
+]

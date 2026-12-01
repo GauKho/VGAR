@@ -1,0 +1,1075 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "OrderStatus"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "type": {
+        "type": "string",
+        "string": "Class"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 25,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 26,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 27,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      },
+      "name": {
+        "type": "string",
+        "string": "OrderLine"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 28,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 29,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 30,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 31,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 32,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 33,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 34,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 35,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "line": {
+        "type": "int",
+        "int": 37
+      },
+      "name": {
+        "type": "string",
+        "string": "Order"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 33
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "line_total"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 38
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "__init__"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "add_line"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 54
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "subtotal"
+      },
+      "line": {
+        "type": "int",
+        "int": 58
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 62
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "total_quantity"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 65
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "can_transition"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 68
+      },
+      "name": {
+        "type": "string",
+        "string": "transition_to"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 21,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 22,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 23,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "to_dict"
+      },
+      "line": {
+        "type": "int",
+        "int": 75
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "set"
+      },
+      "line": {
+        "type": "int",
+        "int": 22
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "to_money"
+      },
+      "line": {
+        "type": "int",
+        "int": 34
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 50
+      },
+      "name": {
+        "type": "string",
+        "string": "date.today"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 55
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.lines.append"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "sum_money"
+      },
+      "line": {
+        "type": "int",
+        "int": 59
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 63
+      },
+      "name": {
+        "type": "string",
+        "string": "sum"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 69
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.can_transition"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "InvalidTransitionError"
+      },
+      "line": {
+        "type": "int",
+        "int": 70
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.created_at.isoformat"
+      },
+      "line": {
+        "type": "int",
+        "int": 80
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 83
+      },
+      "name": {
+        "type": "string",
+        "string": "str"
+      }
+    }
+  },
+  {
+    "id": 22,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 86
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "str"
+      }
+    }
+  },
+  {
+    "id": 23,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 87
+      },
+      "name": {
+        "type": "string",
+        "string": "str"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  },
+  {
+    "id": 24,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "name": {
+        "type": "string",
+        "string": "ALLOWED_TRANSITIONS"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      }
+    }
+  },
+  {
+    "id": 25,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 28
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "sku"
+      }
+    }
+  },
+  {
+    "id": 26,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "quantity"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 29
+      }
+    }
+  },
+  {
+    "id": 27,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "unit_price"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 30
+      }
+    }
+  },
+  {
+    "id": 28,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 46
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "order_id"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 29,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "customer_id"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 47
+      }
+    }
+  },
+  {
+    "id": 30,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 48
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "lines"
+      }
+    }
+  },
+  {
+    "id": 31,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 49
+      },
+      "name": {
+        "type": "string",
+        "string": "status"
+      }
+    }
+  },
+  {
+    "id": 32,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "created_at"
+      },
+      "line": {
+        "type": "int",
+        "int": 50
+      }
+    }
+  },
+  {
+    "id": 33,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "coupon_code"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 51
+      }
+    }
+  },
+  {
+    "id": 34,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 52
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "total"
+      }
+    }
+  },
+  {
+    "id": 35,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 73
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "name": {
+        "type": "string",
+        "string": "status"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/models/order.py"
+      }
+    }
+  }
+]

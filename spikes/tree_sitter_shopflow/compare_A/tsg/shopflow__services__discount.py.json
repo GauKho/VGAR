@@ -1,0 +1,498 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 1,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "name": {
+        "type": "string",
+        "string": "tier_discount_rate"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "coupon_rate"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 24
+      },
+      "name": {
+        "type": "string",
+        "string": "combine_rates"
+      },
+      "type": {
+        "type": "string",
+        "string": "Function"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "line": {
+        "type": "int",
+        "int": 7
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "config.TIER_DISCOUNTS.get"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "code.strip().upper"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 18
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "code.strip"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 20
+      },
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 21
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 27
+      },
+      "name": {
+        "type": "string",
+        "string": "str"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "ValidationError"
+      },
+      "line": {
+        "type": "int",
+        "int": 29
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "min"
+      },
+      "line": {
+        "type": "int",
+        "int": 31
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "ZERO"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "line": {
+        "type": "int",
+        "int": 7
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "ONE"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/services/discount.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      }
+    }
+  }
+]

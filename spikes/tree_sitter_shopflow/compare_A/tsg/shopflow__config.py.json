@@ -1,0 +1,507 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 1,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "line": {
+        "type": "int",
+        "int": 6
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 20
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 21
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 22
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 28
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 29
+      },
+      "name": {
+        "type": "string",
+        "string": "Decimal"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "name": {
+        "type": "string",
+        "string": "CURRENCY"
+      },
+      "line": {
+        "type": "int",
+        "int": 3
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "line": {
+        "type": "int",
+        "int": 6
+      },
+      "name": {
+        "type": "string",
+        "string": "TAX_RATE"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "MAX_DISCOUNT_RATE"
+      },
+      "line": {
+        "type": "int",
+        "int": 9
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "COUPONS"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "line": {
+        "type": "int",
+        "int": 19
+      },
+      "name": {
+        "type": "string",
+        "string": "TIER_DISCOUNTS"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 25
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "name": {
+        "type": "string",
+        "string": "LOW_STOCK_THRESHOLD"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "FREE_SHIPPING_THRESHOLD"
+      },
+      "line": {
+        "type": "int",
+        "int": 27
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 28
+      },
+      "name": {
+        "type": "string",
+        "string": "BASE_SHIPPING_FEE"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "PER_KG_FEE"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 29
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "PROCESSING_BUSINESS_DAYS"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/config.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "DEFAULT_PAGE_SIZE"
+      },
+      "line": {
+        "type": "int",
+        "int": 34
+      }
+    }
+  }
+]

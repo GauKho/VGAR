@@ -1,0 +1,845 @@
+[
+  {
+    "id": 0,
+    "edges": [
+      {
+        "sink": 11,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [
+      {
+        "sink": 2,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 3,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 4,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 5,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 6,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 7,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 8,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 9,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 10,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_METHOD"
+          }
+        }
+      },
+      {
+        "sink": 26,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      },
+      {
+        "sink": 27,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_FIELD"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Class"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 8
+      },
+      "name": {
+        "type": "string",
+        "string": "InMemoryRepository"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "line": {
+        "type": "int",
+        "int": 11
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "__init__"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "edges": [
+      {
+        "sink": 12,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 13,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "add"
+      },
+      "line": {
+        "type": "int",
+        "int": 15
+      }
+    }
+  },
+  {
+    "id": 4,
+    "edges": [
+      {
+        "sink": 14,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "get"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 22
+      }
+    }
+  },
+  {
+    "id": 5,
+    "edges": [
+      {
+        "sink": 15,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 16,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "require"
+      },
+      "line": {
+        "type": "int",
+        "int": 25
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "edges": [
+      {
+        "sink": 17,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 18,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "update"
+      },
+      "line": {
+        "type": "int",
+        "int": 31
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      }
+    }
+  },
+  {
+    "id": 7,
+    "edges": [
+      {
+        "sink": 19,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 38
+      },
+      "name": {
+        "type": "string",
+        "string": "delete"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      }
+    }
+  },
+  {
+    "id": 8,
+    "edges": [
+      {
+        "sink": 20,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 21,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "list_all"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 43
+      }
+    }
+  },
+  {
+    "id": 9,
+    "edges": [
+      {
+        "sink": 22,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 46
+      },
+      "name": {
+        "type": "string",
+        "string": "count"
+      },
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      }
+    }
+  },
+  {
+    "id": 10,
+    "edges": [
+      {
+        "sink": 23,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      },
+      {
+        "sink": 24,
+        "attrs": {
+          "type": {
+            "type": "string",
+            "string": "HAS_CALLSITE"
+          }
+        }
+      }
+    ],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Method"
+      },
+      "name": {
+        "type": "string",
+        "string": "paginate"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 49
+      }
+    }
+  },
+  {
+    "id": 11,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "TypeVar"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 5
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 12,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 16
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self._key_fn"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      }
+    }
+  },
+  {
+    "id": 13,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "DuplicateError"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 18
+      }
+    }
+  },
+  {
+    "id": 14,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 23
+      },
+      "name": {
+        "type": "string",
+        "string": "self._items.get"
+      }
+    }
+  },
+  {
+    "id": 15,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "self._items.get"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 26
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 16,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "NotFoundError"
+      },
+      "line": {
+        "type": "int",
+        "int": 28
+      }
+    }
+  },
+  {
+    "id": 17,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 32
+      },
+      "name": {
+        "type": "string",
+        "string": "self._key_fn"
+      }
+    }
+  },
+  {
+    "id": 18,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 34
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "NotFoundError"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      }
+    }
+  },
+  {
+    "id": 19,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "NotFoundError"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 40
+      }
+    }
+  },
+  {
+    "id": 20,
+    "edges": [],
+    "attrs": {
+      "line": {
+        "type": "int",
+        "int": 44
+      },
+      "name": {
+        "type": "string",
+        "string": "list"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 21,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "name": {
+        "type": "string",
+        "string": "self._items.values"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 44
+      }
+    }
+  },
+  {
+    "id": 22,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "len"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      },
+      "line": {
+        "type": "int",
+        "int": 47
+      }
+    }
+  },
+  {
+    "id": 23,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "ValueError"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 51
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 24,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "name": {
+        "type": "string",
+        "string": "self.list_all"
+      },
+      "line": {
+        "type": "int",
+        "int": 52
+      },
+      "type": {
+        "type": "string",
+        "string": "CallSite"
+      }
+    }
+  },
+  {
+    "id": 25,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "T"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "line": {
+        "type": "int",
+        "int": 5
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      }
+    }
+  },
+  {
+    "id": 26,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "_items"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      },
+      "line": {
+        "type": "int",
+        "int": 12
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      }
+    }
+  },
+  {
+    "id": 27,
+    "edges": [],
+    "attrs": {
+      "name": {
+        "type": "string",
+        "string": "_key_fn"
+      },
+      "type": {
+        "type": "string",
+        "string": "Field"
+      },
+      "line": {
+        "type": "int",
+        "int": 13
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/repositories/base.py"
+      }
+    }
+  }
+]

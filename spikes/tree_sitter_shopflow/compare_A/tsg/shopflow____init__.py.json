@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "edges": [],
+    "attrs": {
+      "type": {
+        "type": "string",
+        "string": "Discard"
+      },
+      "path": {
+        "type": "string",
+        "string": "shopflow/__init__.py"
+      }
+    }
+  },
+  {
+    "id": 1,
+    "edges": [],
+    "attrs": {
+      "path": {
+        "type": "string",
+        "string": "shopflow/__init__.py"
+      },
+      "type": {
+        "type": "string",
+        "string": "GlobalVariable"
+      },
+      "line": {
+        "type": "int",
+        "int": 1
+      },
+      "name": {
+        "type": "string",
+        "string": "__version__"
+      }
+    }
+  }
+]
