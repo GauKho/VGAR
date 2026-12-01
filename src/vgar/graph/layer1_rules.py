@@ -35,15 +35,25 @@ def route_specs(decorators: list[str]) -> list[RouteSpec]:
     return list(specs.values())
 
 
-def import_table(imports: list[dict[str, Any]]) -> dict[str, str]:
+def import_table(imports: list[dict[str, Any]], package: str | None = None) -> dict[str, str]:
     """Local name -> dotted origin, from the ``properties`` of one module's Import nodes.
 
     ``from dataclasses import dataclass as dc`` gives ``dc -> dataclasses.dataclass``;
     ``import typing as t`` gives ``t -> typing``; ``import os.path`` binds ``os -> os``.
+
+    Args:
+        imports: Import node properties of one module.
+        package: Dotted package of that module (itself for an ``__init__``); when given, relative
+            imports are made absolute (``from .cfg import X`` in ``pkg.use`` gives ``pkg.cfg.X``).
     """
     table: dict[str, str] = {}
     for item in imports:
         module, name, alias = item["imported_module"], item["imported_name"], item["alias"]
+        if package is not None and module.startswith("."):
+            level = len(module) - len(module.lstrip("."))
+            parts = package.split(".") if package else []
+            base = parts[:len(parts) - level + 1]
+            module = ".".join(base + ([module[level:]] if module[level:] else []))
         if name is None:
             table[alias or module.split(".", 1)[0]] = module if alias else module.split(".", 1)[0]
         elif name != "*":

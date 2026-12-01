@@ -2207,7 +2207,14 @@ class PythonGraphBuilder:
         for edge in self.edges:
             if edge["type"] == "CONTAINS" and self.nodes_by_id[edge["target_id"]]["type"] == "Import":
                 imports.setdefault(edge["source_id"], []).append(self.nodes_by_id[edge["target_id"]]["properties"])
-        return {module_id: layer1_rules.import_table(items) for module_id, items in imports.items()}
+        return {module_id: layer1_rules.import_table(items, self._package_of(self.nodes_by_id[module_id]))
+                for module_id, items in imports.items()}
+
+    @staticmethod
+    def _package_of(module: dict[str, Any]) -> str:
+        """Package that relative imports in ``module`` start from: itself for an ``__init__``."""
+        name = module["qualified_name"]
+        return name if module["path"].endswith("__init__.py") else name.rpartition(".")[0]
 
     def _add_layer1_node(self, owner: dict[str, Any], kind: str, name: str, qualified_name: str,
                          range_: dict[str, int], content_hash: str, properties: dict[str, Any]) -> str:

@@ -120,6 +120,31 @@ def test_imported_global_is_heuristic(tmp_path, monkeypatch):
     assert reads[("other.use", "app.LIMIT")] == ("read", 0.8, "heuristic")
 
 
+def test_relative_import_resolves_to_the_package_global(tmp_path, monkeypatch):
+    pkg = tmp_path / "src" / "pkg"
+    (pkg / "sub").mkdir(parents=True)
+    files = {"src/pkg/__init__.py": "", "src/pkg/sub/__init__.py": "",
+             "src/pkg/cfg.py": "LIMIT = 10\n",
+             "src/pkg/use.py": "from .cfg import LIMIT\n\n\ndef use():\n    return LIMIT\n",
+             "src/pkg/sub/deep.py": "from ..cfg import LIMIT as cap\n\n\ndef deep():\n    return cap\n"}
+    for path, text in files.items():
+        (tmp_path / path).write_text(text, encoding="utf-8")
+    empty = TsgFileFacts(nodes={0: {"type": "Discard"}}, edges=[])
+    facts = {"src/pkg/__init__.py": empty, "src/pkg/sub/__init__.py": empty,
+             "src/pkg/cfg.py": TsgFileFacts(nodes={0: {"type": "Discard"}, 1: _f("GlobalVariable", "LIMIT", 1, 0, 1, 10)},
+                                            edges=[]),
+             "src/pkg/use.py": TsgFileFacts(nodes={0: {"type": "Discard"}, 1: _f("Function", "use", 4, 0, 5, 16)},
+                                            edges=[(0, 1, "HAS_METHOD")]),
+             "src/pkg/sub/deep.py": TsgFileFacts(nodes={0: {"type": "Discard"}, 1: _f("Function", "deep", 4, 0, 5, 14)},
+                                                 edges=[(0, 1, "HAS_METHOD")])}
+    monkeypatch.setattr(tsg_extractor, "check_available", lambda config: (None, "tree-sitter-graph 0.12.0"))
+    monkeypatch.setattr(tsg_extractor, "run_file", lambda config, root, path: facts[path])
+    tsg = TsgConfig(executable=tmp_path / "tsg", tree_sitter_dir=tmp_path)
+    reads = _reads(PythonGraphBuilder(repo_key="t/repo", repository_revision="rev", tsg=tsg).build(tmp_path))
+    assert reads[("pkg.use.use", "pkg.cfg.LIMIT")] == ("read", 0.8, "heuristic")
+    assert reads[("pkg.sub.deep.deep", "pkg.cfg.LIMIT")] == ("read", 0.8, "heuristic")
+
+
 def test_no_edges_without_tsg_nodes(tmp_path):
     document = PythonGraphBuilder(repo_key="t/repo", repository_revision="rev").build(_repo(tmp_path))
     assert _reads(document) == {}
