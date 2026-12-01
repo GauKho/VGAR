@@ -153,6 +153,11 @@ Mọi fact tính từ dữ liệu builder vẫn chỉ được thêm khi tree-si
   tên **(đề xuất)**:
   - **(a)** decorator là `dataclass`, có import từ `dataclasses`. Gồm `@dataclass`, `@dataclass(...)`,
     `@dataclasses.dataclass`.
+    **Ngoại lệ (bổ sung 01/12):** không nhận dataclass chỉ dùng để ghép các service lại, tức là class có ít nhất
+    một field `name: T` và **mọi** `T` đều là class trong repo (định nghĩa trong module, hoặc import từ package
+    của repo, tra theo tên duy nhất) mà bản thân không phải Schema. Ví dụ `App(products: ProductRepository, ...)`
+    của ShopFlow. Kiểu generic (`Optional[X]`, `list[X]`), annotation dạng chuỗi và kiểu bên ngoài repo vẫn giữ
+    class là Schema.
   - **(b)** base là `BaseModel`, có import từ `pydantic`.
   - **(c)** base là `TypedDict`, có import từ `typing` hoặc `typing_extensions`.
   - **(d)** class kế thừa, qua cạnh `INHERITS` ở bất kỳ độ sâu nào, từ một class trong repo đã là Schema theo

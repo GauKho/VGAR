@@ -1893,6 +1893,11 @@ class PythonGraphBuilder:
             found = layer1_rules.schema_kind(node["properties"]["decorators"], node["properties"]["bases"], table)
             if found:
                 schema_of[node["id"]] = found
+        # (a) drops dataclasses that only hold services, e.g. App(products: ProductRepository, ...).
+        holders = [class_id for class_id, (kind, _) in schema_of.items() if kind == "dataclass"
+                   and self._holds_only_services(self.nodes_by_id[class_id], module_by_path, tables, schema_of)]
+        for class_id in holders:
+            del schema_of[class_id]
         # (d) subclasses of pydantic/TypedDict schemas in the repo, to a fixed point.
         inherits = [(e["source_id"], e["target_id"]) for e in self.edges if e["type"] == "INHERITS"]
         changed = True
@@ -1929,6 +1934,32 @@ class PythonGraphBuilder:
                                properties={"interface_kind": kind})
                 added["IMPLEMENTS"] += 1
         self.tsg_report["added"] = dict(sorted(added.items()))
+
+    def _holds_only_services(self, node: dict[str, Any], module_by_path: dict[str, dict[str, Any]],
+                             tables: dict[str, dict[str, str]], schema_of: dict[str, tuple[str, str]]) -> bool:
+        """True when the class has annotated fields and each one is typed with a repository class that is
+        not a schema; generics, string annotations and outside types keep the class a schema."""
+        assert self.repository_root is not None
+        try:
+            tree = self._parse_python_ast(self.repository_root, node["path"])
+        except (SyntaxError, ValueError):
+            return False
+        class_node = next((item for item in ast.walk(tree) if isinstance(item, ast.ClassDef)
+                           and item.name == node["name"] and item.lineno == node["range"]["start_line"]), None)
+        if class_node is None:
+            return False
+        module = module_by_path[node["path"]]
+        table = tables.get(module["id"], {})
+        packages = {state.module_name.split(".", 1)[0] for state in self.modules.values()}
+
+        def service(annotation: str) -> bool:
+            origin = layer1_rules.resolve(annotation, table) or f"{module['qualified_name']}.{annotation}"
+            target = self.unique_symbols_by_name.get(origin.rsplit(".", 1)[-1])
+            return (origin.split(".", 1)[0] in packages and target is not None
+                    and self.nodes_by_id[target]["type"] == "Class" and target not in schema_of)
+
+        annotations = layer1_rules.field_annotations(class_node)
+        return bool(annotations) and all(map(service, annotations))
 
     def _run_joern(self, root: Path, python_files: list[Path]) -> JoernResult:
         """Run Joern on the non-test files; a run that cannot finish leaves the graph without G_code."""

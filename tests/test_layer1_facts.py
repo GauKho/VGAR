@@ -141,6 +141,35 @@ def test_schemas_require_resolved_imports(tmp_path: Path, _build_ready) -> None:
     assert document["statistics"]["tsg"]["added"]["Schema"] == 8
 
 
+HOLDER_FILES = {
+    "src/services.py": "class Repo: ...\nclass Mailer: ...\n",
+    "src/app.py": (
+        "from dataclasses import dataclass\n"
+        "from typing import Optional\n"
+        "from services import Repo, Mailer\n"
+        "class Local: ...\n"
+        "@dataclass\n"
+        "class Line:\n    sku: str\n"
+        "@dataclass\n"
+        "class App:\n    repo: Repo\n    mailer: Mailer\n    local: Local\n"     # only services: not a schema
+        "@dataclass\n"
+        "class Mixed:\n    repo: Repo\n    name: str\n"                       # one data field: schema
+        "@dataclass\n"
+        "class Order:\n    line: Line\n"                                      # field typed with a schema: schema
+        "@dataclass\n"
+        "class Wrapped:\n    repo: Optional[Repo]\n    quoted: 'Repo'\n"      # generic/string: schema
+        "@dataclass\n"
+        "class Empty: ...\n"                                                  # no fields: schema
+    ),
+}
+
+
+def test_dataclass_holding_only_services_is_not_a_schema(tmp_path: Path, _build_ready) -> None:
+    document = _build_ready(_write(tmp_path, HOLDER_FILES))
+    schemas = {n["name"] for n in document["nodes"] if n["type"] == "Schema"}
+    assert schemas == {"Line", "Mixed", "Order", "Wrapped", "Empty"}
+
+
 IFACES_SOURCE = (
     "from abc import ABC, ABCMeta\n"
     "from typing import Protocol, TypeVar\n"

@@ -84,6 +84,12 @@ def schema_kind(decorators: list[str], bases: list[str], table: dict[str, str]) 
     return None
 
 
+def field_annotations(class_node: ast.ClassDef) -> list[str]:
+    """Source text of the annotations of a class body's ``name: T`` fields (spec §4.4 service holders)."""
+    return [ast.unparse(statement.annotation) for statement in class_node.body
+            if isinstance(statement, ast.AnnAssign) and isinstance(statement.target, ast.Name)]
+
+
 _INTERFACE_BASES = {"abc.ABC": "abc", "abc.ABCMeta": "abc", "typing.Protocol": "protocol",
                     "typing_extensions.Protocol": "protocol"}
 
