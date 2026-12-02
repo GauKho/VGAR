@@ -1,0 +1,314 @@
+{
+  "shopflow": {
+    "root": "C:\\Users\\nlhnh\\.claude\\jobs\\c1d0ee29\\tmp\\repos\\shopflow_zip\\shopflow",
+    "python_files": 27,
+    "target": "shopflow/api/handlers.py",
+    "cold_incremental_seconds": 3.58,
+    "cold_full_seconds": 3.25,
+    "steps": [
+      {
+        "step": "edit_body",
+        "equal": true,
+        "update_seconds": 0.23,
+        "full_seconds": 3.28,
+        "tsg_runs": [
+          "shopflow/api/handlers.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 824,
+        "edges": 1557
+      },
+      {
+        "step": "add_function",
+        "equal": true,
+        "update_seconds": 0.23,
+        "full_seconds": 3.31,
+        "tsg_runs": [
+          "shopflow/api/handlers.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 825,
+        "edges": 1559
+      },
+      {
+        "step": "add_file",
+        "equal": true,
+        "update_seconds": 0.22,
+        "full_seconds": 3.35,
+        "tsg_runs": [
+          "shopflow/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 830,
+        "edges": 1566
+      },
+      {
+        "step": "rename_global_read_across_files",
+        "equal": true,
+        "update_seconds": 0.38,
+        "full_seconds": 3.45,
+        "tsg_runs": [
+          "shopflow/api/_vgar_new.py",
+          "shopflow/api/handlers.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 830,
+        "edges": 1566
+      },
+      {
+        "step": "switch_import",
+        "equal": true,
+        "update_seconds": 0.22,
+        "full_seconds": 3.44,
+        "tsg_runs": [
+          "shopflow/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 830,
+        "edges": 1566
+      },
+      {
+        "step": "syntax_error",
+        "equal": true,
+        "update_seconds": 0.22,
+        "full_seconds": 3.42,
+        "tsg_runs": [
+          "shopflow/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 832,
+        "edges": 1567
+      },
+      {
+        "step": "fix_syntax",
+        "equal": true,
+        "update_seconds": 0.2,
+        "full_seconds": 3.41,
+        "tsg_runs": [
+          "shopflow/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 830,
+        "edges": 1566
+      },
+      {
+        "step": "delete_file",
+        "equal": true,
+        "update_seconds": 0.09,
+        "full_seconds": 3.33,
+        "tsg_runs": [],
+        "tsg_status": "ready",
+        "nodes": 825,
+        "edges": 1559
+      }
+    ]
+  },
+  "cinehub": {
+    "root": "C:\\Users\\nlhnh\\.claude\\jobs\\c1d0ee29\\tmp\\repos\\cinehub_workspace_main_clean",
+    "python_files": 59,
+    "target": "cinehub/api/handlers.py",
+    "cold_incremental_seconds": 8.11,
+    "cold_full_seconds": 7.64,
+    "steps": [
+      {
+        "step": "edit_body",
+        "equal": true,
+        "update_seconds": 0.37,
+        "full_seconds": 7.5,
+        "tsg_runs": [
+          "cinehub/api/handlers.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2835,
+        "edges": 5834
+      },
+      {
+        "step": "add_function",
+        "equal": true,
+        "update_seconds": 0.39,
+        "full_seconds": 7.8,
+        "tsg_runs": [
+          "cinehub/api/handlers.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2836,
+        "edges": 5836
+      },
+      {
+        "step": "add_file",
+        "equal": true,
+        "update_seconds": 0.41,
+        "full_seconds": 7.89,
+        "tsg_runs": [
+          "cinehub/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2841,
+        "edges": 5843
+      },
+      {
+        "step": "rename_global_read_across_files",
+        "equal": true,
+        "update_seconds": 0.51,
+        "full_seconds": 7.76,
+        "tsg_runs": [
+          "cinehub/api/_vgar_new.py",
+          "cinehub/api/handlers.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2841,
+        "edges": 5843
+      },
+      {
+        "step": "switch_import",
+        "equal": true,
+        "update_seconds": 0.36,
+        "full_seconds": 7.77,
+        "tsg_runs": [
+          "cinehub/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2841,
+        "edges": 5843
+      },
+      {
+        "step": "syntax_error",
+        "equal": true,
+        "update_seconds": 0.38,
+        "full_seconds": 7.77,
+        "tsg_runs": [
+          "cinehub/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2843,
+        "edges": 5844
+      },
+      {
+        "step": "fix_syntax",
+        "equal": true,
+        "update_seconds": 0.37,
+        "full_seconds": 7.91,
+        "tsg_runs": [
+          "cinehub/api/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 2841,
+        "edges": 5843
+      },
+      {
+        "step": "delete_file",
+        "equal": true,
+        "update_seconds": 0.24,
+        "full_seconds": 7.59,
+        "tsg_runs": [],
+        "tsg_status": "ready",
+        "nodes": 2836,
+        "edges": 5836
+      }
+    ]
+  },
+  "django": {
+    "root": "C:\\Users\\nlhnh\\AppData\\Local\\Temp\\django-11087",
+    "python_files": 2545,
+    "target": "django/__main__.py",
+    "cold_incremental_seconds": 392.67,
+    "cold_full_seconds": 330.18,
+    "steps": [
+      {
+        "step": "edit_body",
+        "equal": true,
+        "update_seconds": 17.41,
+        "full_seconds": 374.94,
+        "tsg_runs": [
+          "django/__main__.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207512,
+        "edges": 470990
+      },
+      {
+        "step": "add_function",
+        "equal": true,
+        "update_seconds": 24.22,
+        "full_seconds": 358.75,
+        "tsg_runs": [
+          "django/__main__.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207513,
+        "edges": 470992
+      },
+      {
+        "step": "add_file",
+        "equal": true,
+        "update_seconds": 20.94,
+        "full_seconds": 366.05,
+        "tsg_runs": [
+          "django/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207518,
+        "edges": 470999
+      },
+      {
+        "step": "rename_global_read_across_files",
+        "equal": true,
+        "update_seconds": 19.41,
+        "full_seconds": 346.92,
+        "tsg_runs": [
+          "django/__main__.py",
+          "django/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207518,
+        "edges": 470999
+      },
+      {
+        "step": "switch_import",
+        "equal": true,
+        "update_seconds": 17.38,
+        "full_seconds": 363.81,
+        "tsg_runs": [
+          "django/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207518,
+        "edges": 470999
+      },
+      {
+        "step": "syntax_error",
+        "equal": true,
+        "update_seconds": 19.83,
+        "full_seconds": 346.82,
+        "tsg_runs": [
+          "django/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207520,
+        "edges": 471000
+      },
+      {
+        "step": "fix_syntax",
+        "equal": true,
+        "update_seconds": 18.38,
+        "full_seconds": 346.59,
+        "tsg_runs": [
+          "django/_vgar_new.py"
+        ],
+        "tsg_status": "ready",
+        "nodes": 207518,
+        "edges": 470999
+      },
+      {
+        "step": "delete_file",
+        "equal": true,
+        "update_seconds": 18.13,
+        "full_seconds": 357.37,
+        "tsg_runs": [],
+        "tsg_status": "ready",
+        "nodes": 207513,
+        "edges": 470992
+      }
+    ]
+  }
+}

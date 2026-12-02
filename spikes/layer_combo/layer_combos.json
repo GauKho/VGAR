@@ -1,0 +1,294 @@
+{
+  "shopflow": {
+    "root": "C:\\Users\\nlhnh\\.claude\\jobs\\c1d0ee29\\tmp\\repos\\shopflow_zip\\shopflow",
+    "python_files": 27,
+    "layers": {
+      "none": {
+        "resolver": "static",
+        "resolver_status": "ready",
+        "scip_call_count": 0,
+        "static_call_count": 87,
+        "tsg_status": null,
+        "tsg_failed_files": 0
+      },
+      "tsg": {
+        "resolver": "static",
+        "resolver_status": "ready",
+        "scip_call_count": 0,
+        "static_call_count": 87,
+        "tsg_status": "ready",
+        "tsg_failed_files": 0
+      },
+      "scip": {
+        "resolver": "scip",
+        "resolver_status": "ready",
+        "scip_call_count": 136,
+        "static_call_count": 0,
+        "tsg_status": null,
+        "tsg_failed_files": 0
+      },
+      "tsg+scip": {
+        "resolver": "scip",
+        "resolver_status": "ready",
+        "scip_call_count": 136,
+        "static_call_count": 0,
+        "tsg_status": "ready",
+        "tsg_failed_files": 0
+      }
+    },
+    "deterministic": {
+      "none": true,
+      "tsg": true,
+      "scip": true,
+      "tsg+scip": true
+    },
+    "seconds": {
+      "none": {
+        "median": 0.10368839999955526,
+        "min": 0.09755500000028405,
+        "max": 0.11424640000041109,
+        "runs": [
+          0.11424640000041109,
+          0.10272359999999026,
+          0.09755500000028405,
+          0.10368839999955526,
+          0.10748539999985951
+        ],
+        "warmup": 0.07799189999968803
+      },
+      "tsg": {
+        "median": 3.2473354000003383,
+        "min": 3.2067136999994545,
+        "max": 3.284486599999582,
+        "runs": [
+          3.252013899999838,
+          3.241013099999691,
+          3.2473354000003383,
+          3.2067136999994545,
+          3.284486599999582
+        ],
+        "warmup": 3.3478131000001667
+      },
+      "scip": {
+        "median": 3.224240400000781,
+        "min": 3.1924558999999135,
+        "max": 3.261714299999767,
+        "runs": [
+          3.2589946999996755,
+          3.1924558999999135,
+          3.261714299999767,
+          3.1945208999995884,
+          3.224240400000781
+        ],
+        "warmup": 3.3423209000002316
+      },
+      "tsg+scip": {
+        "median": 6.333604299999934,
+        "min": 6.2532664999998815,
+        "max": 6.406075500000043,
+        "runs": [
+          6.333604299999934,
+          6.398740200000248,
+          6.321775100000195,
+          6.406075500000043,
+          6.2532664999998815
+        ],
+        "warmup": 6.375531200000296
+      }
+    },
+    "composition": {
+      "nodes": {
+        "none": 615,
+        "tsg": 823,
+        "scip": 615,
+        "tsg+scip": 823,
+        "tsg_added_over_none": 208,
+        "tsg_removed_from_none": 0,
+        "scip_added_over_none": 0,
+        "scip_removed_from_none": 0,
+        "expected": 823,
+        "missing": 0,
+        "extra": 0,
+        "attribute_drift": 0,
+        "missing_by_type": {},
+        "extra_by_type": {},
+        "drift_by_type": {},
+        "missing_sample": [],
+        "extra_sample": [],
+        "drift_sample": []
+      },
+      "edges": {
+        "none": 930,
+        "tsg": 1556,
+        "scip": 931,
+        "tsg+scip": 1557,
+        "tsg_added_over_none": 626,
+        "tsg_removed_from_none": 0,
+        "scip_added_over_none": 63,
+        "scip_removed_from_none": 62,
+        "expected": 1557,
+        "missing": 0,
+        "extra": 0,
+        "attribute_drift": 0,
+        "missing_by_type": {},
+        "extra_by_type": {},
+        "drift_by_type": {},
+        "missing_sample": [],
+        "extra_sample": [],
+        "drift_sample": []
+      },
+      "duplicate_edge_keys": {
+        "none": 0,
+        "tsg": 0,
+        "scip": 0,
+        "tsg+scip": 0
+      }
+    }
+  },
+  "cinehub": {
+    "root": "C:\\Users\\nlhnh\\.claude\\jobs\\c1d0ee29\\tmp\\repos\\cinehub_workspace_main_clean",
+    "python_files": 59,
+    "layers": {
+      "none": {
+        "resolver": "static",
+        "resolver_status": "ready",
+        "scip_call_count": 0,
+        "static_call_count": 271,
+        "tsg_status": null,
+        "tsg_failed_files": 0
+      },
+      "tsg": {
+        "resolver": "static",
+        "resolver_status": "ready",
+        "scip_call_count": 0,
+        "static_call_count": 271,
+        "tsg_status": "ready",
+        "tsg_failed_files": 0
+      },
+      "scip": {
+        "resolver": "scip",
+        "resolver_status": "ready",
+        "scip_call_count": 323,
+        "static_call_count": 0,
+        "tsg_status": null,
+        "tsg_failed_files": 0
+      },
+      "tsg+scip": {
+        "resolver": "scip",
+        "resolver_status": "ready",
+        "scip_call_count": 323,
+        "static_call_count": 0,
+        "tsg_status": "ready",
+        "tsg_failed_files": 0
+      }
+    },
+    "deterministic": {
+      "none": true,
+      "tsg": true,
+      "scip": true,
+      "tsg+scip": true
+    },
+    "seconds": {
+      "none": {
+        "median": 0.4376836999999796,
+        "min": 0.3679947999999058,
+        "max": 0.44492170000012266,
+        "runs": [
+          0.3679947999999058,
+          0.4376836999999796,
+          0.44492170000012266,
+          0.44103269999959593,
+          0.36804209999991144
+        ],
+        "warmup": 0.8964660999999978
+      },
+      "tsg": {
+        "median": 7.472273999999743,
+        "min": 7.417686600000707,
+        "max": 7.617365499999323,
+        "runs": [
+          7.442922800000815,
+          7.617365499999323,
+          7.472273999999743,
+          7.537614800000483,
+          7.417686600000707
+        ],
+        "warmup": 7.6540445000000545
+      },
+      "scip": {
+        "median": 4.90624519999983,
+        "min": 4.845178399999895,
+        "max": 4.978141999999934,
+        "runs": [
+          4.942855399999644,
+          4.845178399999895,
+          4.850707599999623,
+          4.90624519999983,
+          4.978141999999934
+        ],
+        "warmup": 4.961214799999652
+      },
+      "tsg+scip": {
+        "median": 11.996557500000563,
+        "min": 11.931621799999448,
+        "max": 12.044765300000108,
+        "runs": [
+          11.931792600000335,
+          11.996557500000563,
+          12.044765300000108,
+          11.931621799999448,
+          12.009424799999579
+        ],
+        "warmup": 11.99953430000005
+      }
+    },
+    "composition": {
+      "nodes": {
+        "none": 2096,
+        "tsg": 2834,
+        "scip": 2096,
+        "tsg+scip": 2834,
+        "tsg_added_over_none": 738,
+        "tsg_removed_from_none": 0,
+        "scip_added_over_none": 0,
+        "scip_removed_from_none": 0,
+        "expected": 2834,
+        "missing": 0,
+        "extra": 0,
+        "attribute_drift": 0,
+        "missing_by_type": {},
+        "extra_by_type": {},
+        "drift_by_type": {},
+        "missing_sample": [],
+        "extra_sample": [],
+        "drift_sample": []
+      },
+      "edges": {
+        "none": 3368,
+        "tsg": 5833,
+        "scip": 3390,
+        "tsg+scip": 5855,
+        "tsg_added_over_none": 2465,
+        "tsg_removed_from_none": 0,
+        "scip_added_over_none": 77,
+        "scip_removed_from_none": 55,
+        "expected": 5855,
+        "missing": 0,
+        "extra": 0,
+        "attribute_drift": 0,
+        "missing_by_type": {},
+        "extra_by_type": {},
+        "drift_by_type": {},
+        "missing_sample": [],
+        "extra_sample": [],
+        "drift_sample": []
+      },
+      "duplicate_edge_keys": {
+        "none": 0,
+        "tsg": 0,
+        "scip": 0,
+        "tsg+scip": 0
+      }
+    }
+  }
+}
