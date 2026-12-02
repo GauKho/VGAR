@@ -3,19 +3,27 @@
 Each update's document equals ``PythonGraphBuilder.build`` on the same source (G3). Extraction results are cached
 per file; every link phase runs over the whole repository exactly as in a full build, so name-index effects across
 files (a name losing uniqueness, re-exports, aliases) need no dependency tracking. Complexity: parsing is O(changed
-files), linking is O(repository). Static resolver, optionally with tree-sitter-graph; the cache lives in memory.
-Design: docs/superpowers/specs/2026-11-01-m1-w11-incremental-design.md
+files), linking is O(repository). Optional tree-sitter-graph; the cache lives in memory.
+With SCIP on (LSP only as its fallback), SCIP indexes the whole repository: its last ready index is reused while the
+sources, stubs/config, installed-package inventory and runtime it read are unchanged, otherwise it runs again.
+Per-file SCIP (``--target-only``) is not used: its answers depend on the run's scope (spec 2026-12-02).
+Design: docs/superpowers/specs/2026-11-01-m1-w11-incremental-design.md, 2026-12-02-scip-incremental-design.md
 """
 from __future__ import annotations
 
+import copy
 import hashlib
+import sys
 import time
+import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from vgar.contracts.schema import validate_graph_document
 from vgar.graph.builder import RESOLVER_PROFILE, PythonGraphBuilder
+from vgar.graph.scip_profile import auxiliary_fingerprint, runtime_fingerprint
+from vgar.graph.scip_resolver import ScipConfig, scip_environment_sha256
 from vgar.graph.tsg_extractor import TsgConfig, TsgError, TsgFileFacts, TsgTransientError
 from vgar.graph.variable_refs import VariableAccess
 
@@ -34,6 +42,10 @@ class UpdateSummary:
     total_seconds: float
     affected_node_count: int = 0
     tsg_runs: tuple[str, ...] = ()   # files the tree-sitter-graph CLI ran on in this update
+    scip_mode: str = "off"   # off | reused | full | failed | failed_reused
+    scip_seconds: float = 0.0
+    lsp_mode: str = "off"   # off | skipped | reused | full | failed
+    lsp_seconds: float = 0.0
 
 
 @dataclass
@@ -54,6 +66,47 @@ class _FileRecord:
 def _copy(item: dict[str, Any]) -> dict[str, Any]:
     # Link phases mutate top-level ``properties`` keys (aliases, import status); keep cached items pristine.
     return {**item, "properties": dict(item["properties"])}
+
+
+def _scip_key(fingerprint: dict, auxiliary: dict, environment: str, runtime: dict) -> tuple:
+    return (tuple(sorted(fingerprint.items())), tuple(sorted(auxiliary.items())), environment,
+            tuple(sorted(runtime.items())))
+
+
+def _profile_mode(report: dict[str, Any]) -> str | None:
+    profile = report.get("profile")
+    return profile.get("mode") if isinstance(profile, dict) else None
+
+
+def _scip_refused(config: ScipConfig, root: Path, report: dict[str, Any]) -> bool:
+    """Runs whose outcome is never reused or remembered (spec 2026-12-02 §5.2, LSP §4.4).
+
+    A root ``pyproject.toml`` with ``[tool.pyright]`` is refused like ``existing_json``: its paths (venvPath,
+    extraPaths, stubPath) may point at folders the key does not hash.
+    """
+    if config.bundle or config.target_only or _profile_mode(report) in {"existing_json", "native"}:
+        return True
+    pyproject = root / "pyproject.toml"
+    return pyproject.is_file() and "pyright" in tomllib.loads(pyproject.read_text(encoding="utf-8")).get("tool", {})
+
+
+def _reusable(config: ScipConfig, root: Path, index: dict[str, Any], report: dict[str, Any]) -> bool:
+    """Spec 2026-12-02 §5.2: only a managed local whole-repo index whose documents are all snapshot sources."""
+    if _scip_refused(config, root, report) or _profile_mode(report) != "managed_local":
+        return False
+    sources = index["source_fingerprint"]
+    return all(document["path"].replace("\\", "/") in sources for document in index["documents"])
+
+
+def _lsp_key(root: Path, digests: dict[str, str], eligible: list[Any], config: Any) -> tuple:
+    """Spec 2026-12-02 LSP §4.2: everything an LSP run reads."""
+    interpreter = Path(config.python_executable or sys.executable).resolve()
+    calls = tuple((c.node_id, c.path, c.line, c.column) for c in sorted(eligible, key=lambda c: c.node_id))
+    limits = (config.request_timeout, config.initialize_timeout, config.total_timeout, config.max_requests,
+              config.max_document_bytes, tuple(config.import_roots))
+    return (tuple(sorted(digests.items())), tuple(sorted(auxiliary_fingerprint(root).items())), calls, root.as_uri(),
+            str(interpreter), scip_environment_sha256(ScipConfig()), tuple(sorted(runtime_fingerprint(config.command).items())),
+            tuple(config.command), limits)
 
 
 def affected_node_count(previous: dict[str, Any] | None, current: dict[str, Any]) -> int:
@@ -78,8 +131,21 @@ class _CachingGraphBuilder(PythonGraphBuilder):
 
     def __init__(self, files: dict[tuple[str, str, str], _FileRecord], aliases: dict[tuple[str, str], list[tuple[str, str, dict]]],
                  digests: dict[str, str], *, tsg_facts: dict[tuple[str, str, str, str], TsgFileFacts | str] | None = None,
-                 accesses: dict[tuple[str, str], list[VariableAccess]] | None = None, **kwargs: Any) -> None:
+                 accesses: dict[tuple[str, str], list[VariableAccess]] | None = None,
+                 scip_cached: tuple[tuple, dict, dict] | None = None,
+                 lsp_cached: tuple[tuple, dict, dict] | None = None,
+                 scip_failed: tuple[tuple, dict] | None = None, **kwargs: Any) -> None:
         super().__init__(**kwargs)
+        self._scip_failed = scip_failed
+        self.scip_failed_result = scip_failed
+        self._lsp_cached = lsp_cached
+        self.lsp_mode = "off" if self.lsp_config is None else "skipped"
+        self.lsp_seconds = 0.0
+        self.lsp_result = lsp_cached   # kept unless the hook runs (SCIP ready: LSP skipped)
+        self._scip_cached = scip_cached
+        self.scip_mode = "off"
+        self.scip_seconds = 0.0
+        self.scip_result: tuple[tuple, dict, dict] | None = None
         self._files, self._aliases, self._digests = files, aliases, digests
         self._tsg_facts = {} if tsg_facts is None else tsg_facts
         self._accesses = {} if accesses is None else accesses
@@ -90,6 +156,54 @@ class _CachingGraphBuilder(PythonGraphBuilder):
         self.cache_hits = 0
         self.extract_seconds = 0.0
         self.validate_seconds = 0.0
+
+    def _prepare_scip(self, root: Path, python_files: list[Path]) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        started = time.perf_counter()
+        config = self.scip_config
+        current = _scip_key(self._digests, auxiliary_fingerprint(root), scip_environment_sha256(config),
+                            runtime_fingerprint(config.command))
+        if self._scip_cached is not None and self._scip_cached[0] == current:
+            self.scip_mode, self.scip_result = "reused", self._scip_cached
+            self.scip_seconds = time.perf_counter() - started
+            # The build adds counts to its report; the cached one stays as SCIP produced it.
+            return self._scip_cached[1], {**copy.deepcopy(self._scip_cached[2]), "duration_ms": self.scip_seconds * 1000}
+        if self._scip_failed is not None and self._scip_failed[0] == current:
+            # Rule (2) of spec 2026-12-02 LSP §4.4: the same inputs would fail the same way; retry once they change.
+            self.scip_mode = "failed_reused"
+            self.scip_seconds = time.perf_counter() - started
+            return None, copy.deepcopy(self._scip_failed[1])
+        index, report = super()._prepare_scip(root, python_files)
+        self.scip_seconds = time.perf_counter() - started
+        if index is not None and report.get("status") == "ready":
+            self.scip_mode = "full"
+            if _reusable(config, root, index, report):
+                key = _scip_key(index["source_fingerprint"], index["auxiliary_inputs"], report["environment_sha256"],
+                                report["runtime_inputs"])
+                self.scip_result = (key, index, copy.deepcopy(report))
+            self.scip_failed_result = None
+        else:
+            self.scip_mode = "failed"
+            self.scip_failed_result = None if _scip_refused(config, root, report) else (current, copy.deepcopy(report))
+        return index, report
+
+    def _resolve_lsp(self, root: Path, eligible: list[Any]) -> tuple[dict[str, tuple[str, list[str]]], dict[str, Any]]:
+        started = time.perf_counter()
+        config = self.lsp_config
+        key = _lsp_key(root, self._digests, eligible, config)
+        if self._lsp_cached is not None and self._lsp_cached[0] == key:
+            self.lsp_mode = "reused"
+            self.lsp_seconds = time.perf_counter() - started
+            return copy.deepcopy(self._lsp_cached[1]), copy.deepcopy(self._lsp_cached[2])
+        results, report = super()._resolve_lsp(root, eligible)
+        self.lsp_seconds = time.perf_counter() - started
+        kept = report.get("status") in {"ready", "partial", "not_needed"}
+        self.lsp_mode = "full" if kept else "failed"
+        same_interpreter = Path(config.python_executable or sys.executable).resolve() == Path(sys.executable).resolve()
+        # A command with no file arguments (a server on PATH) can be upgraded without the key changing.
+        hashed_server = bool(runtime_fingerprint(config.command))
+        self.lsp_result = ((key, copy.deepcopy(results), copy.deepcopy(report))
+                           if kept and same_interpreter and hashed_server else None)
+        return results, report
 
     def _set_index(self, index: dict, key: str, value: Any) -> None:
         if self._capture is not None:
@@ -201,10 +315,11 @@ class IncrementalGraphBuilder:
 
     def __init__(self, repo_key: str, repository_revision: str, *, source_roots: tuple[str, ...] = ("src",),
                  scip: Any = None, lsp: Any = None, tsg: TsgConfig | None = None) -> None:
-        if scip is not None or lsp is not None:
-            raise ValueError("incremental update supports the static resolver only; run a full build")
         self._options = {"repo_key": repo_key, "repository_revision": repository_revision, "source_roots": source_roots,
-                         "tsg": tsg}
+                         "tsg": tsg, "scip": scip, "lsp": lsp}
+        self._scip: tuple[tuple, dict, dict] | None = None   # (reuse key, index, report) of the last ready SCIP run
+        self._lsp: tuple[tuple, dict, dict] | None = None   # (reuse key, results, report) of the last kept LSP run
+        self._scip_failed: tuple[tuple, dict] | None = None   # (key, report) of the last remembered SCIP failure
         self._files: dict[tuple[str, str, str], _FileRecord] = {}
         self._aliases: dict[tuple[str, str], list[tuple[str, str, dict]]] = {}
         self._tsg_facts: dict[tuple[str, str, str, str], TsgFileFacts | str] = {}
@@ -218,14 +333,15 @@ class IncrementalGraphBuilder:
         self._aliases.clear()
         self._tsg_facts.clear()
         self._accesses.clear()
-        self._digests, self._document = {}, None
+        self._digests, self._document, self._scip, self._lsp, self._scip_failed = {}, None, None, None, None
         return self.update(root)[0]
 
     def update(self, root: str | Path) -> tuple[dict[str, Any], UpdateSummary]:
         started = time.perf_counter()
         root = Path(root).resolve()
         builder = _CachingGraphBuilder(self._files, self._aliases, {}, tsg_facts=self._tsg_facts,
-                                       accesses=self._accesses, **self._options)
+                                       accesses=self._accesses, scip_cached=self._scip, lsp_cached=self._lsp,
+                                       scip_failed=self._scip_failed, **self._options)
         paths = [path.relative_to(root).as_posix() for path in builder._discover_python_files(root)]
         digests = {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in paths}
         builder._digests = digests
@@ -248,6 +364,12 @@ class IncrementalGraphBuilder:
                                 extract_seconds=builder.extract_seconds, validate_seconds=builder.validate_seconds,
                                 total_seconds=total,
                                 affected_node_count=affected_node_count(self._document, document),
-                                tsg_runs=tuple(sorted(builder.tsg_runs)))
+                                tsg_runs=tuple(sorted(builder.tsg_runs)), scip_mode=builder.scip_mode,
+                                scip_seconds=builder.scip_seconds, lsp_mode=builder.lsp_mode,
+                                lsp_seconds=builder.lsp_seconds)
+        self._lsp = builder.lsp_result
+        self._scip_failed = builder.scip_failed_result
+        if builder.scip_mode != "off":
+            self._scip = builder.scip_result
         self._digests, self._document = digests, document
         return document, summary

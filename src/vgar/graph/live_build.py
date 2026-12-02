@@ -84,8 +84,8 @@ class LiveGraphBuilder:
             repository_root: Repository the graph is built from; its folder name is the repo key, as in `vgar index`.
             database: SQLite file the graph server reads.
             timeout_seconds: How long one call waits for the build or update before answering TIMEOUT.
-            layers: Optional layers configured by the host; when a layer other than tree-sitter-graph is on,
-                every call is a full build (incremental updates support the static resolver plus tree-sitter-graph).
+            layers: Optional layers configured by the host; with Jarvis or Joern every call is a full build
+                (tree-sitter-graph, SCIP and LSP update incrementally).
         """
         self.root = Path(repository_root).resolve()
         self.database = Path(database)
@@ -110,9 +110,9 @@ class LiveGraphBuilder:
 
         Returns:
             ``graph_version``, ``previous_graph_version``, ``mode`` (``cold`` or ``incremental``),
-            ``changed_files``, ``nodes``, ``edges``, ``duration_ms`` and ``unchanged``. With an optional layer other
-            than tree-sitter-graph on every build is full (``mode`` ``cold``) and ``changed_files`` lists the files that differ from the
-            last published graph.
+            ``changed_files``, ``nodes``, ``edges``, ``duration_ms`` and ``unchanged``. With Jarvis or Joern
+            every build is full (``mode`` ``cold``). A full or cold build's ``changed_files`` lists the files that
+            differ from the last published graph.
         """
         with self._guard:
             if self._job is None:
@@ -141,8 +141,8 @@ class LiveGraphBuilder:
             revision, _ = head_revision(self.root, check_dirty=False)
             # A new HEAD starts a new snapshot lineage: the cached builder carries the old revision.
             cold = self._incremental is None or previous is None or revision != self._revision
-            if self.layers.needs_full_build and self._file_hashes is None and previous is not None:
-                # A new server process: compare the first full build with the graph already published.
+            if self._file_hashes is None and previous is not None:
+                # A new server process: compare its first build with the graph already published.
                 self._file_hashes = _file_hashes(store.load_document(previous))
             builder, document, changed = self._compute(None if cold else self._incremental, revision)
             # Full comparison with HEAD only on a cold build; an update is dirty once any graphed file changed
@@ -161,8 +161,7 @@ class LiveGraphBuilder:
                 store.prune_other_versions(version, str(document["repo_key"]))
             elif not store.get_sources(version):   # a graph stored before source copies existed
                 store.put_sources(version, read_graph_sources(self.root, document))
-            if self.layers.needs_full_build:   # only once published: a failed build must not become the comparison base
-                self._file_hashes = _file_hashes(document)
+            self._file_hashes = _file_hashes(document)   # only once published: a failed build is no comparison base
             job.result = {"graph_version": version, "previous_graph_version": previous,
                           "mode": "cold" if cold else "incremental", "changed_files": changed,
                           "nodes": len(document["nodes"]), "edges": len(document["edges"]),
@@ -183,17 +182,23 @@ class LiveGraphBuilder:
             builder = PythonGraphBuilder(repo_key=self.root.name, repository_revision=revision,
                                          **self.layers.builder_kwargs())
             document = builder.build(self.root)
-            hashes, previous = _file_hashes(document), self._file_hashes
-            # Full build: name the files whose content differs from the last published graph (spec 2026-11-24 §4.5).
-            changed = [] if previous is None else sorted(path for path in {*previous, *hashes}
-                                                         if previous.get(path) != hashes.get(path))
-            return None, document, changed
+            return None, document, self._changed_since(document)
         if incremental is None:
-            builder = IncrementalGraphBuilder(repo_key=self.root.name, repository_revision=revision, tsg=self.layers.tsg)
-            return builder, builder.build(self.root), []
+            builder = IncrementalGraphBuilder(repo_key=self.root.name, repository_revision=revision, tsg=self.layers.tsg,
+                                              scip=self.layers.scip, lsp=self.layers.lsp)
+            document = builder.build(self.root)
+            return builder, document, self._changed_since(document)
         document, summary = incremental.update(self.root)
         changed = sorted({*summary.changed_files, *summary.added_files, *summary.deleted_files})
         return incremental, document, changed
+
+
+    def _changed_since(self, document: dict[str, Any]) -> list[str]:
+        """Files whose content differs from the last published graph (spec 2026-11-24 §4.5); none before the first."""
+        hashes, previous = _file_hashes(document), self._file_hashes
+        if previous is None:
+            return []
+        return sorted(path for path in {*previous, *hashes} if previous.get(path) != hashes.get(path))
 
 
 def _file_hashes(document: dict[str, Any]) -> dict[str, str]:

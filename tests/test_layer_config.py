@@ -214,3 +214,41 @@ def test_partial_host_tsg_settings_get_no_default(tsg_runtime, tmp_path):
 def test_missing_tsg_runtime_sets_nothing(tmp_path):
     (tmp_path / "rt" / "tsdir").mkdir(parents=True)   # tsdir without the executable
     assert default_tsg_entries({}, runtime=tmp_path / "rt") == {}
+
+
+def _resolver_env(tmp_path, **extra):
+    tool = tmp_path / "tool"
+    tool.write_text("", encoding="utf-8")
+    return {"VGAR_SCIP_ENTRY": str(tool), "VGAR_LSP_ENTRY": str(tool), "VGAR_NODE": str(tool), **extra}
+
+
+def test_scip_timeout_defaults_to_600_seconds(tmp_path):
+    """Spec 2026-12-02 §5.6: a django-sized SCIP run (110-154 s) fits the default."""
+    assert layer_configs(_resolver_env(tmp_path)).scip.timeout_seconds == 600
+    assert layer_configs(_resolver_env(tmp_path, VGAR_SCIP_TIMEOUT="45")).scip.timeout_seconds == 45
+
+
+def test_lsp_limits_default_and_settings(tmp_path):
+    """Spec 2026-12-02 §5.7: the LSP limits are host settings with unchanged defaults."""
+    lsp = layer_configs(_resolver_env(tmp_path)).lsp
+    assert (lsp.total_timeout, lsp.request_timeout, lsp.max_requests) == (30, 5, 200)
+    lsp = layer_configs(_resolver_env(tmp_path, VGAR_LSP_TIMEOUT="12.5", VGAR_LSP_REQUEST_TIMEOUT="2",
+                                      VGAR_LSP_MAX_REQUESTS="50")).lsp
+    assert (lsp.total_timeout, lsp.request_timeout, lsp.max_requests) == (12.5, 2, 50)
+
+
+@pytest.mark.parametrize("name,value", [("VGAR_LSP_TIMEOUT", "abc"), ("VGAR_LSP_REQUEST_TIMEOUT", "x"),
+                                        ("VGAR_LSP_MAX_REQUESTS", "2.5"), ("VGAR_LSP_MAX_REQUESTS", "0")])
+def test_bad_lsp_setting_is_named(tmp_path, name, value):
+    with pytest.raises(ValueError, match=name):
+        layer_configs(_resolver_env(tmp_path, **{name: value}))
+
+
+def test_needs_full_build_only_for_layers_without_updates():
+    """Spec 2026-12-02 §5.4 and LSP §4.5: TSG, SCIP and LSP (alone or as fallback) update incrementally."""
+    from vgar.graph.lsp_resolver import LspConfig
+    fallback = LspConfig(fallback_only=True)
+    assert not LayerConfigs(scip=object()).needs_full_build
+    assert not LayerConfigs(scip=object(), lsp=fallback, tsg=object()).needs_full_build
+    assert not LayerConfigs(lsp=LspConfig()).needs_full_build
+    assert LayerConfigs(jarvis=object()).needs_full_build and LayerConfigs(joern=object()).needs_full_build

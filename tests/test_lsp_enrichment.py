@@ -121,16 +121,36 @@ def test_lsp_does_not_override_scip_resolved_or_external_binding(tmp_path, exter
     assert all(e['properties']['binding_kind']=='scip' for e in calls)
 
 
-def test_partial_timeout_retains_verified_result_and_marks_remaining_site(tmp_path):
+def _two_calls(tmp_path):
     root = fixture(tmp_path)
     (root/'app.py').write_text((root/'app.py').read_text(encoding='utf-8')+'    worker.execute()\n', encoding='utf-8')
-    graph = build(root, tmp_path, 'partial_timeout', request_timeout=.2)
+    return root
+
+
+def _assert_discarded(graph, reason_prefix):
+    """Spec 2026-12-02 §5.7: a time limit discards every LSP answer of the run (static result, a defined state)."""
     report = graph['statistics']['resolver']['lsp']
-    assert report['status'] == 'partial' and report['resolved_count'] == 1
-    assert report['unqueried_call_count'] == 1
-    assert len([e for e in graph['edges'] if e['type']=='CALLS']) == 1
+    assert report['status'] == 'fallback' and report['active'] == 'static'
+    assert report['error_type'] == 'TimeoutError' and report['reason'].startswith(reason_prefix)
+    assert report['resolved_count'] == 0 and report['unqueried_call_count'] == report['eligible_call_count']
+    assert not any(e['type']=='CALLS' and e['properties']['binding_kind']=='lsp' for e in graph['edges'])
     calls = [n for n in graph['nodes'] if n['type']=='CallSite']
-    assert any(n['properties'].get('lsp_fallback_reason')=='server_failure' for n in calls)
+    assert any(n['properties'].get('lsp_fallback_reason')=='time_budget' for n in calls)
+
+
+def test_request_timeout_discards_all_lsp_answers(tmp_path):
+    root = _two_calls(tmp_path)
+    graph = build(root, tmp_path, 'partial_timeout', request_timeout=.2)
+    _assert_discarded(graph, 'LSP request timed out')
+    assert build(root, tmp_path, 'partial_timeout', request_timeout=.2)['graph_version'] == graph['graph_version']
+
+
+def test_total_budget_running_out_discards_all_lsp_answers(tmp_path):
+    root = _two_calls(tmp_path)
+    graph = build(root, tmp_path, 'partial_timeout', request_timeout=5, total_timeout=3)
+    _assert_discarded(graph, 'LSP total time budget exhausted')
+    again = build(root, tmp_path, 'partial_timeout', request_timeout=5, total_timeout=3)
+    assert again['graph_version'] == graph['graph_version']
 
 
 def test_lsp_links_feed_existing_context_and_test_selection(tmp_path):
@@ -175,3 +195,16 @@ def test_mapping_handles_encoded_drive_and_percent_once_and_checks_snapshot(tmp_
 def test_invalid_lsp_limits_are_rejected(options):
     with pytest.raises(ValueError):
         LspConfig(**options)
+
+
+def test_build_resolves_lsp_through_the_hook(tmp_path):
+    """Spec 2026-12-02 LSP §4.1: the incremental builder overrides this hook to reuse LSP answers."""
+    root = fixture(tmp_path)
+
+    class Hooked(PythonGraphBuilder):
+        def _resolve_lsp(self, root, eligible):
+            return ({c.node_id: ("no_definition", []) for c in eligible},
+                    {"requested": "lsp", "active": "static", "status": "ready", "reason": "hook", "semantic_sha256": "h"})
+
+    graph = Hooked(repo_key='demo/hook', repository_revision='t', lsp=LspConfig(command=('x',))).build(root)
+    assert graph['statistics']['resolver']['lsp']['reason'] == 'hook'

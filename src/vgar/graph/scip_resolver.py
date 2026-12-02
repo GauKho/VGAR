@@ -88,6 +88,24 @@ def _normalize_index_root(index, root, target_only):
     return indexed_root
 
 
+def scip_environment_inventory() -> bytes:
+    """The installed-package inventory scip-python reads (``--environment``), as the bytes ``prepare_scip`` writes."""
+    packages = [{"name": dist.metadata["Name"], "version": dist.version,
+                 "files": [str(path).replace("\\", "/") for path in dist.files or []]}
+                for dist in importlib.metadata.distributions()]
+    return json.dumps(packages).encode("utf-8")
+
+
+def scip_environment_sha256(config: ScipConfig) -> str:
+    """Digest of the environment inventory a SCIP run with ``config`` uses (spec 2026-12-02 §5.2).
+
+    Args:
+        config: SCIP settings; a configured ``environment_file`` is hashed as is.
+    """
+    data = Path(config.environment_file).resolve().read_bytes() if config.environment_file else scip_environment_inventory()
+    return hashlib.sha256(data).hexdigest()
+
+
 def prepare_scip(root: Path, files: list[Path], config: ScipConfig, trace: GraphTrace) -> tuple[dict | None, dict]:
     before = source_fingerprint(root, files)
     inputs_before = auxiliary_fingerprint(root)
@@ -125,10 +143,7 @@ def prepare_scip(root: Path, files: list[Path], config: ScipConfig, trace: Graph
             manifest_path, index_path = directory / "manifest.json", directory / "index.scip"
             environment = Path(config.environment_file).resolve() if config.environment_file else directory / "environment.json"
             if config.environment_file is None:
-                packages = [{"name": dist.metadata["Name"], "version": dist.version,
-                             "files": [str(path).replace("\\", "/") for path in dist.files or []]}
-                            for dist in importlib.metadata.distributions()]
-                environment.write_text(json.dumps(packages), encoding="utf-8")
+                environment.write_bytes(scip_environment_inventory())
             command = [*config.command, "index", "--cwd", str(root), "--project-name", root.name,
                        "--project-version", "snapshot", "--output", str(index_path), "--environment", str(environment)]
             if config.target_only:
@@ -156,7 +171,7 @@ def prepare_scip(root: Path, files: list[Path], config: ScipConfig, trace: Graph
                     raise TimeoutError(f"SCIP exceeded {config.timeout_seconds:g}s") from None
             report["log_directory"] = str(directory)
             if code:
-                raise RuntimeError(f"SCIP exited with code {code}; see {directory / 'stderr.log'}")
+                raise RuntimeError(f"SCIP exited with code {code}; see stderr.log in log_directory")  # no random path
             if before != current_fingerprint(root):
                 raise ValueError("Source files changed during SCIP indexing")
             manifest = {"sources": before, "auxiliary_inputs": inputs_before, "index_sha256": "", "root_uri": root.as_uri(),

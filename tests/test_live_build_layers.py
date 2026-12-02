@@ -108,9 +108,9 @@ def _recording_builder(monkeypatch, strip: str) -> list[dict]:
     return seen
 
 
-def _scip_stub(tmp_path: Path) -> SimpleNamespace:
-    # Stands in for a ScipConfig: the recording builder drops it; only the run-folder pruning reads it.
-    return SimpleNamespace(output_directory=tmp_path / "scip-runs")
+def _jarvis_stub() -> SimpleNamespace:
+    # Stands in for a JarvisConfig (a layer that still forces full builds): the recording builder drops it.
+    return SimpleNamespace()
 
 
 def _fake_tsg(monkeypatch) -> TsgConfig:
@@ -123,11 +123,40 @@ def _fake_tsg(monkeypatch) -> TsgConfig:
 
 def test_layers_on_uses_full_build(tmp_path, monkeypatch):
     root, _ = _git_repo(tmp_path)
-    seen = _recording_builder(monkeypatch, "scip")
-    stub = _scip_stub(tmp_path)
-    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=stub))
+    seen = _recording_builder(monkeypatch, "jarvis")
+    stub = _jarvis_stub()
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(jarvis=stub))
     assert live.run()["mode"] == "cold" and live.run()["mode"] == "cold"
-    assert seen and seen[0]["scip"] is stub
+    assert seen and seen[0]["jarvis"] is stub
+
+
+def test_scip_on_updates_incrementally(tmp_path, monkeypatch):
+    """Spec 2026-12-02 §5.4: SCIP (LSP as its fallback) no longer forces full builds."""
+    from test_incremental_scip import fake_scip
+
+    root, _ = _git_repo(tmp_path)
+    config, _ = fake_scip(monkeypatch, tmp_path)
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=config))
+    assert live.run()["mode"] == "cold"
+    (root / "pkg" / "mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nY = 2\n")
+    second = live.run()
+    assert second["mode"] == "incremental" and second["changed_files"] == ["pkg/mod.py"]
+    assert second["layers"]["scip"]["status"] == "ready"
+
+
+def test_lsp_alone_updates_incrementally(tmp_path, monkeypatch):
+    """Spec 2026-12-02 LSP §4.5: LSP without SCIP no longer forces full builds."""
+    from test_incremental_lsp import fake_lsp
+    from vgar.graph.lsp_resolver import LspConfig
+
+    root, _ = _git_repo(tmp_path)
+    fake_lsp(monkeypatch)
+    lsp = LspConfig(command=("fake-lsp",), output_directory=tmp_path / "lsp-runs")
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(lsp=lsp))
+    assert live.run()["mode"] == "cold"
+    (root / "pkg" / "mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nY = 2\n")
+    second = live.run()
+    assert second["mode"] == "incremental" and second["changed_files"] == ["pkg/mod.py"]
 
 
 def test_tsg_only_updates_incrementally(tmp_path, monkeypatch):
@@ -150,10 +179,10 @@ def test_tsg_fallback_still_updates_incrementally(tmp_path):
     assert second["mode"] == "incremental" and second["layers"]["tsg"]["status"] == "failed"
 
 
-def test_tsg_with_scip_stays_full(tmp_path, monkeypatch):
+def test_tsg_with_jarvis_stays_full(tmp_path, monkeypatch):
     root, _ = _git_repo(tmp_path)
-    _recording_builder(monkeypatch, "scip")
-    layers = LayerConfigs(tsg=_fake_tsg(monkeypatch), scip=_scip_stub(tmp_path))
+    _recording_builder(monkeypatch, "jarvis")
+    layers = LayerConfigs(tsg=_fake_tsg(monkeypatch), jarvis=_jarvis_stub())
     live = LiveGraphBuilder(root, tmp_path / "g.db", layers=layers)
     assert live.run()["mode"] == "cold" and live.run()["mode"] == "cold"
 
@@ -188,8 +217,8 @@ def test_unreadable_git_data_falls_back_to_cli(tmp_path, monkeypatch):
 def test_full_rebuild_with_layers_lists_changed_files(tmp_path, monkeypatch):
     """Spec 2026-11-24 §4.5: with a layer on every build is full, and changed_files still names the edited files."""
     root = write_tree(tmp_path / "plain", FILES)
-    _recording_builder(monkeypatch, "scip")   # SCIP forces full builds; TSG alone now updates incrementally
-    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=_scip_stub(tmp_path)))
+    _recording_builder(monkeypatch, "jarvis")   # Jarvis forces full builds; TSG and SCIP update incrementally
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(jarvis=_jarvis_stub()))
     assert live.run()["changed_files"] == []
     (root / "pkg/mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nX = 1\n")
     edited = live.run()
@@ -199,12 +228,20 @@ def test_full_rebuild_with_layers_lists_changed_files(tmp_path, monkeypatch):
     assert live.run()["changed_files"] == ["pkg/mod.py", "pkg/new.py"]
 
 
-def test_changed_files_survive_a_server_restart(tmp_path, monkeypatch):
-    """Final review: hosts start a new server per session; the first layered build must still name edited files."""
+@pytest.mark.parametrize("layer", ["jarvis", "scip", "tsg"])
+def test_changed_files_survive_a_server_restart(tmp_path, monkeypatch, layer):
+    """Hosts start a new server per session; its first build (full or cold incremental) must still name edited files."""
+    from test_incremental_scip import fake_scip
+
     root = write_tree(tmp_path / "plain", FILES)
-    _recording_builder(monkeypatch, "scip")
-    stub = _scip_stub(tmp_path)
-    LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=stub)).run()
+    if layer == "jarvis":
+        _recording_builder(monkeypatch, "jarvis")
+        layers = LayerConfigs(jarvis=_jarvis_stub())
+    elif layer == "scip":
+        layers = LayerConfigs(scip=fake_scip(monkeypatch, tmp_path)[0])
+    else:
+        layers = LayerConfigs(tsg=_fake_tsg(monkeypatch))
+    LiveGraphBuilder(root, tmp_path / "g.db", layers=layers).run()
     (root / "pkg/mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nX = 1\n")
-    restarted = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=stub))
+    restarted = LiveGraphBuilder(root, tmp_path / "g.db", layers=layers)
     assert restarted.run()["changed_files"] == ["pkg/mod.py"]

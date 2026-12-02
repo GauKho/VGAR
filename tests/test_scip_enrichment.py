@@ -465,3 +465,55 @@ def test_indexer_python_path_matches_inventory_interpreter(tmp_path):
     assert Path(output.read_text().strip()) == Path(sys.prefix)
     assert Path(report['python_executable']) == Path(sys.executable).absolute()
     assert not (root / 'scip-pyrightconfig.json').exists()
+
+
+def test_build_prepares_scip_through_the_hook(tmp_path):
+    """Spec 2026-12-02 §5.1: the incremental builder overrides this hook to reuse a ready index."""
+    root = tmp_path/'repo'
+    root.mkdir()
+    (root/'app.py').write_text('def f():\n    return 1\n', encoding='utf-8')
+
+    class Hooked(PythonGraphBuilder):
+        def _prepare_scip(self, root, python_files):
+            return None, {"requested": "scip", "active": "static", "status": "fallback", "reason": "hook"}
+
+    graph = Hooked(repo_key='demo/hook', repository_revision='t', scip=ScipConfig(command=('x',))).build(root)
+    assert graph['statistics']['resolver']['reason'] == 'hook'
+
+
+def test_environment_digest_helper(tmp_path):
+    from vgar.graph.scip_resolver import scip_environment_inventory, scip_environment_sha256
+    assert scip_environment_sha256(ScipConfig()) == hashlib.sha256(scip_environment_inventory()).hexdigest()
+    inventory = tmp_path/'env.json'
+    inventory.write_text('[]', encoding='utf-8')
+    assert scip_environment_sha256(ScipConfig(environment_file=inventory)) == hashlib.sha256(b'[]').hexdigest()
+
+
+def test_environment_digest_matches_a_real_scip_report(tmp_path):
+    from git_fixture import write_tree
+    from resolver_fixture import CHAIN
+    from vgar.graph.layer_config import SCIP_RUNTIME, layer_configs
+    from vgar.graph.scip_resolver import prepare_scip, scip_environment_sha256
+    if not (SCIP_RUNTIME.exists() and shutil.which("node")):
+        pytest.skip("SCIP runtime or node not installed")
+    root = write_tree(tmp_path/'repo', {k: v.encode() for k, v in CHAIN.items()})
+    config = layer_configs({"VGAR_SCIP_ENTRY": str(SCIP_RUNTIME), "VGAR_NODE": shutil.which("node"),
+                            "VGAR_GRAPH_DATABASE": str(tmp_path/'g.db')}).scip
+    _, report = prepare_scip(root, discover_python_files(root), config, GraphTrace())
+    assert report['status'] == 'ready' and report['environment_sha256'] == scip_environment_sha256(config)
+
+
+def test_scip_exit_failure_reason_has_no_run_folder(tmp_path):
+    """Spec 2026-12-02 LSP §4.6: a failing SCIP gives the same reason on every build (the run folder is random)."""
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node not installed")
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "app.py").write_text("def f():\n    return 1\n", encoding="utf-8")
+    script = tmp_path / "fail.js"
+    script.write_text("process.exit(1)\n", encoding="utf-8")
+    config = ScipConfig(command=(node, str(script)), output_directory=tmp_path / "runs")
+    reasons = [PythonGraphBuilder(repo_key="demo/fail", repository_revision="t", scip=config).build(root)
+               ["statistics"]["resolver"]["reason"] for _ in range(2)]
+    assert reasons[0] == reasons[1] == "SCIP exited with code 1; see stderr.log in log_directory"

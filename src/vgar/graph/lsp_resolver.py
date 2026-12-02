@@ -284,6 +284,7 @@ def resolve_lsp_calls(root, nodes, calls, config, trace):
               "request_limit": config.max_requests, "total_timeout": config.total_timeout,
               "call_binding_statuses": {}}
     results, rpc = {}, None
+    timed_out = False   # a time limit hit while querying: the run's answers are discarded (spec 2026-12-02 §5.7)
     try:
         if not calls:
             report.update(status="not_needed", reason="No unresolved or weak static call bindings")
@@ -340,8 +341,7 @@ def resolve_lsp_calls(root, nodes, calls, config, trace):
                             break
                         remaining = deadline - time.monotonic()
                         if remaining <= 0:
-                            report.update(status="partial", reason="LSP total time budget exhausted")
-                            break
+                            raise TimeoutError("LSP total time budget exhausted")
                         lines = mapper.lines(call.path)
                         if lines is None:
                             results[call.node_id] = ("source_encoding_not_utf8", [])
@@ -360,9 +360,14 @@ def resolve_lsp_calls(root, nodes, calls, config, trace):
                         prefix = lines[call.line-1].encode("utf-8")[:call.column].decode("utf-8")
                         character = len(prefix[:-1].encode("utf-16-le")) // 2
                         report["request_count"] += 1
-                        response = rpc.request("textDocument/definition", {"textDocument": {"uri": uri},
-                            "position": {"line": call.line-1, "character": character}},
-                            min(config.request_timeout, remaining))
+                        try:
+                            response = rpc.request("textDocument/definition", {"textDocument": {"uri": uri},
+                                "position": {"line": call.line-1, "character": character}},
+                                min(config.request_timeout, remaining))
+                        except TimeoutError:
+                            if remaining < config.request_timeout:   # the budget, not the request limit, ran out
+                                raise TimeoutError("LSP total time budget exhausted") from None
+                            raise
                         status, targets = mapper.map(response)
                         results[call.node_id] = (status, targets)
                         trace.emit("lsp_call_result", node_id=call.node_id, path=call.path,
@@ -371,10 +376,16 @@ def resolve_lsp_calls(root, nodes, calls, config, trace):
                     if rpc is not None:
                         rpc.close()
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, AttributeError) as error:
+        # Answers kept after a time limit would depend on machine speed; a defined static result does not.
+        timed_out = isinstance(error, TimeoutError) and report["status"] == "ready"
+        discarded = len(results) if timed_out else 0
+        if timed_out:
+            results.clear()
         report.update(status="partial" if results else "fallback", reason=str(error), error_type=type(error).__name__)
         if not results:
             report["active"] = "static"
-        trace.emit("lsp_fallback", reason=report["reason"], error_type=report["error_type"], retained_results=len(results))
+        trace.emit("lsp_fallback", reason=report["reason"], error_type=report["error_type"], retained_results=len(results),
+                   discarded_results=discarded)
         if config.strict:
             raise
     finally:
@@ -398,8 +409,8 @@ def resolve_lsp_calls(root, nodes, calls, config, trace):
         trace.emit("lsp_complete", **report)
     # Preserve why each eligible site was skipped, while keeping query statistics
     # separate from fallback placeholders and including no fabricated target.
-    skipped_reason = ("request_limit" if report["reason"] == "LSP request limit reached" else
-                      "time_budget" if report["reason"] == "LSP total time budget exhausted" else "server_failure")
+    skipped_reason = ("time_budget" if timed_out else
+                      "request_limit" if report["reason"] == "LSP request limit reached" else "server_failure")
     for call in calls:
         results.setdefault(call.node_id, (skipped_reason, []))
     return results, report

@@ -47,8 +47,12 @@ class LayerConfigs:
 
     @property
     def needs_full_build(self) -> bool:
-        """True when a layer other than tree-sitter-graph is on: those layers cannot update per file (spec 2026-12-01 §5.3)."""
-        return any(getattr(self, name) is not None for name in LAYERS if name != "tsg")
+        """True for Jarvis or Joern: those cannot update incrementally (spec 2026-12-02 §5.4, LSP §4.5).
+
+        Tree-sitter-graph updates per file; SCIP and LSP (alone or as SCIP's fallback) reuse their last result
+        while their inputs are unchanged and otherwise run over the whole repository.
+        """
+        return self.jarvis is not None or self.joern is not None
 
     def builder_kwargs(self) -> dict[str, Any]:
         """Keyword arguments for ``PythonGraphBuilder``."""
@@ -117,6 +121,19 @@ def _number(env: Mapping[str, str], name: str, default: float) -> float:
         return float(raw) if raw else default
     except ValueError:
         raise ValueError(f"{name}={raw!r} is not a number") from None
+
+
+def _positive_int(env: Mapping[str, str], name: str, default: int) -> int:
+    raw = (env.get(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        value = int(raw)
+    except ValueError:
+        value = 0
+    if value <= 0:
+        raise ValueError(f"{name}={raw!r} is not a positive integer")
+    return value
 
 
 def _on(env: Mapping[str, str], name: str) -> bool:
@@ -209,11 +226,13 @@ def layer_configs(env: Mapping[str, str]) -> LayerConfigs:
     node_path = _path(env, "VGAR_NODE")
     node = str(node_path) if node_path else "node"
     scip_entry = _path(env, "VGAR_SCIP_ENTRY")
-    scip = scip_config(scip_entry, node=node, timeout=_number(env, "VGAR_SCIP_TIMEOUT", 120), strict=False,
+    scip = scip_config(scip_entry, node=node, timeout=_number(env, "VGAR_SCIP_TIMEOUT", 600), strict=False,
                        environment=_path(env, "VGAR_SCIP_ENVIRONMENT"), native_config=False, target_only=None,
                        python=_path(env, "VGAR_SCIP_PYTHON")) if scip_entry else None
     lsp_entry = _path(env, "VGAR_LSP_ENTRY")
-    lsp = lsp_config(lsp_entry, node=node, total_timeout=30, request_timeout=5, max_requests=200,
+    lsp = lsp_config(lsp_entry, node=node, total_timeout=_number(env, "VGAR_LSP_TIMEOUT", 30),
+                     request_timeout=_number(env, "VGAR_LSP_REQUEST_TIMEOUT", 5),
+                     max_requests=_positive_int(env, "VGAR_LSP_MAX_REQUESTS", 200),
                      python=_path(env, "VGAR_LSP_PYTHON"), import_roots=("src", "lib"),
                      strict=False) if lsp_entry else None
     jarvis = JarvisConfig(image=(env.get("VGAR_JARVIS_IMAGE") or JARVIS_IMAGE).strip(),

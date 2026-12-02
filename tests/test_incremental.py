@@ -137,12 +137,9 @@ def test_incremental_noop_keeps_version_and_hits_cache(tmp_path):
     assert _normalized(document) == _normalized(before)
 
 
-def test_incremental_rejects_scip_and_lsp():
-    # G5b
-    with pytest.raises(ValueError, match="static resolver only"):
-        IncrementalGraphBuilder(REPO_KEY, REVISION, lsp=object())
-    with pytest.raises(ValueError, match="static resolver only"):
-        IncrementalGraphBuilder(REPO_KEY, REVISION, scip=object())
+def test_incremental_accepts_lsp_without_scip():
+    # G5b, replaced by spec 2026-12-02 LSP: LSP alone updates incrementally (tests/test_incremental_lsp.py)
+    IncrementalGraphBuilder(REPO_KEY, REVISION, lsp=object())
 
 
 def test_summary_counts_files_and_cache_hits(tmp_path):

@@ -194,7 +194,7 @@ class PythonGraphBuilder:
         self.trace.emit("build_start", repo_key=self.repo_key, source_count=len(python_files))
         scip_index = None
         if self.scip_config is not None:
-            scip_index, self.resolver_report = prepare_scip(root, python_files, self.scip_config, self.trace)
+            scip_index, self.resolver_report = self._prepare_scip(root, python_files)
         tsg_facts = self._collect_tsg_facts(root, python_files) if self.tsg_config is not None else {}
         joern_result = self._run_joern(root, python_files) if self.joern_config is not None else None
         jarvis_result = self._run_jarvis(root, python_files) if self.jarvis_config is not None else None
@@ -255,7 +255,7 @@ class PythonGraphBuilder:
             if current_fingerprint(root) != lsp_sources or auxiliary_fingerprint(root) != lsp_inputs:
                 raise ValueError("Repository changed before LSP resolution")
             eligible = self._lsp_eligible_calls()
-            self.lsp_results, lsp_report = resolve_lsp_calls(root, self.nodes, eligible, self.lsp_config, self.trace)
+            self.lsp_results, lsp_report = self._resolve_lsp(root, eligible)
             self.resolver_report["lsp"] = lsp_report
             if self.scip_config is None:
                 self.resolver_report.update(requested="lsp", active=lsp_report["active"],
@@ -1686,6 +1686,24 @@ class PythonGraphBuilder:
         self.tsg_report.update(status="partial" if self.tsg_report["failed_files"] else "ready",
                                file_count=len(facts), rules_sha256=self._hash_bytes(self.tsg_config.rules.read_bytes()))
         return facts
+
+    def _prepare_scip(self, root: Path, python_files: list[Path]) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        """Index the repository with SCIP; the incremental builder reuses a ready index here (spec 2026-12-02 §5.1).
+
+        Args:
+            root: Repository root.
+            python_files: The files this build extracts.
+        """
+        return prepare_scip(root, python_files, self.scip_config, self.trace)
+
+    def _resolve_lsp(self, root: Path, eligible: list[_CallRecord]) -> tuple[dict[str, tuple[str, list[str]]], dict[str, Any]]:
+        """Ask the LSP server for the eligible calls; the incremental builder reuses answers here (spec 2026-12-02 LSP §4.1).
+
+        Args:
+            root: Repository root.
+            eligible: Calls without a confident binding, sorted by position.
+        """
+        return resolve_lsp_calls(root, self.nodes, eligible, self.lsp_config, self.trace)
 
     def _run_tsg_file(self, root: Path, relative_path: str) -> TsgFileFacts:
         """One file's tree-sitter-graph facts; raises TsgError (the incremental builder caches this per file)."""

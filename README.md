@@ -295,6 +295,9 @@ the project configuration created by the three-server quick start above.
 | `VGAR_MCP_METRICS_LOG` | all | per-call metrics JSONL (default `<audit log name>.metrics.jsonl` next to the audit log) |
 | `VGAR_NODE` | graph | absolute Node.js executable; otherwise `node` must be on the server's `PATH` |
 | `VGAR_SCIP_ENTRY`, `VGAR_LSP_ENTRY` | graph | absolute path of scip-python `index.js` / pyright `langserver.index.js`; explicitly enable the corresponding resolver |
+| `VGAR_SCIP_TIMEOUT` | graph | seconds one SCIP index may take before the static fallback (default 600) |
+| `VGAR_LSP_TIMEOUT`, `VGAR_LSP_REQUEST_TIMEOUT` | graph | LSP fallback: total query budget (default 30 s) and seconds per request (default 5); hitting either discards that run's LSP answers |
+| `VGAR_LSP_MAX_REQUESTS` | graph | LSP fallback: most definition requests per build, a positive integer (default 200) |
 
 ### Symbol resolvers (proposal §5.4)
 
@@ -311,7 +314,12 @@ resolver. With both configured, SCIP runs first and LSP is a fallback. When
 neither runs, the built-in static resolver is used. `layers` in the result of
 `build_or_update_graph` says which one ran and why the others did not. Their run
 folders go to `scip-runs/` and `lsp-runs/` next to `VGAR_GRAPH_DATABASE` (the 3 newest
-are kept). With a resolver on, every build is a full build.
+are kept). With SCIP on (LSP as its fallback) updates stay incremental: SCIP re-indexes
+the whole repository when a Python file, a stub or config file, the installed packages
+or its runtime changed, and reuses its index otherwise. LSP, alone or as SCIP's
+fallback, also updates incrementally and reuses its answers while the sources, stubs,
+interpreter and limits it reads are unchanged; a SCIP failure is not retried until one of
+SCIP's inputs changes. With Jarvis or Joern every build is a full build.
 
 ## Working session (proposal §10–§11)
 
