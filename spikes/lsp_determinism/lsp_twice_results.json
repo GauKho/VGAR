@@ -1,0 +1,110 @@
+{
+  "shopflow": {
+    "runs": [
+      {
+        "status": "ready",
+        "reason": "",
+        "eligible_call_count": 163,
+        "request_count": 163,
+        "resolved_count": 52,
+        "unqueried_call_count": 0,
+        "duration_ms": 3234.0,
+        "call_binding_statuses": {
+          "external_or_non_callable": 108,
+          "resolved": 52,
+          "no_definition": 3
+        },
+        "semantic_sha256": "6a7e0c31413eefe681feae6b44439cdb5acf2d75a8332d6bbb45cb8eded9ac9e"
+      },
+      {
+        "status": "ready",
+        "reason": "",
+        "eligible_call_count": 163,
+        "request_count": 163,
+        "resolved_count": 52,
+        "unqueried_call_count": 0,
+        "duration_ms": 3125.0,
+        "call_binding_statuses": {
+          "external_or_non_callable": 108,
+          "resolved": 52,
+          "no_definition": 3
+        },
+        "semantic_sha256": "6a7e0c31413eefe681feae6b44439cdb5acf2d75a8332d6bbb45cb8eded9ac9e"
+      }
+    ],
+    "documents_equal": true,
+    "graph_version_equal": true
+  },
+  "cinehub": {
+    "runs": [
+      {
+        "status": "partial",
+        "reason": "LSP request limit reached",
+        "eligible_call_count": 861,
+        "request_count": 200,
+        "resolved_count": 40,
+        "unqueried_call_count": 661,
+        "duration_ms": 3032.0,
+        "call_binding_statuses": {
+          "resolved": 40,
+          "no_definition": 34,
+          "external_or_non_callable": 126
+        },
+        "semantic_sha256": "8e069435619e290789c7dc5a59c266f3f215edbbee8be1d2984f6fd9549ae038"
+      },
+      {
+        "status": "partial",
+        "reason": "LSP request limit reached",
+        "eligible_call_count": 861,
+        "request_count": 200,
+        "resolved_count": 40,
+        "unqueried_call_count": 661,
+        "duration_ms": 2782.0,
+        "call_binding_statuses": {
+          "resolved": 40,
+          "no_definition": 34,
+          "external_or_non_callable": 126
+        },
+        "semantic_sha256": "8e069435619e290789c7dc5a59c266f3f215edbbee8be1d2984f6fd9549ae038"
+      }
+    ],
+    "documents_equal": true,
+    "graph_version_equal": true
+  },
+  "django": {
+    "runs": [
+      {
+        "status": "partial",
+        "reason": "LSP request limit reached",
+        "eligible_call_count": 103588,
+        "request_count": 200,
+        "resolved_count": 12,
+        "unqueried_call_count": 103388,
+        "duration_ms": 6188.0,
+        "call_binding_statuses": {
+          "resolved": 12,
+          "external_or_non_callable": 152,
+          "no_definition": 36
+        },
+        "semantic_sha256": "4848c9db7efd84720471a54d54f0e6bb6ce77a71e00e0f8e23e617cd4301a64e"
+      },
+      {
+        "status": "partial",
+        "reason": "LSP request limit reached",
+        "eligible_call_count": 103588,
+        "request_count": 200,
+        "resolved_count": 12,
+        "unqueried_call_count": 103388,
+        "duration_ms": 6172.0,
+        "call_binding_statuses": {
+          "resolved": 12,
+          "external_or_non_callable": 152,
+          "no_definition": 36
+        },
+        "semantic_sha256": "4848c9db7efd84720471a54d54f0e6bb6ce77a71e00e0f8e23e617cd4301a64e"
+      }
+    ],
+    "documents_equal": true,
+    "graph_version_equal": true
+  }
+}

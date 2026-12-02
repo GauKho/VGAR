@@ -1,0 +1,536 @@
+{
+  "cinehub": {
+    "python_docs": 59,
+    "full_index_seconds": 3.0,
+    "target": {
+      "module": "cinehub/lib/money.py",
+      "function": "round_half_up",
+      "function_refs": 3,
+      "class_module": "cinehub/errors.py",
+      "class": "ValidationError",
+      "class_refs": 15
+    },
+    "steps": [
+      {
+        "step": "shift_lines (comment at top of A)",
+        "edited": [
+          "cinehub/lib/money.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": false,
+        "iface_diff_sample": [],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/lib/money.py": {
+            "seconds": 0.7,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "body_only (local in F)",
+        "edited": [
+          "cinehub/lib/money.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/lib/money.py": {
+            "seconds": 0.6,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "add_function (end of A)",
+        "edited": [
+          "cinehub/lib/money.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/_vgar_added()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/lib/money.py": {
+            "seconds": 0.7,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "return_type (F returns None first)",
+        "edited": [
+          "cinehub/lib/money.py"
+        ],
+        "full_seconds": 3.2,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/lib/money.py": {
+            "seconds": 0.7,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "rename_F (callers dangling)",
+        "edited": [
+          "cinehub/lib/money.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up().",
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up().(denominator)",
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up().(numerator)",
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up_vgar().",
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up_vgar().(denominator)",
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.lib.money`/round_half_up_vgar().(numerator)"
+        ],
+        "dependents_changed": 3,
+        "dependents_changed_sample": [
+          "cinehub/services/loyalty.py",
+          "cinehub/services/reviews.py",
+          "tests/unit/test_lib.py"
+        ],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/lib/money.py": {
+            "seconds": 0.6,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "class_attribute (C gets _vgar_attr)",
+        "edited": [
+          "cinehub/errors.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.errors`/ValidationError#_vgar_attr."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 22,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/errors.py": {
+            "seconds": 0.6,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix cinehub/config.py",
+        "edited": [
+          "cinehub/config.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.config`/Settings#seat_hold_ttl_minutes."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 1,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/config.py": {
+            "seconds": 0.7,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix cinehub/models/user.py",
+        "edited": [
+          "cinehub/models/user.py"
+        ],
+        "full_seconds": 3.1,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.models.user`/Role#"
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 9,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/models/user.py": {
+            "seconds": 0.8,
+            "docs": 1,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix cinehub/services/bookings.py",
+        "edited": [
+          "cinehub/services/bookings.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": false,
+        "iface_diff_sample": [],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 36,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/services/bookings.py": {
+            "seconds": 1.1,
+            "docs": 12,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix cinehub/services/payments.py",
+        "edited": [
+          "cinehub/services/payments.py"
+        ],
+        "full_seconds": 2.9,
+        "iface_changed": false,
+        "iface_diff_sample": [],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/services/payments.py": {
+            "seconds": 1.1,
+            "docs": 11,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix cinehub/services/refunds.py",
+        "edited": [
+          "cinehub/services/refunds.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": false,
+        "iface_diff_sample": [],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 36,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/services/refunds.py": {
+            "seconds": 1.1,
+            "docs": 14,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix cinehub/services/seats.py",
+        "edited": [
+          "cinehub/services/seats.py"
+        ],
+        "full_seconds": 2.9,
+        "iface_changed": false,
+        "iface_diff_sample": [],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 37,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/services/seats.py": {
+            "seconds": 1.1,
+            "docs": 11,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "real_fix all files",
+        "edited": [
+          "cinehub/config.py",
+          "cinehub/models/user.py",
+          "cinehub/services/bookings.py",
+          "cinehub/services/payments.py",
+          "cinehub/services/refunds.py",
+          "cinehub/services/seats.py"
+        ],
+        "full_seconds": 3.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.config`/Settings#seat_hold_ttl_minutes.",
+          "scip-python python cinehub_workspace_main_clean snapshot `cinehub.models.user`/Role#"
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 35,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "cinehub/config.py": {
+            "seconds": 0.7,
+            "docs": 1,
+            "equal_to_full": true
+          },
+          "cinehub/models/user.py": {
+            "seconds": 0.8,
+            "docs": 1,
+            "equal_to_full": true
+          },
+          "cinehub/services/bookings.py": {
+            "seconds": 1.1,
+            "docs": 12,
+            "equal_to_full": true
+          },
+          "cinehub/services/payments.py": {
+            "seconds": 1.0,
+            "docs": 11,
+            "equal_to_full": true
+          },
+          "cinehub/services/refunds.py": {
+            "seconds": 1.1,
+            "docs": 14,
+            "equal_to_full": true
+          },
+          "cinehub/services/seats.py": {
+            "seconds": 1.1,
+            "docs": 11,
+            "equal_to_full": true
+          }
+        }
+      }
+    ]
+  },
+  "django": {
+    "python_docs": 2544,
+    "full_index_seconds": 110.0,
+    "target": {
+      "module": "django/db/models/deletion.py",
+      "function": "CASCADE",
+      "function_refs": 143,
+      "class_module": "django/db/models/deletion.py",
+      "class": "Collector",
+      "class_refs": 5
+    },
+    "steps": [
+      {
+        "step": "shift_lines (comment at top of A)",
+        "edited": [
+          "django/db/models/deletion.py"
+        ],
+        "full_seconds": 116.2,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add_field_update().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#can_fast_delete().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#collect().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#get_del_batches().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#related_objects()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 1248,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "django/db/models/deletion.py": {
+            "seconds": 16.1,
+            "docs": 106,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "body_only (local in F)",
+        "edited": [
+          "django/db/models/deletion.py"
+        ],
+        "full_seconds": 110.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add_field_update().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#can_fast_delete().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#collect().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#get_del_batches().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#related_objects()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 1626,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "django/db/models/deletion.py": {
+            "seconds": 16.0,
+            "docs": 106,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "add_function (end of A)",
+        "edited": [
+          "django/db/models/deletion.py"
+        ],
+        "full_seconds": 111.5,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/_vgar_added().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add_field_update().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#can_fast_delete().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#collect().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#get_del_batches()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 1248,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "django/db/models/deletion.py": {
+            "seconds": 16.3,
+            "docs": 106,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "return_type (F returns None first)",
+        "edited": [
+          "django/db/models/deletion.py"
+        ],
+        "full_seconds": 110.3,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add_field_update().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#can_fast_delete().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#collect().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#get_del_batches().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#related_objects()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 1248,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "django/db/models/deletion.py": {
+            "seconds": 15.8,
+            "docs": 106,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "rename_F (callers dangling)",
+        "edited": [
+          "django/db/models/deletion.py"
+        ],
+        "full_seconds": 113.0,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/CASCADE().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/CASCADE().(collector)",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/CASCADE().(field)",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/CASCADE().(sub_objs)",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/CASCADE().(using)",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/CASCADE_vgar()."
+        ],
+        "dependents_changed": 143,
+        "dependents_changed_sample": [
+          "django/contrib/admin/migrations/0001_initial.py",
+          "django/contrib/admin/models.py",
+          "django/contrib/admin/widgets.py",
+          "django/contrib/auth/migrations/0001_initial.py",
+          "django/contrib/auth/models.py",
+          "django/contrib/contenttypes/fields.py",
+          "django/contrib/redirects/migrations/0001_initial.py",
+          "django/contrib/redirects/models.py"
+        ],
+        "closure": 1248,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "django/db/models/deletion.py": {
+            "seconds": 16.1,
+            "docs": 106,
+            "equal_to_full": true
+          }
+        }
+      },
+      {
+        "step": "class_attribute (C gets _vgar_attr)",
+        "edited": [
+          "django/db/models/deletion.py"
+        ],
+        "full_seconds": 113.1,
+        "iface_changed": true,
+        "iface_diff_sample": [
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#_vgar_attr.",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#add_field_update().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#can_fast_delete().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#collect().",
+          "scip-python python django-11087 snapshot `django.db.models.deletion`/Collector#get_del_batches()."
+        ],
+        "dependents_changed": 0,
+        "dependents_changed_sample": [],
+        "closure": 1248,
+        "missed": [],
+        "sound": true,
+        "target_only": {
+          "django/db/models/deletion.py": {
+            "seconds": 16.4,
+            "docs": 106,
+            "equal_to_full": true
+          }
+        }
+      }
+    ]
+  }
+}

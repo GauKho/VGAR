@@ -1,0 +1,328 @@
+{
+  "django": {
+    "profile_mode": "managed_local",
+    "full_seconds": 117.6,
+    "files": [
+      {
+        "path": "django/__main__.py",
+        "seconds": 16.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/conf/locale/lv/formats.py",
+        "seconds": 0.6,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/contrib/admin/utils.py",
+        "seconds": 20.9,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": false,
+        "defs_equal": false
+      },
+      {
+        "path": "django/contrib/contenttypes/migrations/0002_remove_content_type_name.py",
+        "seconds": 8.9,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/contrib/gis/db/backends/utils.py",
+        "seconds": 0.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/contrib/gis/geos/prototypes/errcheck.py",
+        "seconds": 2.5,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/contrib/postgres/functions.py",
+        "seconds": 17.5,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/contrib/staticfiles/testing.py",
+        "seconds": 20.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/core/management/commands/createcachetable.py",
+        "seconds": 10.9,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": false
+      },
+      {
+        "path": "django/db/backends/mysql/compiler.py",
+        "seconds": 12.0,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/db/migrations/state.py",
+        "seconds": 17.3,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": false
+      },
+      {
+        "path": "django/http/request.py",
+        "seconds": 10.2,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": false,
+        "defs_equal": false
+      },
+      {
+        "path": "django/urls/exceptions.py",
+        "seconds": 8.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "django/views/decorators/cache.py",
+        "seconds": 10.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/admin_inlines/tests.py",
+        "seconds": 27.0,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": false
+      },
+      {
+        "path": "tests/admin_views/test_templatetags.py",
+        "seconds": 26.2,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/auth_tests/test_migrations.py",
+        "seconds": 20.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/check_framework/test_caches.py",
+        "seconds": 27.4,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/custom_columns/models.py",
+        "seconds": 11.5,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/db_functions/migrations/0002_create_test_models.py",
+        "seconds": 12.7,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/expressions_case/models.py",
+        "seconds": 13.3,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/forms_tests/field_tests/filepathfield_test_dir/b.py",
+        "seconds": 0.6,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/forms_tests/widget_tests/test_dateinput.py",
+        "seconds": 29.6,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/gis_tests/distapp/tests.py",
+        "seconds": 28.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/gis_tests/test_measure.py",
+        "seconds": 1.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": false
+      },
+      {
+        "path": "tests/invalid_models_tests/test_deprecated_fields.py",
+        "seconds": 21.7,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/messages_tests/test_api.py",
+        "seconds": 29.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/migrations/migrations_test_apps/migrated_unapplied_app/models.py",
+        "seconds": 11.7,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/migrations/test_migrations_plan/0001_initial.py",
+        "seconds": 11.3,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/migrations/test_optimizer.py",
+        "seconds": 28.5,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": false
+      },
+      {
+        "path": "tests/model_options/models/tablespaces.py",
+        "seconds": 10.4,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/postgres_tests/test_apps.py",
+        "seconds": 29.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/reserved_names/models.py",
+        "seconds": 10.3,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/shortcuts/views.py",
+        "seconds": 9.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/template_backends/apps/importerror/templatetags/broken_tags.py",
+        "seconds": 0.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/template_tests/filter_tests/test_stringformat.py",
+        "seconds": 21.3,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/template_tests/syntax_tests/test_lorem.py",
+        "seconds": 23.0,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/test_client_regress/models.py",
+        "seconds": 22.9,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/urlpatterns/path_dynamic_urls.py",
+        "seconds": 22.5,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/utils_tests/test_autoreload.py",
+        "seconds": 31.4,
+        "found": true,
+        "occ_equal": false,
+        "iface_equal": true,
+        "defs_equal": false
+      }
+    ]
+  }
+}

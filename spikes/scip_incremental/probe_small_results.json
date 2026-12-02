@@ -1,0 +1,206 @@
+{
+  "shopflow": {
+    "profile_mode": "managed_local",
+    "full_seconds": 2.1,
+    "files": [
+      {
+        "path": "shopflow/api/handlers.py",
+        "seconds": 1.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/app.py",
+        "seconds": 2.0,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/config.py",
+        "seconds": 0.6,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/errors.py",
+        "seconds": 0.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/models/customer.py",
+        "seconds": 0.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/models/order.py",
+        "seconds": 1.2,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/models/product.py",
+        "seconds": 0.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/repositories/base.py",
+        "seconds": 0.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/repositories/customer_repo.py",
+        "seconds": 1.0,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/repositories/order_repo.py",
+        "seconds": 1.3,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": false
+      },
+      {
+        "path": "shopflow/repositories/product_repo.py",
+        "seconds": 1.1,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "shopflow/services/discount.py",
+        "seconds": 0.9,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      }
+    ]
+  },
+  "cinehub": {
+    "profile_mode": "managed_local",
+    "full_seconds": 3.1,
+    "files": [
+      {
+        "path": "cinehub/api/handlers.py",
+        "seconds": 1.1,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/app.py",
+        "seconds": 2.0,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/events.py",
+        "seconds": 0.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/lib/timeutil.py",
+        "seconds": 0.7,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/models/promo.py",
+        "seconds": 0.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/models/user.py",
+        "seconds": 0.8,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/repositories/reviews.py",
+        "seconds": 1.1,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/services/bookings.py",
+        "seconds": 1.2,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/services/payments.py",
+        "seconds": 1.1,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "cinehub/services/reviews.py",
+        "seconds": 1.2,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/conftest.py",
+        "seconds": 2.1,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      },
+      {
+        "path": "tests/unit/test_lib.py",
+        "seconds": 1.3,
+        "found": true,
+        "occ_equal": true,
+        "iface_equal": true,
+        "defs_equal": true
+      }
+    ]
+  }
+}
