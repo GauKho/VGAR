@@ -6,6 +6,7 @@ setting is absent is off. Paths must be absolute, like the other ``VGAR_*`` host
 """
 from __future__ import annotations
 
+import os
 import shutil
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -23,6 +24,7 @@ from vgar.graph.tsg_extractor import TsgConfig
 ROOT = Path(__file__).resolve().parents[3]
 SCIP_RUNTIME = ROOT / "artifacts/m1/w7-w8/scip-runtime/node_modules/@sourcegraph/scip-python/index.js"
 LSP_RUNTIME = ROOT / "artifacts/m1/w5-w6/lsp-runtime/node_modules/pyright/langserver.index.js"
+TSG_RUNTIME = ROOT / "artifacts/tv2/tsg-runtime"   # bin/tree-sitter-graph(.exe) + tsdir/ (spec 2026-12-01 §5.1)
 SCIP_SHIM = ROOT / "scripts" / "scip_windows_compat.cjs"
 LAYERS = ("tsg", "scip", "lsp", "jarvis", "joern")
 # Path settings of the graph server, checked by host_config (all optional).
@@ -42,6 +44,11 @@ class LayerConfigs:
     def any_optional(self) -> bool:
         """True when any optional layer is on."""
         return any(getattr(self, name) is not None for name in LAYERS)
+
+    @property
+    def needs_full_build(self) -> bool:
+        """True when a layer other than tree-sitter-graph is on: those layers cannot update per file (spec 2026-12-01 §5.3)."""
+        return any(getattr(self, name) is not None for name in LAYERS if name != "tsg")
 
     def builder_kwargs(self) -> dict[str, Any]:
         """Keyword arguments for ``PythonGraphBuilder``."""
@@ -163,6 +170,27 @@ def default_resolver_entries(env: Mapping[str, str], *, scip_runtime: Path = SCI
             continue
         entries[name] = str(runtime.resolve())
     return entries
+
+
+def default_tsg_entries(env: Mapping[str, str], *, runtime: Path = TSG_RUNTIME) -> dict[str, str]:
+    """Settings that turn tree-sitter-graph on for the server process when its runtime is installed.
+
+    ``VGAR_TSG=off`` keeps it off; when the host set either ``VGAR_TSG_*`` setting, nothing is filled in
+    (a half pair is then reported by ``layer_configs``).
+
+    Args:
+        env: The server's settings (not modified).
+        runtime: Folder holding ``bin/tree-sitter-graph(.exe)`` and ``tsdir/`` (the ``TREE_SITTER_DIR``).
+    """
+    if (env.get("VGAR_TSG") or "").strip().lower() == "off":
+        return {}
+    if any((env.get(name) or "").strip() for name in ("VGAR_TSG_EXECUTABLE", "VGAR_TSG_TREE_SITTER_DIR")):
+        return {}
+    executable = runtime / "bin" / ("tree-sitter-graph.exe" if os.name == "nt" else "tree-sitter-graph")
+    tree_sitter_dir = runtime / "tsdir"
+    if not executable.is_file() or not tree_sitter_dir.is_dir():
+        return {}
+    return {"VGAR_TSG_EXECUTABLE": str(executable.resolve()), "VGAR_TSG_TREE_SITTER_DIR": str(tree_sitter_dir.resolve())}
 
 
 def layer_configs(env: Mapping[str, str]) -> LayerConfigs:

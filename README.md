@@ -124,6 +124,10 @@ The commands below configure SCIP with LSP fallback explicitly, plus the optiona
 tree-sitter-graph (TSG) layer: a `tree-sitter-graph` 0.12 CLI and a `TREE_SITTER_DIR`
 holding `config.json` and the compiled tree-sitter-python v0.23.6 grammar (`lib\python.dll`).
 Drop the two `VGAR_TSG_*` settings to run without TSG.
+Without them, `vgar-graph` still turns TSG on when `artifacts\tv2\tsg-runtime\bin\tree-sitter-graph.exe` and
+`artifacts\tv2\tsg-runtime\tsdir\` exist (copy `bin` and `tsdir` from the TSG install with `robocopy`, which keeps
+timestamps so the grammar is not recompiled; `tsdir\config.json` "parser-directories" must still point at the
+grammar folder). Set `VGAR_TSG=off` to keep it off; host `VGAR_TSG_*` settings win.
 
 For the optional fourth MCP, model setup and `/vgarstat`, use the separate
 [local retrieval policy guide](docs/local_retrieval_policy.md). Its launcher uses

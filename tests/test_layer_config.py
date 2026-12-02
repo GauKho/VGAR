@@ -9,6 +9,7 @@ import pytest
 from vgar.graph.layer_config import (
     LayerConfigs,
     default_resolver_entries,
+    default_tsg_entries,
     layer_configs,
     layer_summary,
     prune_runs,
@@ -179,3 +180,37 @@ def test_prune_runs_keeps_the_three_newest(tmp_path):
     prune_runs(tmp_path)
     assert sorted(p.name for p in tmp_path.iterdir()) == ["run2", "run3", "run4"]
     prune_runs(tmp_path / "missing")   # no error
+
+
+# --- TSG default (spec 2026-12-01 §5.1) -------------------------------------------------------------
+@pytest.fixture
+def tsg_runtime(tmp_path):
+    exe = tmp_path / "rt" / "bin" / ("tree-sitter-graph.exe" if os.name == "nt" else "tree-sitter-graph")
+    exe.parent.mkdir(parents=True)
+    exe.write_bytes(b"")
+    (tmp_path / "rt" / "tsdir").mkdir()
+    return tmp_path / "rt", exe
+
+
+def test_tsg_default_points_to_installed_runtime(tsg_runtime):
+    root, exe = tsg_runtime
+    assert default_tsg_entries({}, runtime=root) == {
+        "VGAR_TSG_EXECUTABLE": str(exe.resolve()), "VGAR_TSG_TREE_SITTER_DIR": str((root / "tsdir").resolve())}
+
+
+def test_tsg_off_switch(tsg_runtime):
+    assert default_tsg_entries({"VGAR_TSG": " Off "}, runtime=tsg_runtime[0]) == {}
+
+
+def test_host_tsg_settings_win(tsg_runtime, tmp_path):
+    env = {"VGAR_TSG_EXECUTABLE": str(tmp_path / "mine.exe"), "VGAR_TSG_TREE_SITTER_DIR": str(tmp_path)}
+    assert default_tsg_entries(env, runtime=tsg_runtime[0]) == {}
+
+
+def test_partial_host_tsg_settings_get_no_default(tsg_runtime, tmp_path):
+    assert default_tsg_entries({"VGAR_TSG_EXECUTABLE": str(tmp_path / "mine.exe")}, runtime=tsg_runtime[0]) == {}
+
+
+def test_missing_tsg_runtime_sets_nothing(tmp_path):
+    (tmp_path / "rt" / "tsdir").mkdir(parents=True)   # tsdir without the executable
+    assert default_tsg_entries({}, runtime=tmp_path / "rt") == {}

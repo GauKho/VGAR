@@ -17,7 +17,7 @@ from tree_sitter import Language, Node, Parser
 
 from vgar.contracts.schema import EDGE_ENDPOINTS, G_CODE_EDGE_TYPES, PROFILE_FULL_VGAR_MCP, SCHEMA_VERSION, validate_graph_document
 from vgar.graph import arch_lift, code_graph, jarvis_merge, jarvis_runner, joern_runner, layer1_rules, may_call, tsg_extractor
-from vgar.graph.variable_refs import variable_accesses
+from vgar.graph.variable_refs import VariableAccess, variable_accesses
 from vgar.graph.code_graph import JoernMethod
 from vgar.graph.jarvis_merge import Site, Target
 from vgar.graph.jarvis_runner import JarvisConfig, JarvisResult
@@ -1680,12 +1680,17 @@ class PythonGraphBuilder:
         for file_path in python_files:
             relative_path = file_path.relative_to(root).as_posix()
             try:
-                facts[relative_path] = tsg_extractor.run_file(self.tsg_config, root, relative_path)
+                facts[relative_path] = self._run_tsg_file(root, relative_path)
             except TsgError as error:
                 self.tsg_report["failed_files"].append({"path": relative_path, "reason": str(error)})
         self.tsg_report.update(status="partial" if self.tsg_report["failed_files"] else "ready",
                                file_count=len(facts), rules_sha256=self._hash_bytes(self.tsg_config.rules.read_bytes()))
         return facts
+
+    def _run_tsg_file(self, root: Path, relative_path: str) -> TsgFileFacts:
+        """One file's tree-sitter-graph facts; raises TsgError (the incremental builder caches this per file)."""
+        assert self.tsg_config is not None
+        return tsg_extractor.run_file(self.tsg_config, root, relative_path)
 
     def _merge_tsg_facts(self, root: Path, facts_by_path: dict[str, TsgFileFacts]) -> None:
         """Add HAS_METHOD/HAS_CALLSITE edges and Field/GlobalVariable/Identifier nodes from tree-sitter-graph.
@@ -1800,6 +1805,10 @@ class PythonGraphBuilder:
         added["VariableReference"] += self._add_variable_references(root, sorted(facts_by_path))
         self.tsg_report.update(added=dict(sorted(added.items())), unmatched=dict(sorted(unmatched.items())))
 
+    def _variable_accesses(self, root: Path, path: str) -> list[VariableAccess]:
+        """Variable reads/writes of one file (the incremental builder caches this per file content)."""
+        return variable_accesses((root / path).read_bytes(), path)
+
     def _add_variable_references(self, root: Path, paths: list[str]) -> int:
         """REFERENCES from a function to the GlobalVariable / Field nodes it reads or writes (spec 2026-11-15 §2).
 
@@ -1825,7 +1834,7 @@ class PythonGraphBuilder:
             if module is None:
                 continue
             table = tables.get(module.module_id, {})
-            for access in variable_accesses((root / path).read_bytes(), path):
+            for access in self._variable_accesses(root, path):
                 function = functions.get((path, f"{module.module_name}.{access.function}"))
                 if access.kind == "imported":
                     origin = table.get(access.name)

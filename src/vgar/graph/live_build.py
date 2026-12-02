@@ -84,8 +84,8 @@ class LiveGraphBuilder:
             repository_root: Repository the graph is built from; its folder name is the repo key, as in `vgar index`.
             database: SQLite file the graph server reads.
             timeout_seconds: How long one call waits for the build or update before answering TIMEOUT.
-            layers: Optional layers configured by the host; when any is on, every call is a full build
-                (incremental updates support the static resolver only).
+            layers: Optional layers configured by the host; when a layer other than tree-sitter-graph is on,
+                every call is a full build (incremental updates support the static resolver plus tree-sitter-graph).
         """
         self.root = Path(repository_root).resolve()
         self.database = Path(database)
@@ -110,8 +110,8 @@ class LiveGraphBuilder:
 
         Returns:
             ``graph_version``, ``previous_graph_version``, ``mode`` (``cold`` or ``incremental``),
-            ``changed_files``, ``nodes``, ``edges``, ``duration_ms`` and ``unchanged``. With an optional layer on
-            every build is full (``mode`` ``cold``) and ``changed_files`` lists the files that differ from the
+            ``changed_files``, ``nodes``, ``edges``, ``duration_ms`` and ``unchanged``. With an optional layer other
+            than tree-sitter-graph on every build is full (``mode`` ``cold``) and ``changed_files`` lists the files that differ from the
             last published graph.
         """
         with self._guard:
@@ -141,7 +141,7 @@ class LiveGraphBuilder:
             revision, _ = head_revision(self.root, check_dirty=False)
             # A new HEAD starts a new snapshot lineage: the cached builder carries the old revision.
             cold = self._incremental is None or previous is None or revision != self._revision
-            if self.layers.any_optional and self._file_hashes is None and previous is not None:
+            if self.layers.needs_full_build and self._file_hashes is None and previous is not None:
                 # A new server process: compare the first full build with the graph already published.
                 self._file_hashes = _file_hashes(store.load_document(previous))
             builder, document, changed = self._compute(None if cold else self._incremental, revision)
@@ -161,7 +161,7 @@ class LiveGraphBuilder:
                 store.prune_other_versions(version, str(document["repo_key"]))
             elif not store.get_sources(version):   # a graph stored before source copies existed
                 store.put_sources(version, read_graph_sources(self.root, document))
-            if self.layers.any_optional:   # only once published: a failed build must not become the comparison base
+            if self.layers.needs_full_build:   # only once published: a failed build must not become the comparison base
                 self._file_hashes = _file_hashes(document)
             job.result = {"graph_version": version, "previous_graph_version": previous,
                           "mode": "cold" if cold else "incremental", "changed_files": changed,
@@ -179,7 +179,7 @@ class LiveGraphBuilder:
 
     def _compute(self, incremental: IncrementalGraphBuilder | None, revision: str
                  ) -> tuple[IncrementalGraphBuilder | None, dict[str, Any], list[str]]:
-        if self.layers.any_optional:
+        if self.layers.needs_full_build:
             builder = PythonGraphBuilder(repo_key=self.root.name, repository_revision=revision,
                                          **self.layers.builder_kwargs())
             document = builder.build(self.root)
@@ -189,7 +189,7 @@ class LiveGraphBuilder:
                                                          if previous.get(path) != hashes.get(path))
             return None, document, changed
         if incremental is None:
-            builder = IncrementalGraphBuilder(repo_key=self.root.name, repository_revision=revision)
+            builder = IncrementalGraphBuilder(repo_key=self.root.name, repository_revision=revision, tsg=self.layers.tsg)
             return builder, builder.build(self.root), []
         document, summary = incremental.update(self.root)
         changed = sorted({*summary.changed_files, *summary.added_files, *summary.deleted_files})

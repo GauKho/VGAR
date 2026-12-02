@@ -49,6 +49,10 @@ class TsgError(RuntimeError):
     """The CLI could not produce a graph for one file."""
 
 
+class TsgTransientError(TsgError):
+    """The CLI did not finish (timeout, OS error): not a property of the file, so worth retrying."""
+
+
 def check_available(config: TsgConfig) -> tuple[str | None, str | None]:
     """Return (reason the CLI cannot be used, CLI version string)."""
     for label, path in (("executable", config.executable), ("rules", config.rules),
@@ -74,7 +78,7 @@ def run_file(config: TsgConfig, root: Path, relative_path: str) -> TsgFileFacts:
     try:
         done = subprocess.run(command, env=env, capture_output=True, timeout=config.timeout_seconds, check=False)
     except (OSError, subprocess.TimeoutExpired) as error:
-        raise TsgError(f"{relative_path}: {error}") from error
+        raise TsgTransientError(f"{relative_path}: {error}") from error
     if done.returncode != 0:
         raise TsgError(f"{relative_path}: {done.stderr.decode('utf-8', 'replace').strip()}")
     try:

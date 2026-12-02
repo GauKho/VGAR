@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from git_fixture import linear_repo, write_tree
 
 from vgar.graph.layer_config import LayerConfigs
 from vgar.graph.live_build import LiveGraphBuilder, head_revision
-from vgar.graph.tsg_extractor import TsgConfig
+from vgar.graph.tsg_extractor import TsgConfig, TsgFileFacts
 
 pytest.importorskip("dulwich")
 FILES = {"pkg/mod.py": b"LIMIT = 3\n\n\ndef f():\n    return LIMIT\n"}
@@ -92,23 +93,69 @@ def test_layers_off_uses_incremental_path(tmp_path):
     assert second["mode"] == "incremental" and all(v["status"] == "off" for v in second["layers"].values())
 
 
-def test_layers_on_uses_full_build(tmp_path, monkeypatch):
+def _recording_builder(monkeypatch, strip: str) -> list[dict]:
     from vgar.graph import live_build
 
-    root, _ = _git_repo(tmp_path)
-    seen = []
+    seen: list[dict] = []
     original = live_build.PythonGraphBuilder
 
     class Recording(original):
         def __init__(self, **kwargs):
             seen.append(kwargs)
-            super().__init__(**{k: v for k, v in kwargs.items() if k != "tsg"})
+            super().__init__(**{k: v for k, v in kwargs.items() if k != strip})
 
     monkeypatch.setattr(live_build, "PythonGraphBuilder", Recording)
-    fake = TsgConfig(executable=tmp_path / "tsg", tree_sitter_dir=tmp_path)
-    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(tsg=fake))
+    return seen
+
+
+def _scip_stub(tmp_path: Path) -> SimpleNamespace:
+    # Stands in for a ScipConfig: the recording builder drops it; only the run-folder pruning reads it.
+    return SimpleNamespace(output_directory=tmp_path / "scip-runs")
+
+
+def _fake_tsg(monkeypatch) -> TsgConfig:
+    from vgar.graph import tsg_extractor
+
+    monkeypatch.setattr(tsg_extractor, "check_available", lambda config: (None, "tree-sitter-graph 0.12.0"))
+    monkeypatch.setattr(tsg_extractor, "run_file", lambda config, root, path: TsgFileFacts())
+    return TsgConfig(executable=Path("tsg"), tree_sitter_dir=Path("."))
+
+
+def test_layers_on_uses_full_build(tmp_path, monkeypatch):
+    root, _ = _git_repo(tmp_path)
+    seen = _recording_builder(monkeypatch, "scip")
+    stub = _scip_stub(tmp_path)
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=stub))
     assert live.run()["mode"] == "cold" and live.run()["mode"] == "cold"
-    assert seen and seen[0]["tsg"] is fake
+    assert seen and seen[0]["scip"] is stub
+
+
+def test_tsg_only_updates_incrementally(tmp_path, monkeypatch):
+    root, _ = _git_repo(tmp_path)
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(tsg=_fake_tsg(monkeypatch)))
+    assert live.run()["mode"] == "cold"
+    (root / "pkg" / "mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nY = 2\n")
+    second = live.run()
+    assert second["mode"] == "incremental" and second["changed_files"] == ["pkg/mod.py"]
+    assert second["layers"]["tsg"]["status"] == "ready"
+
+
+def test_tsg_fallback_still_updates_incrementally(tmp_path):
+    root, _ = _git_repo(tmp_path)
+    missing = TsgConfig(executable=tmp_path / "no-such-tsg", tree_sitter_dir=tmp_path)
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(tsg=missing))
+    assert live.run()["mode"] == "cold"
+    (root / "pkg" / "mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nY = 2\n")
+    second = live.run()
+    assert second["mode"] == "incremental" and second["layers"]["tsg"]["status"] == "failed"
+
+
+def test_tsg_with_scip_stays_full(tmp_path, monkeypatch):
+    root, _ = _git_repo(tmp_path)
+    _recording_builder(monkeypatch, "scip")
+    layers = LayerConfigs(tsg=_fake_tsg(monkeypatch), scip=_scip_stub(tmp_path))
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=layers)
+    assert live.run()["mode"] == "cold" and live.run()["mode"] == "cold"
 
 
 def test_failed_layer_is_reported_and_build_continues(tmp_path):
@@ -138,11 +185,11 @@ def test_unreadable_git_data_falls_back_to_cli(tmp_path, monkeypatch):
     assert head_revision(root) == ("cli", False)
 
 
-def test_full_rebuild_with_layers_lists_changed_files(tmp_path):
+def test_full_rebuild_with_layers_lists_changed_files(tmp_path, monkeypatch):
     """Spec 2026-11-24 §4.5: with a layer on every build is full, and changed_files still names the edited files."""
     root = write_tree(tmp_path / "plain", FILES)
-    missing = TsgConfig(executable=tmp_path / "no-such-tsg", tree_sitter_dir=tmp_path)
-    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(tsg=missing))
+    _recording_builder(monkeypatch, "scip")   # SCIP forces full builds; TSG alone now updates incrementally
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=_scip_stub(tmp_path)))
     assert live.run()["changed_files"] == []
     (root / "pkg/mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nX = 1\n")
     edited = live.run()
@@ -152,11 +199,12 @@ def test_full_rebuild_with_layers_lists_changed_files(tmp_path):
     assert live.run()["changed_files"] == ["pkg/mod.py", "pkg/new.py"]
 
 
-def test_changed_files_survive_a_server_restart(tmp_path):
+def test_changed_files_survive_a_server_restart(tmp_path, monkeypatch):
     """Final review: hosts start a new server per session; the first layered build must still name edited files."""
     root = write_tree(tmp_path / "plain", FILES)
-    missing = TsgConfig(executable=tmp_path / "no-such-tsg", tree_sitter_dir=tmp_path)
-    LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(tsg=missing)).run()
+    _recording_builder(monkeypatch, "scip")
+    stub = _scip_stub(tmp_path)
+    LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=stub)).run()
     (root / "pkg/mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nX = 1\n")
-    restarted = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(tsg=missing))
+    restarted = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(scip=stub))
     assert restarted.run()["changed_files"] == ["pkg/mod.py"]

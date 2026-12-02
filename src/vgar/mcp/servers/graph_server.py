@@ -41,8 +41,9 @@ from vgar.repair.patch_evidence import require_diff, resolve_diff, with_checked_
 logger = logging.getLogger("vgar.mcp.servers.graph_server" if __name__ == "__main__" else __name__)
 
 if __name__ == "__main__":  # started by a host: everything it works on comes from the host configuration
-    from vgar.graph.layer_config import default_resolver_entries
+    from vgar.graph.layer_config import default_resolver_entries, default_tsg_entries
     os.environ.update(default_resolver_entries(os.environ))   # SCIP/LSP on when installed (spec 2026-11-24 §4.1)
+    os.environ.update(default_tsg_entries(os.environ))   # TSG on when installed (spec 2026-12-01 §5.1)
     require_host_config("graph")
 
 

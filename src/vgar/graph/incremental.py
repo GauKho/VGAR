@@ -3,7 +3,7 @@
 Each update's document equals ``PythonGraphBuilder.build`` on the same source (G3). Extraction results are cached
 per file; every link phase runs over the whole repository exactly as in a full build, so name-index effects across
 files (a name losing uniqueness, re-exports, aliases) need no dependency tracking. Complexity: parsing is O(changed
-files), linking is O(repository). Static resolver only; the cache lives in memory.
+files), linking is O(repository). Static resolver, optionally with tree-sitter-graph; the cache lives in memory.
 Design: docs/superpowers/specs/2026-11-01-m1-w11-incremental-design.md
 """
 from __future__ import annotations
@@ -16,6 +16,8 @@ from typing import Any
 
 from vgar.contracts.schema import validate_graph_document
 from vgar.graph.builder import RESOLVER_PROFILE, PythonGraphBuilder
+from vgar.graph.tsg_extractor import TsgConfig, TsgError, TsgFileFacts, TsgTransientError
+from vgar.graph.variable_refs import VariableAccess
 
 _INDEXES = ("symbols_by_qualified_name", "scope_tables", "scope_parents", "unmodified_parameters", "typed_parameters")
 
@@ -31,6 +33,7 @@ class UpdateSummary:
     validate_seconds: float
     total_seconds: float
     affected_node_count: int = 0
+    tsg_runs: tuple[str, ...] = ()   # files the tree-sitter-graph CLI ran on in this update
 
 
 @dataclass
@@ -74,9 +77,14 @@ class _CachingGraphBuilder(PythonGraphBuilder):
     """A single-use full builder whose extraction and alias parsing read from / fill a shared cache."""
 
     def __init__(self, files: dict[tuple[str, str, str], _FileRecord], aliases: dict[tuple[str, str], list[tuple[str, str, dict]]],
-                 digests: dict[str, str], **kwargs: Any) -> None:
+                 digests: dict[str, str], *, tsg_facts: dict[tuple[str, str, str, str], TsgFileFacts | str] | None = None,
+                 accesses: dict[tuple[str, str], list[VariableAccess]] | None = None, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self._files, self._aliases, self._digests = files, aliases, digests
+        self._tsg_facts = {} if tsg_facts is None else tsg_facts
+        self._accesses = {} if accesses is None else accesses
+        self._rules_sha256: str | None = None
+        self.tsg_runs: list[str] = []
         self._capture: list[tuple[str, str, Any]] | None = None
         self.trusted_ids: set[str] = set()
         self.cache_hits = 0
@@ -156,6 +164,32 @@ class _CachingGraphBuilder(PythonGraphBuilder):
             self._aliases[key] = super()._alias_candidates(root, path, symbols)
         return self._aliases[key]
 
+    def _run_tsg_file(self, root: Path, relative_path: str) -> TsgFileFacts:
+        # Key: file content, rules and CLI version, so a new python.tsg or binary re-runs every file (spec §2).
+        # The merge only reads facts, so cached ones are shared across updates without copying.
+        assert self.tsg_config is not None and self.tsg_report is not None
+        if self._rules_sha256 is None:
+            self._rules_sha256 = self._hash_bytes(self.tsg_config.rules.read_bytes())
+        key = (relative_path, self._digests[relative_path], self._rules_sha256, str(self.tsg_report["version"]))
+        if key not in self._tsg_facts:
+            self.tsg_runs.append(relative_path)
+            try:
+                self._tsg_facts[key] = super()._run_tsg_file(root, relative_path)
+            except TsgTransientError:
+                raise   # a timeout or OS error says nothing about the file: run it again next update
+            except TsgError as error:
+                self._tsg_facts[key] = str(error)   # a failed file is not retried until its bytes change
+        cached = self._tsg_facts[key]
+        if isinstance(cached, str):
+            raise TsgError(cached)
+        return cached
+
+    def _variable_accesses(self, root: Path, path: str) -> list[VariableAccess]:
+        key = (path, self._digests[path])
+        if key not in self._accesses:
+            self._accesses[key] = super()._variable_accesses(root, path)
+        return self._accesses[key]
+
     def _validate(self, document: dict[str, Any]) -> None:
         started = time.perf_counter()
         validate_graph_document(document, trusted_ids=frozenset(self.trusted_ids))
@@ -166,12 +200,15 @@ class IncrementalGraphBuilder:
     """Keeps per-file extraction results across updates of one repository snapshot lineage."""
 
     def __init__(self, repo_key: str, repository_revision: str, *, source_roots: tuple[str, ...] = ("src",),
-                 scip: Any = None, lsp: Any = None) -> None:
+                 scip: Any = None, lsp: Any = None, tsg: TsgConfig | None = None) -> None:
         if scip is not None or lsp is not None:
             raise ValueError("incremental update supports the static resolver only; run a full build")
-        self._options = {"repo_key": repo_key, "repository_revision": repository_revision, "source_roots": source_roots}
+        self._options = {"repo_key": repo_key, "repository_revision": repository_revision, "source_roots": source_roots,
+                         "tsg": tsg}
         self._files: dict[tuple[str, str, str], _FileRecord] = {}
         self._aliases: dict[tuple[str, str], list[tuple[str, str, dict]]] = {}
+        self._tsg_facts: dict[tuple[str, str, str, str], TsgFileFacts | str] = {}
+        self._accesses: dict[tuple[str, str], list[VariableAccess]] = {}
         self._digests: dict[str, str] = {}
         self._document: dict[str, Any] | None = None
 
@@ -179,13 +216,16 @@ class IncrementalGraphBuilder:
         """First build (or rebuild from an empty cache)."""
         self._files.clear()
         self._aliases.clear()
+        self._tsg_facts.clear()
+        self._accesses.clear()
         self._digests, self._document = {}, None
         return self.update(root)[0]
 
     def update(self, root: str | Path) -> tuple[dict[str, Any], UpdateSummary]:
         started = time.perf_counter()
         root = Path(root).resolve()
-        builder = _CachingGraphBuilder(self._files, self._aliases, {}, **self._options)
+        builder = _CachingGraphBuilder(self._files, self._aliases, {}, tsg_facts=self._tsg_facts,
+                                       accesses=self._accesses, **self._options)
         paths = [path.relative_to(root).as_posix() for path in builder._discover_python_files(root)]
         digests = {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in paths}
         builder._digests = digests
@@ -198,12 +238,16 @@ class IncrementalGraphBuilder:
             del self._files[key]
         for key in [key for key in self._aliases if (key[0], key[1], RESOLVER_PROFILE) not in live]:
             del self._aliases[key]
+        for cache in (self._tsg_facts, self._accesses):
+            for key in [key for key in cache if digests.get(key[0]) != key[1]]:
+                del cache[key]
         document = builder.build(root)
         total = time.perf_counter() - started
         summary = UpdateSummary(changed_files=changed, added_files=added, deleted_files=deleted,
                                 cache_hits=builder.cache_hits, total_files=len(paths),
                                 extract_seconds=builder.extract_seconds, validate_seconds=builder.validate_seconds,
                                 total_seconds=total,
-                                affected_node_count=affected_node_count(self._document, document))
+                                affected_node_count=affected_node_count(self._document, document),
+                                tsg_runs=tuple(sorted(builder.tsg_runs)))
         self._digests, self._document = digests, document
         return document, summary
