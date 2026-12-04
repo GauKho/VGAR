@@ -52,10 +52,13 @@ def run(name: str, source: Path, mode: str) -> dict:
         env["VGAR_SCIP_TIMEOUT"] = "0.01"
     if mode == "lsp-only":
         del env["VGAR_SCIP_ENTRY"]
+    if mode == "jarvis":   # SCIP + LSP + TSG + JARVIS (spec 2026-12-03 §5.3); needs Docker and vgar/jarvis-analyzer:v1.0
+        env["VGAR_JARVIS"] = "1"
     layers = layer_configs(env)
     process = psutil.Process()
     try:
-        builder = IncrementalGraphBuilder(work.name, REVISION, scip=layers.scip, lsp=layers.lsp, tsg=layers.tsg)
+        builder = IncrementalGraphBuilder(work.name, REVISION, scip=layers.scip, lsp=layers.lsp, tsg=layers.tsg,
+                                          jarvis=layers.jarvis)
         started = time.perf_counter()
         builder.build(work)
         cold = time.perf_counter() - started
@@ -69,6 +72,7 @@ def run(name: str, source: Path, mode: str) -> dict:
             resolver = document["statistics"]["resolver"]
             lsp = resolver.get("lsp") or {}
             row = {"step": step, "equal": comparable(document) == comparable(full), "scip_mode": summary.scip_mode, "lsp_mode": summary.lsp_mode,
+                   "jarvis_mode": summary.jarvis_mode, "jarvis_seconds": round(summary.jarvis_seconds, 2),
                    "lsp_seconds": round(summary.lsp_seconds, 2),
                    "scip_seconds": round(summary.scip_seconds, 2), "update_seconds": round(summary.total_seconds, 2),
                    "full_seconds": round(full_seconds, 2), "rss_mb": round(process.memory_info().rss / 2**20),
@@ -90,7 +94,7 @@ def run(name: str, source: Path, mode: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
-    parser.add_argument("mode", choices=("scip", "lsp", "lsp-only"))
+    parser.add_argument("mode", choices=("scip", "lsp", "lsp-only", "jarvis"))
     parser.add_argument("repos", nargs="+")
     args = parser.parse_args()
     report = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else {}

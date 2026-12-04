@@ -44,3 +44,17 @@ the "winner" depends on what the run saw first, hence the mismatch.
   (wrong SCIP targets today, e.g. `models.CharField(...)` -> `DateTimeField`).
 - Dropping those occurrences does NOT make target-only == full (0/15): a correct-by-luck occurrence survives in one
   mode and not the other. No sound per-file splice found.
+
+## JARVIS incremental gate (03/12/2026)
+
+Spec `docs/superpowers/specs/2026-12-03-jarvis-incremental-and-patch-static-design.md` §5.3. Mode `jarvis` = SCIP + LSP
+(fallback) + TSG + JARVIS (`VGAR_JARVIS=1`, image `vgar/jarvis-analyzer:v1.0`), run on Windows by the user.
+Results: `edit_sequence_jarvis_results.json`.
+
+| Repo | Steps equal to full build | `jarvis_mode` on source edits | JARVIS per edit | Update per edit | Full build | `no_edit` |
+|---|---|---|---|---|---|---|
+| CineHub (59 .py) | 9/9 (`ALL EQUAL`) | `full` (8/8, status ready) | 2.66–3.00 s | 8.09–8.78 s | 14.24–15.75 s | `reused`, 1.02 s |
+
+Before this change JARVIS forced a full build on every update (~15 s on CineHub). The edit sequence has no test-only
+edit, so "test-only edit reuses JARVIS" is covered by unit tests only (`tests/test_incremental_jarvis.py`). ShopFlow
+not run yet.
