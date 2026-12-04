@@ -59,18 +59,32 @@ Setup:
 - No step hit an LSP time limit.
 - ShopFlow with TSG on has more than 200 LSP-eligible calls, so the request cap applies: `partial`.
 
-### django: not measured
+### django (rerun 03/12, one mode at a time)
 
-The django run (both modes) was stopped by the host before its first step finished: the machine was low on memory
-(about 3.6 GB free of 15.6 GB afterwards). The process holds the incremental builder's caches plus a full build and
-the SCIP index of about 2 500 files at the same time. Nothing was recorded, and spec §7's estimate (about 130–175 s
-per edit, about 18 s with no edit) is still unverified.
+The first django run (both modes together) was stopped by the host before its first step finished: the machine was
+low on memory (about 3.6 GB free of 15.6 GB afterwards). It was rerun on 03/12, one mode at a time (results written
+03:39 for `scip`, 08:33 for `lsp-only`). django at `%TEMP%\django-11087`: 2 545 Python files, TSG on.
 
-To rerun with more free memory, one mode at a time:
+**All 18 steps: incremental == full build.**
+
+| Mode | Cold build (s) | Edit steps | resolver per edit (s) | update (s) | full build (s) | `no_edit` | RSS (MB) |
+|---|---|---|---|---|---|---|---|
+| `scip` | 483 | SCIP `full` (8/8) | SCIP 84.8–114.1 | 108.7–141.1 | 403–647 | SCIP `reused`, 19.9 s | 2 627–3 458 |
+| `lsp-only` (in `edit_sequence_lsp_results.json`) | 404 | LSP `full` (8/8) | LSP 6.3–16.8 | 24.5–42.9 | 329–480 | LSP `reused`, 23.4 s | 722–2 956 |
+
+- With SCIP, an edit costs about 3–4× less than a full build, but SCIP still re-indexes the whole repository on every
+  source edit (85–114 s of the 109–141 s). Spec §7's estimate (about 130–175 s per edit, about 18 s with no edit) is
+  close: measured 109–141 s and 19.9 s.
+- LSP alone is about 10–15× faster than a full build per edit. Its `no_edit` (23.4 s) is not much below its edit steps:
+  most of that time is outside LSP (0.7 s), in the rest of the update on 2 545 files.
+- Full-build times vary between steps (403–647 s for `scip`) on the same machine; single runs.
+- Memory grows across the run (SCIP mode up to about 3.5 GB RSS), which is why the two modes had to run separately.
+
+To rerun, one mode at a time:
 
 ```
 python spikes/scip_incremental/edit_sequence_scip.py spikes/scip_incremental/edit_sequence_scip_results.json scip django=%TEMP%\django-11087
-python spikes/scip_incremental/edit_sequence_scip.py spikes/scip_incremental/edit_sequence_scip_results.json lsp django=%TEMP%\django-11087
+python spikes/scip_incremental/edit_sequence_scip.py spikes/scip_incremental/edit_sequence_lsp_results.json lsp-only django=%TEMP%\django-11087
 ```
 
 ## 4. Known limits
@@ -118,4 +132,5 @@ Limits:
 - A SCIP failure that was only transient stays remembered until the next edit.
 - LSP coverage is unchanged (200 requests).
 - The keys compute the package-inventory digest on every update, about 0.35 s each time.
-- django has not been measured.
+- django was measured in `lsp-only` mode only (9/9 equal, see §3 "django"); the `lsp` mode (SCIP forced to fail)
+  was not run on django.

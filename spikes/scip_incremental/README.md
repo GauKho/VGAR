@@ -58,3 +58,8 @@ Results: `edit_sequence_jarvis_results.json`.
 Before this change JARVIS forced a full build on every update (~15 s on CineHub). The edit sequence has no test-only
 edit, so "test-only edit reuses JARVIS" is covered by unit tests only (`tests/test_incremental_jarvis.py`). ShopFlow
 not run yet.
+
+## SCIP/LSP incremental gate on django (03/12/2026)
+
+Rows `django/scip` and `django/lsp-only` in the results files: 18/18 steps equal to a full build. Table and notes in
+`docs/status/tv2_scip_incremental_2026-12-02.md` §3 "django".
