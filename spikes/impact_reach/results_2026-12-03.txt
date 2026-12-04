@@ -1,0 +1,49 @@
+=== astropy__astropy-13033
+task astropy__astropy-13033: seeds 1 ['Method:astropy.timeseries.core.BaseTimeSeries._check_required_columns']
+impact status COMPLETE, region 63 nodes, F2P tests matched 1
+summary: {'not_reached': 1}
+  NOT REACHED within 4 hops: astropy.timeseries.tests.test_sampled.test_required_columns; call sites 23, without edge 16: ['ts.copy', 'pytest.raises', 'ts.copy', 'Column', 'pytest.raises', 'ts.copy', 'Column', 'Column']
+=== django__django-10914
+task django__django-10914: seeds 0 []
+impact status COMPLETE, region 0 nodes, F2P tests matched 1
+summary: {'not_reached': 1}
+  NOT REACHED within 4 hops: tests.test_utils.tests.OverrideSettingsTests.test_override_file_upload_permissions; call sites 3, without edge 2: ['self.assertIsNone', 'self.assertEqual']
+=== pydata__xarray-3993
+task pydata__xarray-3993: seeds 2 ['Method:xarray.core.dataarray.DataArray.integrate', 'Method:xarray.core.dataset.Dataset.integrate']
+impact status COMPLETE, region 108 nodes, F2P tests matched 1
+summary: {'needs_may': 1}
+  missed xarray.tests.test_dataset.test_integrate: non-ok edges 1, hops 1: TEST -MAY_CALL[0.3](may)-> xarray.core.dataarray.DataArray.integrate
+=== pylint-dev__pylint-4604
+task pylint-dev__pylint-4604: seeds 1 ['Method:pylint.checkers.variables.VariablesChecker._store_type_annotation_node']
+impact status COMPLETE, region 10 nodes, F2P tests matched 20
+summary: {'not_reached': 19, 'needs_may': 1}
+  NOT REACHED within 4 hops: tests.checkers.unittest_variables.TestMissingSubmodule.test_package_all; call sites 6, without edge 4: ['sys.path.insert', 'os.path.join', 'linter.reporter.finalize().strip', 'sys.path.pop']
+  NOT REACHED within 4 hops: tests.checkers.unittest_variables.TestVariablesChecker.test_all_elements_without_parent; call sites 7, without edge 5: ['astroid.extract_node', 'astroid.Const', 'node.root', 'self.checker.visit_module', 'self.checker.leave_module']
+  NOT REACHED within 4 hops: tests.checkers.unittest_variables.TestVariablesChecker.test_bitbucket_issue_78; call sites 3, without edge 1: ['astroid.parse']
+  NOT REACHED within 4 hops: tests.checkers.unittest_variables.TestVariablesChecker.test_listcomp_in_ancestors; call sites 3, without edge 1: ['astroid.parse']
+=== django__django-10973
+task django__django-10973: seeds 2 ['Function:django.db.backends.postgresql.client._escape_pgpass', 'Method:django.db.backends.postgresql.client.DatabaseClient.runshell_db']
+impact status COMPLETE, region 7 nodes, F2P tests matched 4
+summary: {'needs_may': 4}
+  missed tests.dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase.test_accent: non-ok edges 1, hops 2: TEST -CALLS[0.8](ok)-> _run_it -MAY_CALL[0.5](may)-> django.db.backends.postgresql.client.DatabaseClient.runshell_db
+  missed tests.dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase.test_basic: non-ok edges 1, hops 2: TEST -CALLS[0.8](ok)-> _run_it -MAY_CALL[0.5](may)-> django.db.backends.postgresql.client.DatabaseClient.runshell_db
+  missed tests.dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase.test_column: non-ok edges 1, hops 2: TEST -CALLS[0.8](ok)-> _run_it -MAY_CALL[0.5](may)-> django.db.backends.postgresql.client.DatabaseClient.runshell_db
+  missed tests.dbshell.test_postgresql.PostgreSqlDbshellCommandTestCase.test_nopass: non-ok edges 1, hops 2: TEST -CALLS[0.8](ok)-> _run_it -MAY_CALL[0.5](may)-> django.db.backends.postgresql.client.DatabaseClient.runshell_db
+=== matplotlib__matplotlib-20488
+task matplotlib__matplotlib-20488: seeds 1 ['Method:lib.matplotlib.image._ImageBase._make_image']
+impact status COMPLETE, region 8 nodes, F2P tests matched 1
+summary: {'not_reached': 1}
+  NOT REACHED within 4 hops: lib.matplotlib.tests.test_image.test_huge_range_log; call sites 13, without edge 6: ['np.full', 'colors.LogNorm', 'np.full', 'copy', 'plt.get_cmap', 'colors.Normalize']
+=== psf__requests-1766
+task psf__requests-1766: seeds 1 ['Method:requests.auth.HTTPDigestAuth.build_digest_header']
+impact status COMPLETE, region 9 nodes, F2P tests matched 5
+summary: {'not_reached': 5}
+  NOT REACHED within 4 hops: test_requests.RequestsTestCase.test_HTTP_200_OK_GET_ALTERNATIVE; call sites 6, without edge 1: ['getproxies']
+  NOT REACHED within 4 hops: test_requests.RequestsTestCase.test_cookie_sent_on_redirect; call sites 6, without edge 0: []
+  NOT REACHED within 4 hops: test_requests.RequestsTestCase.test_custom_content_type; call sites 5, without edge 3: ['json.dumps', 'open', 'open']
+  NOT REACHED within 4 hops: test_requests.RequestsTestCase.test_params_are_merged_case_sensitive; call sites 4, without edge 0: []
+=== sympy__sympy-12481
+task sympy__sympy-12481: seeds 1 ['Method:sympy.combinatorics.permutations.Permutation.__new__']
+impact status COMPLETE, region 29 nodes, F2P tests matched 1
+summary: {'not_reached': 1}
+  NOT REACHED within 4 hops: sympy.combinatorics.tests.test_permutations.test_args; call sites 40, without edge 2: ['Permutation(5)', 'Permutation(5)']
