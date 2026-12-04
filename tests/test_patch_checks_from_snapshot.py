@@ -488,7 +488,7 @@ def test_verify_with_details_keeps_the_full_checks(served_order):
 def test_verify_summary_of_a_passing_change_lists_unchecked_files(served):
     _edit_pricing(served[1])
     (served[1] / "scratch.py").write_text("print(1)\n", encoding="utf-8")
-    assert verify()["data"]["summary"] == ("Change verified: schema, structural, api, source_imports, port_check PASS on "
+    assert verify()["data"]["summary"] == ("Change verified: schema, structural, api, source_imports, port_check, lint, typecheck PASS on "
                                            "shop/pricing.py; not checked: new file: scratch.py")
 
 

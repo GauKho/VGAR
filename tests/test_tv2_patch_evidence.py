@@ -194,7 +194,9 @@ def test_evidence_fields_has_the_nine_proposal_fields(tmp_path):
                              run_patch_tests(service, REF, graph_version=version, failing_tests=FAILING))
     assert set(fields) == set(FIELDS)
     assert fields["tests_passed"] == "PASS" and fields["previously_failing_tests_fixed"] == "PASS"
-    assert fields["static_typecheck_passed"] == fields["lint_passed"] == fields["semantic_invariant_preserved"] == "NOT_RUN"
+    # Spec 2026-12-03 §6.2: Ruff and mypy now run in verify_patch; only the invariant field stays unmeasured.
+    assert fields["static_typecheck_passed"] == fields["lint_passed"] == "PASS"
+    assert fields["semantic_invariant_preserved"] == "NOT_RUN"
 
 
 def test_reference_patch_ranks_above_wrong_patch(tmp_path):
@@ -337,3 +339,57 @@ def test_example_environment_uses_a_real_graph_backend():
     example = (root / ".env.example").read_text(encoding="utf-8")
     assert "VGAR_GRAPH_BACKEND=demo" not in example and "VGAR_GRAPH_BACKEND=sqlite" in example
     assert "| `VGAR_GRAPH_BACKEND` | `demo` |" not in (root / "README.md").read_text(encoding="utf-8")
+
+
+# --- spec 2026-12-03 §6: Ruff and mypy in verify_patch -----------------------------------------
+
+LINT_ERROR = "--- a/auth.py\n+++ b/auth.py\n@@ -1,2 +1,2 @@\n def login(value):\n-    return bool(value)\n+    return bool(undefined_thing)\n"
+
+
+def test_verify_reports_lint_and_typecheck(tmp_path):
+    service, version = _service(tmp_path)
+    result = verify_patch(service, REF, graph_version=version)
+    assert {"lint", "typecheck"} <= set(result["checks"]), result["checks"].keys()
+    assert result["checks"]["lint"]["status"] == "PASS"
+
+
+def test_new_lint_error_fails_verify(tmp_path):
+    service, version = _service(tmp_path)
+    result = verify_patch(service, LINT_ERROR, graph_version=version)
+    assert result["status"] == "FAIL" and "NEW_LINT_ERRORS" in result["reasons"], result
+    assert result["checks"]["lint"]["details"]["introduced"][0]["code"] == "F821"
+
+
+def test_typecheck_fail_does_not_change_status(tmp_path, monkeypatch):
+    from vgar.repair import patch_static
+
+    real = patch_static.check
+
+    def typecheck_fails(before, after, *args, **kwargs):
+        result = real(before, after, *args, **kwargs)
+        return {"status": "FAIL", "details": result["details"]} if after.tool == "mypy" else result
+
+    monkeypatch.setattr(patch_static, "check", typecheck_fails)
+    service, version = _service(tmp_path)
+    result = verify_patch(service, REF, graph_version=version)
+    assert result["status"] == "PASS" and result["checks"]["typecheck"]["status"] == "FAIL"
+
+
+def test_evidence_fields_read_static_checks():
+    from vgar.repair.patch_evidence import evidence_fields
+
+    fields = evidence_fields({"status": "PASS", "checks": {"lint": {"status": "PASS"}, "typecheck": {"status": "FAIL"}}},
+                             {"status": "PASS"})
+    assert fields["lint_passed"] == "PASS" and fields["static_typecheck_passed"] == "FAIL"
+    assert fields["semantic_invariant_preserved"] == "NOT_RUN"
+
+
+def test_summary_view_names_the_new_lint_error(tmp_path):
+    from vgar.mcp.agent_output import verify_view
+    from vgar.repair.patch_evidence import with_checked_diff
+
+    service, version = _service(tmp_path)
+    result = verify_patch(service, LINT_ERROR, graph_version=version)
+    view = verify_view(with_checked_diff(result, {"source": "argument", "files": ["auth.py"], "not_checked": []}), False)
+    assert any(reason.startswith("F821 auth.py:2") for reason in view["checks"]["lint"]["reasons"]), view["checks"]["lint"]
+    assert "lint FAIL (F821 auth.py:2" in view["summary"]

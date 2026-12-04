@@ -618,7 +618,10 @@ def explain_dependency_path(source_id: str, target_id: str) -> dict[str, Any]:
 @mcp.tool()
 @instrument_mcp_tool("verify_patch_graph_constraints")
 async def verify_patch_graph_constraints(diff: str = "", details: bool = False) -> dict[str, Any]:
-    """Check a change against the graph: schema, structure, public API, import cycles and lost Ports.
+    """Check a change against the graph: schema, structure, public API, import cycles, lost Ports, Ruff and mypy.
+
+    ``lint`` (Ruff) and ``typecheck`` (mypy, on the changed files and the files importing them) count only errors
+    the change introduces. A new Ruff error makes the verdict FAIL; mypy is reported but does not change it.
 
     Call it BEFORE build_or_update_graph. The repository is never modified; the change is checked on a temporary
     copy of the source the graph was built from. ``checked_diff`` in the result says which diff was checked;

@@ -1,0 +1,4 @@
+# Ruff rules for verify_patch (spec 2026-12-03-jarvis-incremental-and-patch-static-design.md §6.2):
+# real errors only, so a new one can fail the patch.
+[lint]
+select = ["E9", "F63", "F7", "F82"]

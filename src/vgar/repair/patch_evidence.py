@@ -25,6 +25,7 @@ from vgar.graph.snapshot_sources import NO_SOURCE_COPY_HINT, materialize_snapsho
 from vgar.graph.test_selection import select_related_tests
 from vgar.mcp import pytest_runner
 from vgar.mcp.schemas import CodedToolError
+from vgar.repair import patch_static
 from vgar.repair.api_check import check_api
 from vgar.repair.patch import PatchPolicy, _bind, parse_unified_diff
 from vgar.repair.source_imports import check_source_import_cycles
@@ -188,7 +189,10 @@ def verify_patch(service: Any, diff: str, *, graph_version: str,
                 compile(raw, path, "exec", dont_inherit=True)
             except (SyntaxError, ValueError):
                 return _result("FAIL", ["CANDIDATE_SYNTAX_ERROR"], {"schema": {"status": "NOT_RUN"}}, graph_version, diff)
+        static = _StaticRun(document, copy, sorted(path for path in changed if path.endswith(".py")), source_roots)
+        for path, raw in changed.items():
             (copy / path).write_bytes(raw)
+        static_checks = static.finish()
         try:
             candidate = builder.build(copy)
             validate_graph_document(candidate)
@@ -218,15 +222,54 @@ def verify_patch(service: Any, diff: str, *, graph_version: str,
     checks = {"schema": {"status": "PASS"}, "structural": {**asdict(structure), "details": structural_details},
               "api": asdict(api), "source_imports": asdict(source_imports),
               "port_check": {"status": port_status, "details": port_check},
-              "fanout": {"status": "NOT_RUN", "details": {"reason": "fanout increase is not measured in this round"}}}
+              "fanout": {"status": "NOT_RUN", "details": {"reason": "fanout increase is not measured in this round"}},
+              **static_checks}
     states = {api.status, structure.status, source_imports.status}
     if port_status in {"FAIL", "ERROR"}:
         states.add(port_status)
+    lint_failed = static_checks["lint"]["status"] == "FAIL"   # typecheck is evidence only (spec 2026-12-03 §6.2)
+    if lint_failed:
+        states.add("FAIL")
     status = next(value for value in _ORDER if value in states)
     reasons = list(dict.fromkeys((*api.reasons, *structure.reasons, *source_imports.reasons,
-                                  *(["PUBLIC_PORT_LOST"] if port_status == "FAIL" else []))))
+                                  *(["PUBLIC_PORT_LOST"] if port_status == "FAIL" else []),
+                                  *(["NEW_LINT_ERRORS"] if lint_failed else []))))
     logger.info("verify_patch %s -> %s", diff_sha256(diff), status)
     return _result(status, reasons, checks, graph_version, diff)
+
+
+class _StaticRun:
+    """Ruff and mypy before the patch is written into ``copy``; ``finish()`` runs them after (spec 2026-12-03 §6.2).
+
+    ``verify_patch`` only accepts changes to existing files (``_bind`` reads each original), so scope files exist on
+    both sides.
+    """
+
+    def __init__(self, document: dict[str, Any], copy: Path, changed_py: list[str], source_roots: tuple[str, ...]) -> None:
+        self.copy, self.lint_scope = copy, changed_py
+        self.type_scope, self.truncated = patch_static.mypy_scope(document, changed_py)
+        self.mypy_path = [root for root in source_roots if (copy / root).is_dir()]
+        self.before = self._sources()
+        self.reports = self._run() if changed_py else None
+
+    def _sources(self) -> dict[str, str]:
+        return {path: (self.copy / path).read_text(encoding="utf-8", errors="replace")
+                for path in sorted({*self.lint_scope, *self.type_scope})}
+
+    def _run(self) -> tuple[Any, Any]:
+        return (patch_static.run_tool("ruff", self.copy, self.lint_scope),
+                patch_static.run_tool("mypy", self.copy, self.type_scope, mypy_path=self.mypy_path))
+
+    def finish(self) -> dict[str, dict[str, Any]]:
+        """``{"lint": ..., "typecheck": ...}`` checks for ``verify_patch``."""
+        if self.reports is None:
+            skipped = {"status": "NOT_RUN", "reasons": ["NO_PYTHON_CHANGES"], "details": {"reason": "NO_PYTHON_CHANGES"}}
+            return {"lint": skipped, "typecheck": dict(skipped)}
+        after_reports, after = self._run(), self._sources()
+        part = lambda scope: ({p: self.before[p] for p in scope}, {p: after[p] for p in scope})
+        return {"lint": patch_static.check(self.reports[0], after_reports[0], *part(self.lint_scope)),
+                "typecheck": patch_static.check(self.reports[1], after_reports[1], *part(self.type_scope),
+                                                scope_truncated=self.truncated)}
 
 
 class _BudgetExceeded(Exception):
@@ -334,7 +377,7 @@ def run_patch_tests(service: Any, diff: str, *, graph_version: str, failing_test
 
 
 RANKING_WEIGHTS_PATH = Path(__file__).resolve().parents[3] / "configs" / "mcp_server" / "ranking_weights.json"
-_NOT_MEASURED = ("static_typecheck_passed", "lint_passed", "semantic_invariant_preserved")
+_NOT_MEASURED = ("semantic_invariant_preserved",)
 
 
 def load_ranking_weights(path: Path = RANKING_WEIGHTS_PATH) -> dict[str, float]:
@@ -367,7 +410,8 @@ def evidence_fields(verify: dict[str, Any], tests: dict[str, Any]) -> dict[str, 
               "schema_conformance_passed": _check(verify, "schema"),
               "no_new_forbidden_dependency": forbidden.get("status") or _check(verify, "structural"),
               "public_api_compatible": _check(verify, "api"),
-              "impact_radius_acceptable": _check(verify, "port_check")}
+              "impact_radius_acceptable": _check(verify, "port_check"),
+              "lint_passed": _check(verify, "lint"), "static_typecheck_passed": _check(verify, "typecheck")}
     fields.update(dict.fromkeys(_NOT_MEASURED, "NOT_RUN"))
     return fields
 
