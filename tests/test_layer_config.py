@@ -251,4 +251,4 @@ def test_needs_full_build_only_for_layers_without_updates():
     assert not LayerConfigs(scip=object()).needs_full_build
     assert not LayerConfigs(scip=object(), lsp=fallback, tsg=object()).needs_full_build
     assert not LayerConfigs(lsp=LspConfig()).needs_full_build
-    assert LayerConfigs(jarvis=object()).needs_full_build and LayerConfigs(joern=object()).needs_full_build
+    assert not LayerConfigs(jarvis=object()).needs_full_build and LayerConfigs(joern=object()).needs_full_build

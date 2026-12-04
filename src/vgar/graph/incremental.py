@@ -21,7 +21,9 @@ from pathlib import Path
 from typing import Any
 
 from vgar.contracts.schema import validate_graph_document
+from vgar.graph import jarvis_runner
 from vgar.graph.builder import RESOLVER_PROFILE, PythonGraphBuilder
+from vgar.graph.jarvis_runner import JarvisConfig, JarvisResult
 from vgar.graph.scip_profile import auxiliary_fingerprint, runtime_fingerprint
 from vgar.graph.scip_resolver import ScipConfig, scip_environment_sha256
 from vgar.graph.tsg_extractor import TsgConfig, TsgError, TsgFileFacts, TsgTransientError
@@ -46,6 +48,8 @@ class UpdateSummary:
     scip_seconds: float = 0.0
     lsp_mode: str = "off"   # off | skipped | reused | full | failed
     lsp_seconds: float = 0.0
+    jarvis_mode: str = "off"   # off | reused | full | failed | failed_reused
+    jarvis_seconds: float = 0.0
 
 
 @dataclass
@@ -134,8 +138,14 @@ class _CachingGraphBuilder(PythonGraphBuilder):
                  accesses: dict[tuple[str, str], list[VariableAccess]] | None = None,
                  scip_cached: tuple[tuple, dict, dict] | None = None,
                  lsp_cached: tuple[tuple, dict, dict] | None = None,
-                 scip_failed: tuple[tuple, dict] | None = None, **kwargs: Any) -> None:
+                 scip_failed: tuple[tuple, dict] | None = None,
+                 jarvis_cached: tuple[tuple, JarvisResult] | None = None,
+                 jarvis_failed: tuple[tuple, JarvisResult] | None = None, **kwargs: Any) -> None:
         super().__init__(**kwargs)
+        self._jarvis_cached, self._jarvis_failed = jarvis_cached, jarvis_failed
+        self.jarvis_result, self.jarvis_failed_result = jarvis_cached, jarvis_failed
+        self.jarvis_mode = "off"
+        self.jarvis_seconds = 0.0
         self._scip_failed = scip_failed
         self.scip_failed_result = scip_failed
         self._lsp_cached = lsp_cached
@@ -156,6 +166,29 @@ class _CachingGraphBuilder(PythonGraphBuilder):
         self.cache_hits = 0
         self.extract_seconds = 0.0
         self.validate_seconds = 0.0
+
+    def _run_jarvis(self, root: Path, python_files: list[Path]) -> JarvisResult:
+        """Reuse the last JARVIS result while the files it reads are unchanged (spec 2026-12-03 §5.2)."""
+        started = time.perf_counter()
+        config = self.jarvis_config
+        inputs = sorted(path.relative_to(root).as_posix() for path in self._jarvis_files(root, python_files))
+        key = (tuple((path, self._digests[path]) for path in inputs), tuple(self.source_roots), config.image,
+               jarvis_runner.JARVIS_COMMIT)
+        for cached, mode in ((self._jarvis_cached, "reused"), (self._jarvis_failed, "failed_reused")):
+            if cached is not None and cached[0] == key:
+                result = copy.deepcopy(cached[1])
+                self._set_jarvis_report(result)
+                self.jarvis_mode, self.jarvis_seconds = mode, time.perf_counter() - started
+                return result
+        result = super()._run_jarvis(root, python_files)
+        self.jarvis_seconds = time.perf_counter() - started
+        if result.status == "ready":
+            self.jarvis_mode, self.jarvis_result = "full", (key, copy.deepcopy(result))
+        else:
+            self.jarvis_mode = "failed"
+            # A timeout or failure repeats on the same input; a missing Docker or image may be fixed meanwhile.
+            self.jarvis_failed_result = (key, copy.deepcopy(result)) if result.status in {"failed", "timeout"} else None
+        return result
 
     def _prepare_scip(self, root: Path, python_files: list[Path]) -> tuple[dict[str, Any] | None, dict[str, Any]]:
         started = time.perf_counter()
@@ -314,9 +347,12 @@ class IncrementalGraphBuilder:
     """Keeps per-file extraction results across updates of one repository snapshot lineage."""
 
     def __init__(self, repo_key: str, repository_revision: str, *, source_roots: tuple[str, ...] = ("src",),
-                 scip: Any = None, lsp: Any = None, tsg: TsgConfig | None = None) -> None:
+                 scip: Any = None, lsp: Any = None, tsg: TsgConfig | None = None,
+                 jarvis: JarvisConfig | None = None) -> None:
         self._options = {"repo_key": repo_key, "repository_revision": repository_revision, "source_roots": source_roots,
-                         "tsg": tsg, "scip": scip, "lsp": lsp}
+                         "tsg": tsg, "scip": scip, "lsp": lsp, "jarvis": jarvis}
+        self._jarvis: tuple[tuple, JarvisResult] | None = None   # (key, result) of the last ready JARVIS run
+        self._jarvis_failed: tuple[tuple, JarvisResult] | None = None   # (key, result) of the last remembered failure
         self._scip: tuple[tuple, dict, dict] | None = None   # (reuse key, index, report) of the last ready SCIP run
         self._lsp: tuple[tuple, dict, dict] | None = None   # (reuse key, results, report) of the last kept LSP run
         self._scip_failed: tuple[tuple, dict] | None = None   # (key, report) of the last remembered SCIP failure
@@ -334,6 +370,7 @@ class IncrementalGraphBuilder:
         self._tsg_facts.clear()
         self._accesses.clear()
         self._digests, self._document, self._scip, self._lsp, self._scip_failed = {}, None, None, None, None
+        self._jarvis, self._jarvis_failed = None, None
         return self.update(root)[0]
 
     def update(self, root: str | Path) -> tuple[dict[str, Any], UpdateSummary]:
@@ -341,7 +378,8 @@ class IncrementalGraphBuilder:
         root = Path(root).resolve()
         builder = _CachingGraphBuilder(self._files, self._aliases, {}, tsg_facts=self._tsg_facts,
                                        accesses=self._accesses, scip_cached=self._scip, lsp_cached=self._lsp,
-                                       scip_failed=self._scip_failed, **self._options)
+                                       scip_failed=self._scip_failed, jarvis_cached=self._jarvis,
+                                       jarvis_failed=self._jarvis_failed, **self._options)
         paths = [path.relative_to(root).as_posix() for path in builder._discover_python_files(root)]
         digests = {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in paths}
         builder._digests = digests
@@ -366,7 +404,9 @@ class IncrementalGraphBuilder:
                                 affected_node_count=affected_node_count(self._document, document),
                                 tsg_runs=tuple(sorted(builder.tsg_runs)), scip_mode=builder.scip_mode,
                                 scip_seconds=builder.scip_seconds, lsp_mode=builder.lsp_mode,
-                                lsp_seconds=builder.lsp_seconds)
+                                lsp_seconds=builder.lsp_seconds, jarvis_mode=builder.jarvis_mode,
+                                jarvis_seconds=builder.jarvis_seconds)
+        self._jarvis, self._jarvis_failed = builder.jarvis_result, builder.jarvis_failed_result
         self._lsp = builder.lsp_result
         self._scip_failed = builder.scip_failed_result
         if builder.scip_mode != "off":

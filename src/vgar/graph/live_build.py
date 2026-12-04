@@ -84,7 +84,7 @@ class LiveGraphBuilder:
             repository_root: Repository the graph is built from; its folder name is the repo key, as in `vgar index`.
             database: SQLite file the graph server reads.
             timeout_seconds: How long one call waits for the build or update before answering TIMEOUT.
-            layers: Optional layers configured by the host; with Jarvis or Joern every call is a full build
+            layers: Optional layers configured by the host; with Joern every call is a full build
                 (tree-sitter-graph, SCIP and LSP update incrementally).
         """
         self.root = Path(repository_root).resolve()
@@ -185,7 +185,7 @@ class LiveGraphBuilder:
             return None, document, self._changed_since(document)
         if incremental is None:
             builder = IncrementalGraphBuilder(repo_key=self.root.name, repository_revision=revision, tsg=self.layers.tsg,
-                                              scip=self.layers.scip, lsp=self.layers.lsp)
+                                              scip=self.layers.scip, lsp=self.layers.lsp, jarvis=self.layers.jarvis)
             document = builder.build(self.root)
             return builder, document, self._changed_since(document)
         document, summary = incremental.update(self.root)

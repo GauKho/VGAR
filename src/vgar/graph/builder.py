@@ -2016,15 +2016,24 @@ class PythonGraphBuilder:
     def _run_jarvis(self, root: Path, python_files: list[Path]) -> JarvisResult:
         """Run JARVIS on the non-test files; a run that cannot finish leaves the calls to SCIP or the static resolver."""
         assert self.jarvis_config is not None
-        files = [path for path in python_files if not self._is_test_path(path.relative_to(root).as_posix())]
+        files = self._jarvis_files(root, python_files)
         result = jarvis_runner.run_jarvis(root, files, self.source_roots, self.jarvis_config)
+        self._set_jarvis_report(result)
+        return result
+
+    def _jarvis_files(self, root: Path, python_files: list[Path]) -> list[Path]:
+        """The files JARVIS reads: non-test Python files."""
+        return [path for path in python_files if not self._is_test_path(path.relative_to(root).as_posix())]
+
+    def _set_jarvis_report(self, result: JarvisResult) -> None:
+        """Start ``jarvis_report`` for ``result``; a run that is not ready is traced as a fallback."""
+        assert self.jarvis_config is not None
         self.jarvis_report = {"status": result.status, "reason": result.reason, "image": self.jarvis_config.image,
                               "skipped_files": list(result.skipped_files), "edges_total": 0, "external": 0, "ambiguous_names": 0,
                               "no_call_site": 0, "confirmed": 0, "upgraded": 0, "new_calls": 0, "new_may_call": 0, "conflicts": 0,
                               "overflow_unresolved_calls": 0}
         if result.status != "ready":
             self.trace.emit("jarvis_fallback", status=result.status, reason=result.reason)
-        return result
 
     def _jarvis_target(self, node: dict[str, Any]) -> Target:
         if node["type"] == "Class" or "*" in node["properties"]["signature"]:

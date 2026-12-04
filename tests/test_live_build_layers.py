@@ -109,7 +109,7 @@ def _recording_builder(monkeypatch, strip: str) -> list[dict]:
 
 
 def _jarvis_stub() -> SimpleNamespace:
-    # Stands in for a JarvisConfig (a layer that still forces full builds): the recording builder drops it.
+    # Stands in for a JoernConfig (a layer that still forces full builds): the recording builder drops it.
     return SimpleNamespace()
 
 
@@ -122,12 +122,28 @@ def _fake_tsg(monkeypatch) -> TsgConfig:
 
 
 def test_layers_on_uses_full_build(tmp_path, monkeypatch):
+    """Joern still forces full builds (spec 2026-12-03 §3)."""
     root, _ = _git_repo(tmp_path)
-    seen = _recording_builder(monkeypatch, "jarvis")
+    seen = _recording_builder(monkeypatch, "joern")
     stub = _jarvis_stub()
-    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(jarvis=stub))
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(joern=stub))
     assert live.run()["mode"] == "cold" and live.run()["mode"] == "cold"
-    assert seen and seen[0]["jarvis"] is stub
+    assert seen and seen[0]["joern"] is stub
+
+
+def test_jarvis_layer_updates_incrementally(tmp_path, monkeypatch):
+    """Spec 2026-12-03 §5.2: JARVIS reuses its result by key instead of forcing full builds."""
+    from vgar.graph import jarvis_runner
+    from vgar.graph.jarvis_runner import JarvisConfig, JarvisResult
+
+    calls = []
+    monkeypatch.setattr(jarvis_runner, "run_jarvis", lambda root, files, roots, config: calls.append(1) or JarvisResult("ready"))
+    root, _ = _git_repo(tmp_path)
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(jarvis=JarvisConfig()))
+    assert live.run()["mode"] == "cold"
+    (root / "pkg" / "mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nY = 2\n")
+    assert live.run()["mode"] == "incremental"
+    assert len(calls) == 2
 
 
 def test_scip_on_updates_incrementally(tmp_path, monkeypatch):
@@ -179,10 +195,10 @@ def test_tsg_fallback_still_updates_incrementally(tmp_path):
     assert second["mode"] == "incremental" and second["layers"]["tsg"]["status"] == "failed"
 
 
-def test_tsg_with_jarvis_stays_full(tmp_path, monkeypatch):
+def test_tsg_with_joern_stays_full(tmp_path, monkeypatch):
     root, _ = _git_repo(tmp_path)
-    _recording_builder(monkeypatch, "jarvis")
-    layers = LayerConfigs(tsg=_fake_tsg(monkeypatch), jarvis=_jarvis_stub())
+    _recording_builder(monkeypatch, "joern")
+    layers = LayerConfigs(tsg=_fake_tsg(monkeypatch), joern=_jarvis_stub())
     live = LiveGraphBuilder(root, tmp_path / "g.db", layers=layers)
     assert live.run()["mode"] == "cold" and live.run()["mode"] == "cold"
 
@@ -217,8 +233,8 @@ def test_unreadable_git_data_falls_back_to_cli(tmp_path, monkeypatch):
 def test_full_rebuild_with_layers_lists_changed_files(tmp_path, monkeypatch):
     """Spec 2026-11-24 §4.5: with a layer on every build is full, and changed_files still names the edited files."""
     root = write_tree(tmp_path / "plain", FILES)
-    _recording_builder(monkeypatch, "jarvis")   # Jarvis forces full builds; TSG and SCIP update incrementally
-    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(jarvis=_jarvis_stub()))
+    _recording_builder(monkeypatch, "joern")   # Joern forces full builds; TSG, SCIP, LSP and JARVIS update incrementally
+    live = LiveGraphBuilder(root, tmp_path / "g.db", layers=LayerConfigs(joern=_jarvis_stub()))
     assert live.run()["changed_files"] == []
     (root / "pkg/mod.py").write_bytes(FILES["pkg/mod.py"] + b"\nX = 1\n")
     edited = live.run()
@@ -228,15 +244,15 @@ def test_full_rebuild_with_layers_lists_changed_files(tmp_path, monkeypatch):
     assert live.run()["changed_files"] == ["pkg/mod.py", "pkg/new.py"]
 
 
-@pytest.mark.parametrize("layer", ["jarvis", "scip", "tsg"])
+@pytest.mark.parametrize("layer", ["joern", "scip", "tsg"])
 def test_changed_files_survive_a_server_restart(tmp_path, monkeypatch, layer):
     """Hosts start a new server per session; its first build (full or cold incremental) must still name edited files."""
     from test_incremental_scip import fake_scip
 
     root = write_tree(tmp_path / "plain", FILES)
-    if layer == "jarvis":
-        _recording_builder(monkeypatch, "jarvis")
-        layers = LayerConfigs(jarvis=_jarvis_stub())
+    if layer == "joern":
+        _recording_builder(monkeypatch, "joern")
+        layers = LayerConfigs(joern=_jarvis_stub())
     elif layer == "scip":
         layers = LayerConfigs(scip=fake_scip(monkeypatch, tmp_path)[0])
     else:

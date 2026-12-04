@@ -47,12 +47,12 @@ class LayerConfigs:
 
     @property
     def needs_full_build(self) -> bool:
-        """True for Jarvis or Joern: those cannot update incrementally (spec 2026-12-02 §5.4, LSP §4.5).
+        """True for Joern only: it cannot update incrementally (spec 2026-12-02 §5.4, LSP §4.5, 2026-12-03 §5).
 
-        Tree-sitter-graph updates per file; SCIP and LSP (alone or as SCIP's fallback) reuse their last result
+        Tree-sitter-graph updates per file; SCIP, LSP (alone or as SCIP's fallback) and JARVIS reuse their last result
         while their inputs are unchanged and otherwise run over the whole repository.
         """
-        return self.jarvis is not None or self.joern is not None
+        return self.joern is not None
 
     def builder_kwargs(self) -> dict[str, Any]:
         """Keyword arguments for ``PythonGraphBuilder``."""
