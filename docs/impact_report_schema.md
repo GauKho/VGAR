@@ -131,6 +131,12 @@ Report W9 (`NOT_COMPUTED`) vẫn hợp lệ, không đổi.
 | IMPORTS | Module import module chứa X | Import `IMPORTS` module(X), rồi module chứa Import |
 | INHERITS | Class con | Class con `INHERITS` X, hoặc `INHERITS` class chủ của Method X |
 | TESTS | Test trỏ tới X | Test `TESTS` X |
+| MAY_CALL | Function/Method/Test chỉ tới được qua cạnh `MAY_CALL` (đoán theo tên, ≤ 0,5) | CallSite `MAY_CALL` X; **không** xét `min_confidence` |
+| NAMED_TEST | Test trong `test_<module>.py` / `<module>_test.py` của một file bị sửa | Quy ước tên file, không phải lời gọi; hop 1, `via` = Module của file bị sửa; thêm sau cùng |
+
+Seed là `__init__`/`__new__`: caller của class chứa nó cũng là caller của nó (lời gọi `C(...)` trỏ vào Class).
+NAMED_TEST được thêm sau mọi node tới được qua lời gọi, nên không chiếm chỗ của chúng khi đạt `max_nodes`
+(spec 2026-12-03-impact-reaches-tests-design.md).
 
 Một node được giữ một lần, ở hop nhỏ nhất. Nếu nhiều quan hệ cùng tới nó ở cùng hop, giữ quan hệ
 gặp trước theo thứ tự CALLS, IMPORTS, INHERITS, TESTS. `via` là node gần changed hơn một hop.
@@ -139,7 +145,7 @@ gặp trước theo thứ tự CALLS, IMPORTS, INHERITS, TESTS. `via` là node g
 - `status`: `COMPLETE`, hoặc `PARTIAL` khi đạt `max_nodes` (các con số risk khi đó là cận dưới).
 - `items`: `{node_id, qualified_name, path, kind, hops, relation, via}`. `qualified_name` chỉ để hiển
   thị; identity vẫn là `node_id`.
-- `max_hops` (1–5), `max_nodes` (1–1000), `min_confidence`, `traversed` (bốn quan hệ trên).
+- `max_hops` (1–5), `max_nodes` (1–1000), `min_confidence`, `traversed` (các quan hệ trên).
 - `unsupported`: quan hệ walk **không** thấy, nên impact qua đó là "chưa biết", không phải "không có":
   `REFERENCES/NOT_TRAVERSED`, và `CALLS/UNRESOLVED_CALL_SITES` với `count` = số CallSite trong graph
   không có edge CALLS đủ confidence (gọi động, gọi builtin, resolver không resolve được).

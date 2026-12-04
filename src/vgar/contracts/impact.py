@@ -96,8 +96,9 @@ class UnmappedChange(_Located):
 
 # LIFT is the proposal's Lift mapping (code -> Component), not a graph edge.
 # READS_CHANGED_VARIABLE / SHARES_STATE: opt-in impact flag follow_variable_readers (spec 2026-11-15 §3 A).
+# MAY_CALL: caller reached only through a MAY_CALL guess; NAMED_TEST: test in test_<module>.py (spec 2026-12-03).
 ImpactRelation = Literal['CALLS', 'IMPORTS', 'INHERITS', 'TESTS', 'LIFT', 'EXPOSES_PORT', 'CONSUMES_PORT', 'DEPENDS_ON',
-                         'READS_CHANGED_VARIABLE', 'SHARES_STATE']
+                         'READS_CHANGED_VARIABLE', 'SHARES_STATE', 'MAY_CALL', 'NAMED_TEST']
 
 
 class ImpactedNode(_Contract):

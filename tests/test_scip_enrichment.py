@@ -323,8 +323,10 @@ def test_chain_return_contract_keeps_possible_overrides_as_references(tmp_path, 
     assert candidate['graph_distance'] == 1
     assert any(r.startswith('MEMBER_REFERENCE:') for r in candidate['graph_rationale'])
     selected = select_related_tests(document, [refs[0]['target_id']], failing_tests=['tests/test_app.py::test_fail'])
-    assert selected['selection_mode'] == 'failing_tests'
-    assert selected['tests'] == ['tests/test_app.py::test_fail']
+    # REFERENCES never become test links; the only link is the name-based MAY_CALL guess (spec 2026-12-03).
+    assert [(c['selector'], c['reason'], c['confidence']) for c in selected['candidates']] == [
+        ('test_app.py::test_run', 'may_call', 0.5)]
+    assert selected['tests'] == ['test_app.py::test_run', 'tests/test_app.py::test_fail']
 
 
 @pytest.mark.parametrize('mutation', [

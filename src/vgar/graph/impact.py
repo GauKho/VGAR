@@ -17,6 +17,7 @@ from vgar.contracts.schema import validate_graph_document
 from vgar.repair.contracts import safe_path
 from vgar.repair.api_check import check_api, with_api_risk
 from vgar.repair.patch import PatchPolicy, _bind, parse_unified_diff
+from vgar.graph.test_selection import tests_named_for
 
 _SYMBOLS = {'Function', 'Method', 'Class'}
 
@@ -344,9 +345,13 @@ def compute_impact(report: ImpactReport, document: dict, *, max_hops: int = 2, m
         raise ValueError('Impact graph differs from the mapped graph snapshot')
     nodes = {n['id']: n for n in document['nodes']}
     parent, incoming, resolved, bases = {}, defaultdict(lambda: defaultdict(list)), set(), defaultdict(list)
+    may_incoming = defaultdict(list)
     for edge in document['edges']:
         if edge['type'] == 'CONTAINS':
             parent[edge['target_id']] = edge['source_id']
+        elif edge['type'] == 'MAY_CALL':
+            # MAY_CALL is capped at 0.5, so min_confidence would drop every one; the relation says it is a guess.
+            may_incoming[edge['target_id']].append(edge['source_id'])
         elif edge['type'] in (*_RELATIONS, 'CONSUMES_PORT', 'DEPENDS_ON') and edge['confidence'] >= min_confidence:
             incoming[edge['target_id']][edge['type']].append(edge['source_id'])
             if edge['type'] == 'CALLS':
@@ -387,8 +392,18 @@ def compute_impact(report: ImpactReport, document: dict, *, max_hops: int = 2, m
         return node_id
 
     def callers(node_id):
-        return sorted({parent[cs] for cs in incoming[node_id]['CALLS']
-                       if cs in parent and nodes[parent[cs]]['type'] in _CALLERS})
+        """(caller, 'CALLS' or 'MAY_CALL'); a changed constructor is called through its class (spec 2026-12-03)."""
+        targets = [node_id]
+        if (node_id in seeds and nodes[node_id]['name'] in _CONSTRUCTORS and node_id in parent
+                and nodes[parent[node_id]]['type'] == 'Class'):
+            targets.append(parent[node_id])
+        found = {}
+        for relation, sites in (('CALLS', [cs for t in targets for cs in incoming[t]['CALLS']]),
+                                ('MAY_CALL', [cs for t in targets for cs in may_incoming[t]])):
+            for cs in sites:
+                if cs in parent and nodes[parent[cs]]['type'] in _CALLERS:
+                    found.setdefault(parent[cs], relation)
+        return sorted(found.items())
 
     def overridden(method_id):
         """The nearest definition of this method on each branch of its ancestors (spec §4.4)."""
@@ -431,7 +446,7 @@ def compute_impact(report: ImpactReport, document: dict, *, max_hops: int = 2, m
             if node_id in seed_components:
                 yield from (('DEPENDS_ON', component) for component in sorted(set(incoming[node_id]['DEPENDS_ON'])))
             return
-        yield from (('CALLS', caller) for caller in callers(node_id))
+        yield from ((relation, caller) for caller, relation in callers(node_id))
         module = module_of(node_id)
         if module is not None:
             importers = {module_of(imp) for imp in incoming[module]['IMPORTS']}
@@ -484,10 +499,27 @@ def compute_impact(report: ImpactReport, document: dict, *, max_hops: int = 2, m
                 items.append({'node_id': reader, 'qualified_name': nodes[reader]['qualified_name'],
                               'path': nodes[reader]['path'], 'kind': nodes[reader]['type'],
                               'hops': 1, 'relation': 'SHARES_STATE', 'via': seed})
+    # NAMED_TEST: tests in test_<module>.py for a changed module, after every call-reached node so they cannot
+    # displace one under max_nodes. Tests with no static call path (CLI, plugin, visitor runs) only arrive this way.
+    changed_paths = sorted({c.path for c in report.changed} | {u.path for u in report.unmapped})
+    module_at = {n['path']: n['id'] for n in document['nodes'] if n['type'] == 'Module'}
+    stems = {}
+    for path in changed_paths:
+        stems.setdefault(Path(path).stem, path)
+    for test in tests_named_for(document, changed_paths, {nodes[s]['name'] for s in seeds}):
+        source = stems.get(Path(nodes[test]['path']).stem.removeprefix('test_').removesuffix('_test'))
+        if test in seen or module_at.get(source) is None or truncated:
+            continue
+        if len(items) == max_nodes:
+            truncated = True
+            break
+        seen.add(test)
+        items.append({'node_id': test, 'qualified_name': nodes[test]['qualified_name'], 'path': nodes[test]['path'],
+                      'kind': 'Test', 'hops': 1, 'relation': 'NAMED_TEST', 'via': module_at[source]})
     unresolved = sum(n['type'] == 'CallSite' and n['id'] not in resolved for n in document['nodes'])
     impacted = {'status': 'PARTIAL' if truncated else 'COMPLETE', 'items': items, 'max_hops': max_hops,
                 'max_nodes': max_nodes, 'min_confidence': float(min_confidence),
-                'traversed': [*_RELATIONS, *(_ARCH_RELATIONS if has_arch else ()),
+                'traversed': [*_RELATIONS, 'MAY_CALL', 'NAMED_TEST', *(_ARCH_RELATIONS if has_arch else ()),
                               *(('READS_CHANGED_VARIABLE', 'SHARES_STATE') if follow_variable_readers else ())],
                 'unsupported': [{'relation': 'REFERENCES (except python.layer1.reads.v1)' if follow_variable_readers
                                  else 'REFERENCES', 'reason': 'NOT_TRAVERSED'},
@@ -501,7 +533,7 @@ def compute_impact(report: ImpactReport, document: dict, *, max_hops: int = 2, m
     arch_names = ('public_ports_changed', 'components_affected')
     if seeds:
         values = (any(_public(nodes[s]['qualified_name']) for s in seeds),
-                  max(len(callers(s)) for s in seeds),
+                  max(sum(relation == 'CALLS' for _, relation in callers(s)) for s in seeds),
                   sum(item['kind'] in ('Function', 'Method') and item['relation'] == 'CALLS' for item in items),
                   sum(item['kind'] == 'Test' for item in items))
         features = [{'name': n, 'available': True, 'value': v} for n, v in zip(names, values)]

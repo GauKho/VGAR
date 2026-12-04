@@ -243,6 +243,12 @@ links đến code không đồng nghĩa mọi entry trong sidecar đều rỗng.
 này có reason `changed_test`/`test_target`; confidence `1.0` chỉ biểu thị identity
 của Test node, còn pytest collection vẫn do M2 kiểm.
 
+Test trong `test_<module>.py` / `<module>_test.py` của một changed path có reason
+`naming_convention`, `distance` 1, confidence 0,5 nếu test có lời gọi nhắc tên symbol được hỏi, 0,3 nếu không.
+Đây là quy ước tên file, không phải lời gọi; test đã có liên kết lời gọi giữ reason đó. Caller nối qua `MAY_CALL`
+(≤ 0,5) cũng được duyệt (test gọi thẳng qua `MAY_CALL` có reason `may_call`), và symbol `__init__`/`__new__` được nối qua class chứa nó
+(spec 2026-12-03-impact-reaches-tests-design.md).
+
 `traversal_limited=true` khi còn caller chưa duyệt vì hop limit hoặc node limit;
 caller trong vòng lặp hoặc đã tới được qua đường khác trong giới hạn không gây
 cờ này. Khi vẫn có graph candidates nhưng chưa duyệt đủ, `fallback_reason` là

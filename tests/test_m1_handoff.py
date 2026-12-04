@@ -22,18 +22,19 @@ from vgar.graph.sqlite_store import SQLiteGraphStore
 def handoff_case(tmp_path, request):
     root = tmp_path / 'source có khoảng trắng'
     root.mkdir()
+    # tests/test_flow.py is not named after app.py/money.py, so its only graph links are TESTS edges.
     if request.param == 'single':
         sources = {'app.py': 'def login(value):\n    return bool(value)\n',
-                   'tests/test_app.py': 'from app import login\ndef test_login(): assert login("ok")\n'}
+                   'tests/test_flow.py': 'from app import login\ndef test_login(): assert login("ok")\n'}
         targets = ['app.py']
     elif request.param == 'multi':
         sources = {'app.py': 'from money import tax\ndef total(value): return tax(value)\n',
                    'money.py': 'def tax(value): return value * 1.1\n',
-                   'tests/test_app.py': 'from app import total\ndef test_total(): assert total(10) == 11\n'}
+                   'tests/test_flow.py': 'from app import total\ndef test_total(): assert total(10) == 11\n'}
         targets = ['app.py', 'money.py']
     else:
         sources = {'app.py': 'class Service:\r\n    def normalize(self, name):\r\n        """Tên người dùng."""\r\n        return name.strip()\r\n',
-                   'tests/test_app.py': 'from app import Service\ndef test_normalize(): assert Service().normalize(" a ") == "a"\n'}
+                   'tests/test_flow.py': 'from app import Service\ndef test_normalize(): assert Service().normalize(" a ") == "a"\n'}
         targets = ['app.py']
     for path, source in sources.items():
         target = root / path
@@ -46,7 +47,7 @@ def handoff_case(tmp_path, request):
     service = SQLiteGraphService(store, repository_root=root, count_tokens=len, counter_label='test:characters')
     response = service.get_related_context(anchors, 10000, graph_version=doc['graph_version'], task_id='handoff')
     bundle = create_context_handoff(doc, response, root, count_tokens=len, counter_label='test:characters',
-                                    changed_paths=targets, failing_tests=['tests/test_app.py'])
+                                    changed_paths=targets, failing_tests=['tests/test_flow.py'])
     return root, doc, bundle, targets
 
 
@@ -65,7 +66,7 @@ def test_roundtrip_portable_source_and_m2_mapping(handoff_case, tmp_path):
     assert isinstance(validated, ContextPayload)
     assert {item.path for item in validated.items} >= set(targets)
     hints = adapt_test_hints(bundle['test_hints'], bundle['manifest'], destination)
-    assert hints['failing_selectors'] == ('tests/test_app.py',)
+    assert hints['failing_selectors'] == ('tests/test_flow.py',)
     assert all(hints['test_links'][path] for path in targets)
     assert all(isinstance(values, tuple) for values in hints['test_links'].values())
     output = write_context_handoff(bundle, tmp_path / 'export')
@@ -137,7 +138,7 @@ def test_identity_counter_and_source_scope_are_explicit(handoff_case):
 
 
 @pytest.mark.parametrize('selector', ['../outside.py::test_x', '--collect-only', 'missing.py::test_x',
-                                    'tests/test_app.py\n--option'])
+                                    'tests/test_flow.py\n--option'])
 def test_invalid_test_hints_rejected(handoff_case, selector):
     root, _, original, _ = handoff_case
     bundle = copy.deepcopy(original)
@@ -148,13 +149,13 @@ def test_invalid_test_hints_rejected(handoff_case, selector):
 
 def test_missing_links_keep_failing_or_selected_fallback(handoff_case):
     root, doc, bundle, targets = handoff_case
-    without_links = {**doc, 'edges': [e for e in doc['edges'] if e['type'] != 'TESTS']}
+    without_links = {**doc, 'edges': [e for e in doc['edges'] if e['type'] not in {'TESTS', 'MAY_CALL'}]}
     # A distinct graph is not reused as source binding: only build fresh test hints.
     from vgar.graph.handoff import create_test_hints
     hints = create_test_hints(without_links, bundle['manifest'], changed_paths=targets,
-                              failing_tests=['tests/test_app.py'], selected_tests=['tests'])
+                              failing_tests=['tests/test_flow.py'], selected_tests=['tests'])
     adapted = adapt_test_hints(hints, bundle['manifest'], root)
-    assert adapted['failing_selectors'] == ('tests/test_app.py',)
+    assert adapted['failing_selectors'] == ('tests/test_flow.py',)
     assert adapted['fallback_scope'] == ('tests',)
     assert all(not adapted['test_links'][path] for path in targets)
     assert hints['coverage_verified'] is False and hints['collection_verified'] is False
@@ -230,7 +231,7 @@ def test_adapter_preserves_limits_without_losing_failing_tests(handoff_case):
     diagnostics = adapted['diagnostics']
     assert targets[0] in diagnostics['limited_targets']
     assert diagnostics['link_details'][targets[0]] == hints['link_details'][targets[0]]
-    assert adapted['failing_selectors'] == ('tests/test_app.py',)
+    assert adapted['failing_selectors'] == ('tests/test_flow.py',)
     assert diagnostics['coverage_verified'] is False
     assert diagnostics['collection_verified'] is False
     # Consumer mutations must not change the source hint object.
@@ -251,14 +252,14 @@ def test_adapter_rejects_ambiguous_limit_metadata(handoff_case, field, value):
 def test_consumer_missing_links_retains_selected_scope(handoff_case, tmp_path):
     root, document, bundle, targets = handoff_case
     from vgar.graph.handoff import create_test_hints
-    without_links = {**document, 'edges': [e for e in document['edges'] if e['type'] != 'TESTS']}
+    without_links = {**document, 'edges': [e for e in document['edges'] if e['type'] not in {'TESTS', 'MAY_CALL'}]}
     bundle = copy.deepcopy(bundle)
     bundle['test_hints'] = create_test_hints(without_links, bundle['manifest'], changed_paths=targets,
-                                            failing_tests=['tests/test_app.py'], selected_tests=['tests'])
+                                            failing_tests=['tests/test_flow.py'], selected_tests=['tests'])
     exported = write_context_handoff(bundle, tmp_path / 'bundle')
     inputs = receive_context_handoff(exported, root, approved_target(document),
         count_tokens=len, counter_label='test:characters')['test_inputs']
-    assert inputs['failing_selectors'] == ('tests/test_app.py',)
+    assert inputs['failing_selectors'] == ('tests/test_flow.py',)
     assert inputs['fallback_scope'] == ('tests',)
     assert set(targets) <= set(inputs['diagnostics']['unlinked_targets'])
     assert all(inputs['diagnostics']['link_details'][path]['fallback_reason'] == 'no_graph_test_links'
@@ -277,7 +278,7 @@ def run_consumer_cli(command):
 def test_changed_files_keep_graph_candidates_and_all_explicit_inputs(handoff_case):
     root, _, bundle, targets = handoff_case
     hints = copy.deepcopy(bundle['test_hints'])
-    hints['failing_selectors'] = ['tests/test_app.py::test_other', 'tests/test_app.py']
+    hints['failing_selectors'] = ['tests/test_flow.py::test_other', 'tests/test_flow.py']
     hints['fallback_scope'] = ['tests']
     report = diagnose_changed_paths(hints, bundle['manifest'], root, targets + targets)
     assert report['changed_paths'] == tuple(sorted(targets))
@@ -306,7 +307,7 @@ def test_changed_file_mapping_gaps_are_not_hidden_by_symbol_hints(handoff_case, 
     assert report['targets'][path]['mapping_status'] == mapping
     assert report['fallback_required'] and report['fallback_available']
     assert report['requires_fallback_input'] is False
-    assert 'tests/test_app.py' in report['candidate_tests']
+    assert 'tests/test_flow.py' in report['candidate_tests']
     if mapping == 'partial_mapping':
         expected = {value for key in symbols for value in hints['test_links'].get(key, [])}
         assert set(report['targets'][path]['selectors']) == expected

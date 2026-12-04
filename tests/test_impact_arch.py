@@ -272,7 +272,7 @@ def test_max_hops_one(tmp_path: Path) -> None:
 def test_no_component_graph_is_unchanged(tmp_path: Path) -> None:
     root, doc = _case(tmp_path)
     report = _edit(root, _strip_arch(doc), *OVERRIDE_EDIT)
-    assert report.impacted.traversed == ["CALLS", "IMPORTS", "INHERITS", "TESTS"]
+    assert report.impacted.traversed == ["CALLS", "IMPORTS", "INHERITS", "TESTS", "MAY_CALL", "NAMED_TEST"]
     assert not {item.kind for item in report.impacted.items} & {"Port", "Component"}
     items = _items(report)
     assert ("storage.base.BaseStore.save", "Method") not in items and ("services.orders.save_with", "Function") not in items

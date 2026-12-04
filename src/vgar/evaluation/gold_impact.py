@@ -12,6 +12,7 @@ from typing import NamedTuple
 
 from vgar.graph.builder import PythonGraphBuilder
 from vgar.graph.impact import analyze_patch_impact
+from vgar.graph.test_selection import named_test_files
 from vgar.repair.patch import PatchPolicy
 
 
@@ -120,10 +121,7 @@ def _under(path: str, roots) -> bool:
 
 def diff_only_tests(changed_paths: list[str], test_nodes: list[dict]) -> set[str]:
     """Baseline: every test in a file named test_<module>.py or <module>_test.py for a changed module."""
-    names = set()
-    for path in changed_paths:
-        stem = Path(path).stem
-        names.update({f'test_{stem}.py', f'{stem}_test.py'})
+    names = named_test_files(changed_paths)
     return {node['id'] for node in test_nodes if Path(node['path']).name in names}
 
 

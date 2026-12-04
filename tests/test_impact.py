@@ -565,7 +565,10 @@ def test_python_only_keeps_python_sources():
 def test_impact_private_symbol_has_only_module_importers(impact_case):
     root, document = impact_case
     report = analyze(root, document, patch('@@ -15 +15 @@\n-    return helper(x)\n+    return helper(x) + 0\n', 'pkg/core.py'))
-    assert {i.node_id for i in code_items(report)} == {by_name(document, 'pkg.api'), by_name(document, 'tests.test_core')}
+    assert {i.node_id for i in code_items(report) if i.relation != 'NAMED_TEST'} == {
+        by_name(document, 'pkg.api'), by_name(document, 'tests.test_core')}
+    # tests/test_core.py is named after pkg/core.py (spec 2026-12-03), not a caller of the private symbol.
+    assert {i.qualified_name for i in code_items(report) if i.relation == 'NAMED_TEST'} == {'tests.test_core.test_helper'}
     risk = {f.name: f.value for f in report.risk.features if f.available}
     assert risk['public_symbol_changed'] is False and risk['fan_in'] == 0
 
@@ -573,7 +576,9 @@ def test_impact_private_symbol_has_only_module_importers(impact_case):
 def test_impact_without_changed_nodes_is_computed_but_risk_unavailable(impact_case):
     root, document = impact_case
     report = analyze(root, document, patch('@@ -0,0 +1 @@\n+import os\n', 'pkg/core.py'))
-    assert report.impacted.status == 'COMPLETE' and report.impacted.items == [] and report.unmapped
+    assert report.impacted.status == 'COMPLETE' and report.unmapped
+    # No symbol changed, so only the test named after pkg/core.py is in the region (spec 2026-12-03).
+    assert [(i.qualified_name, i.relation) for i in report.impacted.items] == [('tests.test_core.test_helper', 'NAMED_TEST')]
     assert report.risk.status == 'COMPLETE'
     # ports_lost is measured from the patched bytes, so it is known even when no symbol changed.
     features = {f.name: (f.available, f.reason) for f in report.risk.features if f.name != 'ports_lost'}
