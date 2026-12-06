@@ -1,0 +1,1014 @@
+{
+ "summary": {
+  "tasks": 50,
+  "median_window_files": 148.5,
+  "gold_file_touched_in_window": 29,
+  "gold_file_is_window_max": 2,
+  "gold_file_rel_median_when_touched": 0.2222222222222222,
+  "gold_file_rank_median_when_touched": 16,
+  "gold_function_changed_in_window": 13,
+  "rank_moves_raw": {
+   "gold_file_touched": {
+    "better": 10,
+    "worse": 5,
+    "same": 14
+   },
+   "not_touched": {
+    "better": 0,
+    "worse": 7,
+    "same": 14
+   }
+  },
+  "rank_moves_graphdiff": {
+   "gold_fn_changed": {
+    "better": 6,
+    "worse": 1,
+    "same": 6
+   },
+   "not_changed": {
+    "better": 0,
+    "worse": 17,
+    "same": 20
+   }
+  }
+ },
+ "tasks": [
+  {
+   "instance_id": "astropy__astropy-13033",
+   "window_commits": 50,
+   "files_in_window": 298,
+   "window_max": 6,
+   "gold_file_counts": {
+    "astropy/timeseries/core.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "astropy/timeseries/core.py::astropy.timeseries.core.BaseTimeSeries._check_required_columns": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "django__django-10914",
+   "window_commits": 50,
+   "files_in_window": 176,
+   "window_max": 18,
+   "gold_file_counts": {
+    "django/conf/global_settings.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {},
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-13989",
+   "window_commits": 50,
+   "files_in_window": 240,
+   "window_max": 4,
+   "gold_file_counts": {
+    "lib/matplotlib/axes/_axes.py": 4
+   },
+   "gold_file_rel": 1.0,
+   "gold_file_rank": 1,
+   "gold_fn_hits": {
+    "lib/matplotlib/axes/_axes.py::lib.matplotlib.axes._axes.Axes.hist": 0
+   },
+   "ranks": {
+    "r1_hist_none": 5,
+    "r1_hist_raw": 2,
+    "r1_hist_graphdiff": 5
+   }
+  },
+  {
+   "instance_id": "mwaskom__seaborn-3069",
+   "window_commits": 50,
+   "files_in_window": 191,
+   "window_max": 14,
+   "gold_file_counts": {
+    "seaborn/_core/plot.py": 14
+   },
+   "gold_file_rel": 1.0,
+   "gold_file_rank": 1,
+   "gold_fn_hits": {
+    "seaborn/_core/plot.py::seaborn._core.plot.Plotter._finalize_figure": 4,
+    "seaborn/_core/plot.py::seaborn._core.plot.Plotter._setup_scales": 2
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "pallets__flask-5014",
+   "window_commits": 50,
+   "files_in_window": 112,
+   "window_max": 22,
+   "gold_file_counts": {
+    "src/flask/blueprints.py": 7
+   },
+   "gold_file_rel": 0.3181818181818182,
+   "gold_file_rank": 8,
+   "gold_fn_hits": {
+    "src/flask/blueprints.py::flask.blueprints.Blueprint.__init__": 3
+   },
+   "ranks": {
+    "r1_hist_none": 19,
+    "r1_hist_raw": 71,
+    "r1_hist_graphdiff": 20
+   }
+  },
+  {
+   "instance_id": "psf__requests-1724",
+   "window_commits": 50,
+   "files_in_window": 41,
+   "window_max": 9,
+   "gold_file_counts": {
+    "requests/sessions.py": 5
+   },
+   "gold_file_rel": 0.5555555555555556,
+   "gold_file_rank": 9,
+   "gold_fn_hits": {
+    "requests/sessions.py::requests.sessions.Session.request": 1
+   },
+   "ranks": {
+    "r1_hist_none": 7,
+    "r1_hist_raw": 6,
+    "r1_hist_graphdiff": 5
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-3993",
+   "window_commits": 50,
+   "files_in_window": 110,
+   "window_max": 21,
+   "gold_file_counts": {
+    "xarray/core/dataarray.py": 7,
+    "xarray/core/dataset.py": 9
+   },
+   "gold_file_rel": 0.42857142857142855,
+   "gold_file_rank": 2,
+   "gold_fn_hits": {
+    "xarray/core/dataarray.py::xarray.core.dataarray.DataArray.integrate": 1,
+    "xarray/core/dataset.py::xarray.core.dataset.Dataset.integrate": 1
+   },
+   "ranks": {
+    "r1_hist_none": 2,
+    "r1_hist_raw": 2,
+    "r1_hist_graphdiff": 2
+   }
+  },
+  {
+   "instance_id": "pylint-dev__pylint-4604",
+   "window_commits": 50,
+   "files_in_window": 163,
+   "window_max": 13,
+   "gold_file_counts": {
+    "pylint/checkers/variables.py": 1,
+    "pylint/constants.py": 0
+   },
+   "gold_file_rel": 0.07692307692307693,
+   "gold_file_rank": 47,
+   "gold_fn_hits": {
+    "pylint/checkers/variables.py::pylint.checkers.variables.VariablesChecker._store_type_annotation_node": 0
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-5631",
+   "window_commits": 50,
+   "files_in_window": 156,
+   "window_max": 7,
+   "gold_file_counts": {
+    "src/_pytest/compat.py": 1
+   },
+   "gold_file_rel": 0.14285714285714285,
+   "gold_file_rank": 123,
+   "gold_fn_hits": {
+    "src/_pytest/compat.py::_pytest.compat.num_mock_patch_args": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-10297",
+   "window_commits": 50,
+   "files_in_window": 101,
+   "window_max": 9,
+   "gold_file_counts": {
+    "sklearn/linear_model/ridge.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sklearn/linear_model/ridge.py::sklearn.linear_model.ridge.RidgeClassifierCV.__init__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 37,
+    "r1_hist_raw": 141,
+    "r1_hist_graphdiff": 50
+   }
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-10673",
+   "window_commits": 50,
+   "files_in_window": 271,
+   "window_max": 16,
+   "gold_file_counts": {
+    "sphinx/directives/other.py": 2,
+    "sphinx/environment/adapters/toctree.py": 2,
+    "sphinx/environment/collectors/toctree.py": 1
+   },
+   "gold_file_rel": 0.125,
+   "gold_file_rank": 45,
+   "gold_fn_hits": {
+    "sphinx/directives/other.py::sphinx.directives.other.TocTree.parse_content": 2,
+    "sphinx/environment/adapters/toctree.py::sphinx.environment.adapters.toctree.TocTree.resolve": 2,
+    "sphinx/environment/adapters/toctree.py::sphinx.environment.adapters.toctree.TocTree.resolve._entries_from_toctree": 2,
+    "sphinx/environment/collectors/toctree.py::sphinx.environment.collectors.toctree.TocTreeCollector.assign_figure_numbers": 1,
+    "sphinx/environment/collectors/toctree.py::sphinx.environment.collectors.toctree.TocTreeCollector.assign_figure_numbers._walk_doctree": 1
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "sympy__sympy-11618",
+   "window_commits": 50,
+   "files_in_window": 148,
+   "window_max": 5,
+   "gold_file_counts": {
+    "sympy/geometry/point.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sympy/geometry/point.py::sympy.geometry.point.Point.distance": 0
+   },
+   "ranks": {
+    "r1_hist_none": 5,
+    "r1_hist_raw": 5,
+    "r1_hist_graphdiff": 5
+   }
+  },
+  {
+   "instance_id": "astropy__astropy-13453",
+   "window_commits": 50,
+   "files_in_window": 363,
+   "window_max": 5,
+   "gold_file_counts": {
+    "astropy/io/ascii/html.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "astropy/io/ascii/html.py::astropy.io.ascii.html.HTML.write": 0
+   },
+   "ranks": {
+    "r1_hist_none": 66,
+    "r1_hist_raw": 119,
+    "r1_hist_graphdiff": 69
+   }
+  },
+  {
+   "instance_id": "django__django-10973",
+   "window_commits": 50,
+   "files_in_window": 174,
+   "window_max": 12,
+   "gold_file_counts": {
+    "django/db/backends/postgresql/client.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "django/db/backends/postgresql/client.py::django.db.backends.postgresql.client.DatabaseClient.runshell_db": 0,
+    "django/db/backends/postgresql/client.py::django.db.backends.postgresql.client._escape_pgpass": 0
+   },
+   "ranks": {
+    "r1_hist_none": 18,
+    "r1_hist_raw": 18,
+    "r1_hist_graphdiff": 29
+   }
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-20488",
+   "window_commits": 50,
+   "files_in_window": 130,
+   "window_max": 5,
+   "gold_file_counts": {
+    "lib/matplotlib/image.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "lib/matplotlib/image.py::lib.matplotlib.image._ImageBase._make_image": 0
+   },
+   "ranks": {
+    "r1_hist_none": 3,
+    "r1_hist_raw": 3,
+    "r1_hist_graphdiff": 3
+   }
+  },
+  {
+   "instance_id": "psf__requests-1766",
+   "window_commits": 50,
+   "files_in_window": 41,
+   "window_max": 9,
+   "gold_file_counts": {
+    "requests/auth.py": 2
+   },
+   "gold_file_rel": 0.2222222222222222,
+   "gold_file_rank": 16,
+   "gold_fn_hits": {
+    "requests/auth.py::requests.auth.HTTPDigestAuth.build_digest_header": 1
+   },
+   "ranks": {
+    "r1_hist_none": 40,
+    "r1_hist_raw": 43,
+    "r1_hist_graphdiff": 35
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-4629",
+   "window_commits": 50,
+   "files_in_window": 67,
+   "window_max": 25,
+   "gold_file_counts": {
+    "xarray/core/merge.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "xarray/core/merge.py::xarray.core.merge.merge_attrs": 0
+   },
+   "ranks": {
+    "r1_hist_none": 9,
+    "r1_hist_raw": 9,
+    "r1_hist_graphdiff": 9
+   }
+  },
+  {
+   "instance_id": "pylint-dev__pylint-4970",
+   "window_commits": 50,
+   "files_in_window": 424,
+   "window_max": 18,
+   "gold_file_counts": {
+    "pylint/checkers/similar.py": 3
+   },
+   "gold_file_rel": 0.16666666666666666,
+   "gold_file_rank": 13,
+   "gold_fn_hits": {
+    "pylint/checkers/similar.py::pylint.checkers.similar.Similar.run": 0
+   },
+   "ranks": {
+    "r1_hist_none": 709,
+    "r1_hist_raw": 676,
+    "r1_hist_graphdiff": 712
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7205",
+   "window_commits": 50,
+   "files_in_window": 97,
+   "window_max": 6,
+   "gold_file_counts": {
+    "src/_pytest/setuponly.py": 1
+   },
+   "gold_file_rel": 0.16666666666666666,
+   "gold_file_rank": 74,
+   "gold_fn_hits": {
+    "src/_pytest/setuponly.py::_pytest.setuponly._show_fixture_action": 1
+   },
+   "ranks": {
+    "r1_hist_none": 3,
+    "r1_hist_raw": 3,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-10844",
+   "window_commits": 50,
+   "files_in_window": 119,
+   "window_max": 12,
+   "gold_file_counts": {
+    "sklearn/metrics/cluster/supervised.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sklearn/metrics/cluster/supervised.py::sklearn.metrics.cluster.supervised.fowlkes_mallows_score": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-11510",
+   "window_commits": 50,
+   "files_in_window": 168,
+   "window_max": 23,
+   "gold_file_counts": {
+    "sphinx/directives/other.py": 2
+   },
+   "gold_file_rel": 0.08695652173913043,
+   "gold_file_rank": 66,
+   "gold_fn_hits": {
+    "sphinx/directives/other.py::sphinx.directives.other.Include.run": 0
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "sympy__sympy-12481",
+   "window_commits": 50,
+   "files_in_window": 189,
+   "window_max": 5,
+   "gold_file_counts": {
+    "sympy/combinatorics/permutations.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sympy/combinatorics/permutations.py::sympy.combinatorics.permutations.Permutation.__new__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 238,
+    "r1_hist_raw": 617,
+    "r1_hist_graphdiff": 251
+   }
+  },
+  {
+   "instance_id": "astropy__astropy-13977",
+   "window_commits": 50,
+   "files_in_window": 234,
+   "window_max": 4,
+   "gold_file_counts": {
+    "astropy/units/quantity.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "astropy/units/quantity.py::astropy.units.quantity.Quantity.__array_ufunc__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 9,
+    "r1_hist_raw": 9,
+    "r1_hist_graphdiff": 9
+   }
+  },
+  {
+   "instance_id": "django__django-11087",
+   "window_commits": 50,
+   "files_in_window": 505,
+   "window_max": 8,
+   "gold_file_counts": {
+    "django/db/models/deletion.py": 1
+   },
+   "gold_file_rel": 0.125,
+   "gold_file_rank": 465,
+   "gold_fn_hits": {
+    "django/db/models/deletion.py::django.db.models.deletion.Collector.can_fast_delete": 0,
+    "django/db/models/deletion.py::django.db.models.deletion.Collector.collect": 0
+   },
+   "ranks": {
+    "r1_hist_none": 13,
+    "r1_hist_raw": 12,
+    "r1_hist_graphdiff": 14
+   }
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-20676",
+   "window_commits": 50,
+   "files_in_window": 212,
+   "window_max": 4,
+   "gold_file_counts": {
+    "lib/matplotlib/widgets.py": 2
+   },
+   "gold_file_rel": 0.5,
+   "gold_file_rank": 35,
+   "gold_fn_hits": {
+    "lib/matplotlib/widgets.py::lib.matplotlib.widgets.SpanSelector._setup_edge_handle": 0
+   },
+   "ranks": {
+    "r1_hist_none": 103,
+    "r1_hist_raw": 60,
+    "r1_hist_graphdiff": 125
+   }
+  },
+  {
+   "instance_id": "psf__requests-1921",
+   "window_commits": 50,
+   "files_in_window": 106,
+   "window_max": 14,
+   "gold_file_counts": {
+    "requests/sessions.py": 8
+   },
+   "gold_file_rel": 0.5714285714285714,
+   "gold_file_rank": 4,
+   "gold_fn_hits": {
+    "requests/sessions.py::requests.sessions.merge_setting": 0
+   },
+   "ranks": {
+    "r1_hist_none": 8,
+    "r1_hist_raw": 8,
+    "r1_hist_graphdiff": 9
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-6461",
+   "window_commits": 50,
+   "files_in_window": 96,
+   "window_max": 17,
+   "gold_file_counts": {
+    "xarray/core/computation.py": 2
+   },
+   "gold_file_rel": 0.11764705882352941,
+   "gold_file_rank": 27,
+   "gold_fn_hits": {
+    "xarray/core/computation.py::xarray.core.computation.where": 0
+   },
+   "ranks": {
+    "r1_hist_none": 37,
+    "r1_hist_raw": 43,
+    "r1_hist_graphdiff": 38
+   }
+  },
+  {
+   "instance_id": "pylint-dev__pylint-6386",
+   "window_commits": 50,
+   "files_in_window": 197,
+   "window_max": 10,
+   "gold_file_counts": {
+    "pylint/config/argument.py": 0,
+    "pylint/config/arguments_manager.py": 6,
+    "pylint/config/utils.py": 2,
+    "pylint/lint/base_options.py": 1
+   },
+   "gold_file_rel": 0.6,
+   "gold_file_rank": 4,
+   "gold_fn_hits": {
+    "pylint/config/argument.py::pylint.config.argument._CallableArgument.__init__": 0,
+    "pylint/config/arguments_manager.py::pylint.config.arguments_manager._ArgumentsManager._add_parser_option": 0,
+    "pylint/config/utils.py::pylint.config.utils._convert_option_to_argument": 1,
+    "pylint/config/utils.py::pylint.config.utils._preprocess_options": 1,
+    "pylint/lint/base_options.py::pylint.lint.base_options._make_run_options": 1
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7236",
+   "window_commits": 50,
+   "files_in_window": 107,
+   "window_max": 9,
+   "gold_file_counts": {
+    "src/_pytest/unittest.py": 1
+   },
+   "gold_file_rel": 0.1111111111111111,
+   "gold_file_rank": 82,
+   "gold_fn_hits": {
+    "src/_pytest/unittest.py::_pytest.unittest.TestCaseFunction.runtest": 0,
+    "src/_pytest/unittest.py::_pytest.unittest.UnitTestCase.collect": 0,
+    "src/_pytest/unittest.py::_pytest.unittest._make_xunit_fixture.fixture": 0
+   },
+   "ranks": {
+    "r1_hist_none": 623,
+    "r1_hist_raw": 659,
+    "r1_hist_graphdiff": 625
+   }
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-10908",
+   "window_commits": 50,
+   "files_in_window": 146,
+   "window_max": 11,
+   "gold_file_counts": {
+    "sklearn/feature_extraction/text.py": 2
+   },
+   "gold_file_rel": 0.18181818181818182,
+   "gold_file_rank": 28,
+   "gold_fn_hits": {
+    "sklearn/feature_extraction/text.py::sklearn.feature_extraction.text.CountVectorizer.get_feature_names": 0
+   },
+   "ranks": {
+    "r1_hist_none": 3,
+    "r1_hist_raw": 3,
+    "r1_hist_graphdiff": 3
+   }
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-7454",
+   "window_commits": 50,
+   "files_in_window": 228,
+   "window_max": 36,
+   "gold_file_counts": {
+    "sphinx/domains/python.py": 4
+   },
+   "gold_file_rel": 0.1111111111111111,
+   "gold_file_rank": 6,
+   "gold_fn_hits": {
+    "sphinx/domains/python.py::sphinx.domains.python._parse_annotation.make_xref": 1
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "sympy__sympy-13031",
+   "window_commits": 50,
+   "files_in_window": 66,
+   "window_max": 24,
+   "gold_file_counts": {
+    "sympy/matrices/sparse.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sympy/matrices/sparse.py::sympy.matrices.sparse.MutableSparseMatrix.col_join": 0,
+    "sympy/matrices/sparse.py::sympy.matrices.sparse.MutableSparseMatrix.row_join": 0
+   },
+   "ranks": {
+    "r1_hist_none": 82,
+    "r1_hist_raw": 95,
+    "r1_hist_graphdiff": 88
+   }
+  },
+  {
+   "instance_id": "astropy__astropy-14309",
+   "window_commits": 50,
+   "files_in_window": 480,
+   "window_max": 10,
+   "gold_file_counts": {
+    "astropy/io/fits/connect.py": 3
+   },
+   "gold_file_rel": 0.3,
+   "gold_file_rank": 20,
+   "gold_fn_hits": {
+    "astropy/io/fits/connect.py::astropy.io.fits.connect.is_fits": 1
+   },
+   "ranks": {
+    "r1_hist_none": 4,
+    "r1_hist_raw": 4,
+    "r1_hist_graphdiff": 2
+   }
+  },
+  {
+   "instance_id": "django__django-11095",
+   "window_commits": 50,
+   "files_in_window": 504,
+   "window_max": 8,
+   "gold_file_counts": {
+    "django/contrib/admin/options.py": 1
+   },
+   "gold_file_rel": 0.125,
+   "gold_file_rank": 196,
+   "gold_fn_hits": {
+    "django/contrib/admin/options.py::django.contrib.admin.options.ModelAdmin.get_inline_instances": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-21568",
+   "window_commits": 50,
+   "files_in_window": 132,
+   "window_max": 5,
+   "gold_file_counts": {
+    "lib/matplotlib/dates.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "lib/matplotlib/dates.py::lib.matplotlib.dates._wrap_in_tex": 0
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "psf__requests-6028",
+   "window_commits": 50,
+   "files_in_window": 41,
+   "window_max": 9,
+   "gold_file_counts": {
+    "requests/utils.py": 8
+   },
+   "gold_file_rel": 0.8888888888888888,
+   "gold_file_rank": 2,
+   "gold_fn_hits": {
+    "requests/utils.py::requests.utils.prepend_scheme_if_needed": 1
+   },
+   "ranks": {
+    "r1_hist_none": 197,
+    "r1_hist_raw": 97,
+    "r1_hist_graphdiff": 133
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-6744",
+   "window_commits": 50,
+   "files_in_window": 137,
+   "window_max": 16,
+   "gold_file_counts": {
+    "xarray/core/rolling.py": 2
+   },
+   "gold_file_rel": 0.125,
+   "gold_file_rank": 32,
+   "gold_fn_hits": {
+    "xarray/core/rolling.py::xarray.core.rolling.DataArrayRolling.__iter__": 1
+   },
+   "ranks": {
+    "r1_hist_none": 565,
+    "r1_hist_raw": 551,
+    "r1_hist_graphdiff": 402
+   }
+  },
+  {
+   "instance_id": "pylint-dev__pylint-7080",
+   "window_commits": 50,
+   "files_in_window": 160,
+   "window_max": 2,
+   "gold_file_counts": {
+    "pylint/lint/expand_modules.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "pylint/lint/expand_modules.py::pylint.lint.expand_modules._is_ignored_file": 0
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7324",
+   "window_commits": 50,
+   "files_in_window": 149,
+   "window_max": 6,
+   "gold_file_counts": {
+    "src/_pytest/mark/expression.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "src/_pytest/mark/expression.py::_pytest.mark.expression.MatcherAdapter.__getitem__": 0,
+    "src/_pytest/mark/expression.py::_pytest.mark.expression.not_expr": 0
+   },
+   "ranks": {
+    "r1_hist_none": 24,
+    "r1_hist_raw": 305,
+    "r1_hist_graphdiff": 48
+   }
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-11310",
+   "window_commits": 50,
+   "files_in_window": 112,
+   "window_max": 14,
+   "gold_file_counts": {
+    "sklearn/model_selection/_search.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sklearn/model_selection/_search.py::sklearn.model_selection._search.BaseSearchCV.fit": 0
+   },
+   "ranks": {
+    "r1_hist_none": 134,
+    "r1_hist_raw": 157,
+    "r1_hist_graphdiff": 152
+   }
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-7748",
+   "window_commits": 50,
+   "files_in_window": 56,
+   "window_max": 24,
+   "gold_file_counts": {
+    "sphinx/ext/autodoc/__init__.py": 10
+   },
+   "gold_file_rel": 0.4166666666666667,
+   "gold_file_rank": 2,
+   "gold_fn_hits": {
+    "sphinx/ext/autodoc/__init__.py::sphinx.ext.autodoc.DocstringSignatureMixin._find_signature": 0,
+    "sphinx/ext/autodoc/__init__.py::sphinx.ext.autodoc.DocstringSignatureMixin.format_signature": 0,
+    "sphinx/ext/autodoc/__init__.py::sphinx.ext.autodoc.DocstringSignatureMixin.get_doc": 0,
+    "sphinx/ext/autodoc/__init__.py::sphinx.ext.autodoc.FunctionDocumenter.format_signature": 1
+   },
+   "ranks": {
+    "r1_hist_none": null,
+    "r1_hist_raw": null,
+    "r1_hist_graphdiff": null
+   }
+  },
+  {
+   "instance_id": "sympy__sympy-13480",
+   "window_commits": 50,
+   "files_in_window": 149,
+   "window_max": 6,
+   "gold_file_counts": {
+    "sympy/functions/elementary/hyperbolic.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sympy/functions/elementary/hyperbolic.py::sympy.functions.elementary.hyperbolic.coth.eval": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 3,
+    "r1_hist_graphdiff": 2
+   }
+  },
+  {
+   "instance_id": "astropy__astropy-7166",
+   "window_commits": 50,
+   "files_in_window": 108,
+   "window_max": 25,
+   "gold_file_counts": {
+    "astropy/utils/misc.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "astropy/utils/misc.py::astropy.utils.misc.InheritDocstrings.__init__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 6,
+    "r1_hist_raw": 6,
+    "r1_hist_graphdiff": 6
+   }
+  },
+  {
+   "instance_id": "django__django-11119",
+   "window_commits": 50,
+   "files_in_window": 114,
+   "window_max": 9,
+   "gold_file_counts": {
+    "django/template/engine.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "django/template/engine.py::django.template.engine.Engine.render_to_string": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1,
+    "r1_hist_raw": 1,
+    "r1_hist_graphdiff": 1
+   }
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-23476",
+   "window_commits": 50,
+   "files_in_window": 115,
+   "window_max": 5,
+   "gold_file_counts": {
+    "lib/matplotlib/figure.py": 4
+   },
+   "gold_file_rel": 0.8,
+   "gold_file_rank": 3,
+   "gold_fn_hits": {
+    "lib/matplotlib/figure.py::lib.matplotlib.figure.Figure.__getstate__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 1128,
+    "r1_hist_raw": 196,
+    "r1_hist_graphdiff": 1151
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-6992",
+   "window_commits": 50,
+   "files_in_window": 61,
+   "window_max": 14,
+   "gold_file_counts": {
+    "xarray/core/dataset.py": 6,
+    "xarray/core/indexes.py": 1
+   },
+   "gold_file_rel": 0.42857142857142855,
+   "gold_file_rank": 2,
+   "gold_fn_hits": {
+    "xarray/core/dataset.py::xarray.core.dataset.Dataset.reset_index": 0,
+    "xarray/core/dataset.py::xarray.core.dataset.Dataset.set_index": 0,
+    "xarray/core/indexes.py::xarray.core.indexes.PandasMultiIndex.keep_levels": 0
+   },
+   "ranks": {
+    "r1_hist_none": 4,
+    "r1_hist_raw": 3,
+    "r1_hist_graphdiff": 4
+   }
+  },
+  {
+   "instance_id": "pylint-dev__pylint-7277",
+   "window_commits": 50,
+   "files_in_window": 211,
+   "window_max": 5,
+   "gold_file_counts": {
+    "pylint/__init__.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "pylint/__init__.py::pylint.modify_sys_path": 0
+   },
+   "ranks": {
+    "r1_hist_none": 7,
+    "r1_hist_raw": 7,
+    "r1_hist_graphdiff": 7
+   }
+  },
+  {
+   "instance_id": "pytest-dev__pytest-7521",
+   "window_commits": 50,
+   "files_in_window": 305,
+   "window_max": 7,
+   "gold_file_counts": {
+    "src/_pytest/capture.py": 1
+   },
+   "gold_file_rel": 0.14285714285714285,
+   "gold_file_rank": 268,
+   "gold_fn_hits": {
+    "src/_pytest/capture.py::_pytest.capture.FDCaptureBinary.__init__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 247,
+    "r1_hist_raw": 478,
+    "r1_hist_graphdiff": 262
+   }
+  },
+  {
+   "instance_id": "scikit-learn__scikit-learn-13135",
+   "window_commits": 50,
+   "files_in_window": 231,
+   "window_max": 7,
+   "gold_file_counts": {
+    "sklearn/preprocessing/_discretization.py": 3
+   },
+   "gold_file_rel": 0.42857142857142855,
+   "gold_file_rank": 12,
+   "gold_fn_hits": {
+    "sklearn/preprocessing/_discretization.py::sklearn.preprocessing._discretization.KBinsDiscretizer.fit": 0
+   },
+   "ranks": {
+    "r1_hist_none": 140,
+    "r1_hist_raw": 70,
+    "r1_hist_graphdiff": 159
+   }
+  },
+  {
+   "instance_id": "sphinx-doc__sphinx-7889",
+   "window_commits": 50,
+   "files_in_window": 93,
+   "window_max": 30,
+   "gold_file_counts": {
+    "sphinx/ext/autodoc/mock.py": 0
+   },
+   "gold_file_rel": 0.0,
+   "gold_file_rank": null,
+   "gold_fn_hits": {
+    "sphinx/ext/autodoc/mock.py::sphinx.ext.autodoc.mock._MockObject.__getitem__": 0
+   },
+   "ranks": {
+    "r1_hist_none": 5,
+    "r1_hist_raw": 5,
+    "r1_hist_graphdiff": 5
+   }
+  }
+ ]
+}

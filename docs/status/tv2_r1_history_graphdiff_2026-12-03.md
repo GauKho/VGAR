@@ -74,3 +74,40 @@ Chênh lệch theo cặp (khoảng tin cậy 95% bằng bootstrap, W/L = số ta
   được nguyên nhân. Điều này không đổi kết luận, vì tổng hiệu ứng đã gần 0.
 - Chế độ chạy RM trực tiếp (`_live`, `-bc` trong `src/vgar/graph/refactorings.py`) vẫn còn lỗi bỏ qua commit merge.
   R1 lần này không bị ảnh hưởng vì dùng output dựng sẵn.
+
+## Vì sao không có lợi: chẩn đoán theo task (04/12/2026)
+
+Script `spikes/graphdiff_history/why_no_gain.py`, kết quả `why_no_gain_results.json`. Cửa sổ 50 commit first-parent
+tính từ `base_commit`, như lần chạy R1. "Hàm gold bị sửa trong cửa sổ" dùng diff `ast` (thân hoặc chữ ký đổi) làm
+xấp xỉ cho số đếm `graphdiff` (chưa lọc lại bằng RefactoringMiner).
+
+| Yếu tố | Số đo |
+|---|---|
+| Độ phủ: file gold bị chạm trong cửa sổ | 29/50 task |
+| Độ phủ: **hàm gold** bị sửa trong cửa sổ (tín hiệu `graphdiff` có thể cộng điểm cho gold) | **13/50 task** |
+| Độ phân biệt: khi file gold bị chạm, số đếm của nó so với file nhiều nhất | trung vị 0,22; hạng trung vị 16 trên ~148 file đổi trong cửa sổ; chỉ 2/50 task file gold là file đổi nhiều nhất |
+| Gold không có trong danh sách ứng viên / ở hạng > 100 khi chưa có lịch sử | 8 / 10 task (lịch sử chỉ xếp lại ứng viên có sẵn, không cứu được) |
+
+Hạng hàm gold tốt nhất (arm `task_trace`), so với `none`:
+
+| Nhóm | `graphdiff` tốt hơn / kém hơn / như cũ | `raw` tốt hơn / kém hơn / như cũ |
+|---|---|---|
+| Hàm gold bị sửa trong cửa sổ (13) | **6 / 1 / 6** (ví dụ pytest-7205 3→1, astropy-14309 4→2, requests-1724 7→5) | — |
+| Hàm gold không bị sửa (37) | **0 / 17 / 20** (ví dụ sympy-13480 1→2, pytest-7324 24→48) | — |
+| File gold bị chạm (29) | — | 10 / 5 / 14 |
+| File gold không bị chạm (21) | — | 0 / 7 / 14 |
+
+Kết luận:
+1. **Nguyên nhân chính là độ phủ thấp.** Tín hiệu "code đổi gần đây" chỉ đúng khi bug nằm ở code vừa được sửa. Trên
+   tập này điều đó chỉ đúng ở 13/50 task (mức hàm). Ở các task đó tín hiệu giúp gần như luôn luôn (6 tốt hơn, 1 kém
+   hơn); ở 37 task còn lại nó chỉ đẩy các hàm khác vừa được sửa lên trên gold (17 kém hơn, 0 tốt hơn). Hai phần triệt
+   tiêu nhau nên trung bình gần 0.
+2. **Độ phân biệt yếu ngay cả khi có phủ:** file gold hiếm khi là file đổi nhiều nhất, nên bị chuẩn hoá theo max về
+   mức thấp, trong khi các file "nóng" khác được cộng đủ.
+3. **Trọng số không phải nút thắt:** khoảng cách điểm ở top chỉ ~0,002–0,01, mức cộng tối đa ~0,09 đủ làm đổi hạng.
+   Tăng trọng số sẽ khuếch đại cả hai chiều (lên ở 13 task, xuống ở 37 task).
+4. **GraphDiff làm tín hiệu sắc hơn nhưng không tăng độ phủ:** đếm theo hàm thay vì file giúp nhóm có phủ (6/1 so với
+   10/5 của raw ở mức file) nhưng làm nhóm không có phủ tệ hơn (17 kém hơn so với 7), vì vài hàm "nóng" nhận trọn
+   điểm chuẩn hoá. Làm sạch lịch sử không thể thêm thông tin về vị trí bug khi bug không nằm trong lịch sử gần.
+5. Những gì có thể thử (chỉ trên held-out, không chỉnh trên tập này): dùng lịch sử như tie-breaker chỉ khi đã có bằng
+   chứng từ issue; cửa sổ theo thời gian thay vì 50 commit; blame của các dòng được issue/test nhắc tới (kiểu HAFix).

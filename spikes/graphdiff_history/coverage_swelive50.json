@@ -1,0 +1,1734 @@
+{
+ "summary": {
+  "tasks": 50,
+  "with_gold_function": 47,
+  "multi_file": 21,
+  "window_50": {
+   "file_covered": 40,
+   "fn_covered": 22,
+   "median_span_days": 79.1
+  },
+  "window_200": {
+   "file_covered": 43,
+   "fn_covered": 34,
+   "median_span_days": 302.9
+  }
+ },
+ "tasks": [
+  {
+   "instance_id": "Pyomo__pyomo-3588",
+   "gold_files": [
+    "pyomo/common/log.py",
+    "pyomo/common/tee.py"
+   ],
+   "gold_functions": [
+    "pyomo/common/log.py::pyomo.common.log._LastResortRedirector.__enter__",
+    "pyomo/common/log.py::pyomo.common.log._LastResortRedirector.__exit__",
+    "pyomo/common/log.py::pyomo.common.log._StreamRedirector.__enter__",
+    "pyomo/common/log.py::pyomo.common.log._StreamRedirector.__exit__",
+    "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__enter__",
+    "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__exit__",
+    "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__init__",
+    "pyomo/common/tee.py::pyomo.common.tee.TeeStream.close",
+    "pyomo/common/tee.py::pyomo.common.tee._StreamHandle.close",
+    "pyomo/common/tee.py::pyomo.common.tee.capture_output.__enter__",
+    "pyomo/common/tee.py::pyomo.common.tee.capture_output.__exit__",
+    "pyomo/common/tee.py::pyomo.common.tee.capture_output._exit_context_stack"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 55.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "pyomo/common/log.py::pyomo.common.log._LastResortRedirector.__enter__": 1,
+      "pyomo/common/log.py::pyomo.common.log._LastResortRedirector.__exit__": 1,
+      "pyomo/common/log.py::pyomo.common.log._StreamRedirector.__enter__": 1,
+      "pyomo/common/log.py::pyomo.common.log._StreamRedirector.__exit__": 1,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__enter__": 0,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__exit__": 0,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__init__": 0,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.close": 1,
+      "pyomo/common/tee.py::pyomo.common.tee._StreamHandle.close": 1,
+      "pyomo/common/tee.py::pyomo.common.tee.capture_output.__enter__": 1,
+      "pyomo/common/tee.py::pyomo.common.tee.capture_output.__exit__": 1,
+      "pyomo/common/tee.py::pyomo.common.tee.capture_output._exit_context_stack": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 356.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "pyomo/common/log.py::pyomo.common.log._LastResortRedirector.__enter__": 1,
+      "pyomo/common/log.py::pyomo.common.log._LastResortRedirector.__exit__": 1,
+      "pyomo/common/log.py::pyomo.common.log._StreamRedirector.__enter__": 1,
+      "pyomo/common/log.py::pyomo.common.log._StreamRedirector.__exit__": 1,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__enter__": 0,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__exit__": 0,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.__init__": 2,
+      "pyomo/common/tee.py::pyomo.common.tee.TeeStream.close": 3,
+      "pyomo/common/tee.py::pyomo.common.tee._StreamHandle.close": 1,
+      "pyomo/common/tee.py::pyomo.common.tee.capture_output.__enter__": 3,
+      "pyomo/common/tee.py::pyomo.common.tee.capture_output.__exit__": 2,
+      "pyomo/common/tee.py::pyomo.common.tee.capture_output._exit_context_stack": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "aiogram__aiogram-1575",
+   "gold_files": [
+    "aiogram/types/inaccessible_message.py"
+   ],
+   "gold_functions": [],
+   "multi_file": false
+  },
+  {
+   "instance_id": "pypsa__pypsa-1012",
+   "gold_files": [
+    "pypsa/optimization/optimize.py"
+   ],
+   "gold_functions": [
+    "pypsa/optimization/optimize.py::pypsa.optimization.optimize.define_objective"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 55.3,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "pypsa/optimization/optimize.py::pypsa.optimization.optimize.define_objective": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 355.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "pypsa/optimization/optimize.py::pypsa.optimization.optimize.define_objective": 3
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "kubernetes-client__python-2303",
+   "gold_files": [
+    "kubernetes/base/config/exec_provider.py",
+    "kubernetes/base/config/kube_config.py"
+   ],
+   "gold_functions": [
+    "kubernetes/base/config/exec_provider.py::kubernetes.base.config.exec_provider.ExecProvider.__init__",
+    "kubernetes/base/config/exec_provider.py::kubernetes.base.config.exec_provider.ExecProvider.run",
+    "kubernetes/base/config/kube_config.py::kubernetes.base.config.kube_config.KubeConfigLoader._load_from_exec_plugin"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 450.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "kubernetes/base/config/exec_provider.py::kubernetes.base.config.exec_provider.ExecProvider.__init__": 0,
+      "kubernetes/base/config/exec_provider.py::kubernetes.base.config.exec_provider.ExecProvider.run": 1,
+      "kubernetes/base/config/kube_config.py::kubernetes.base.config.kube_config.KubeConfigLoader._load_from_exec_plugin": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1175.6,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "kubernetes/base/config/exec_provider.py::kubernetes.base.config.exec_provider.ExecProvider.__init__": 2,
+      "kubernetes/base/config/exec_provider.py::kubernetes.base.config.exec_provider.ExecProvider.run": 4,
+      "kubernetes/base/config/kube_config.py::kubernetes.base.config.kube_config.KubeConfigLoader._load_from_exec_plugin": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "ansible__ansible-lint-4566",
+   "gold_files": [
+    "src/ansiblelint/utils.py"
+   ],
+   "gold_functions": [
+    "src/ansiblelint/utils.py::ansiblelint.utils.HandleChildren._rolepath",
+    "src/ansiblelint/utils.py::ansiblelint.utils.parse_fqcn"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 85.9,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "src/ansiblelint/utils.py::ansiblelint.utils.HandleChildren._rolepath": 0,
+      "src/ansiblelint/utils.py::ansiblelint.utils.parse_fqcn": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 330.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/ansiblelint/utils.py::ansiblelint.utils.HandleChildren._rolepath": 1,
+      "src/ansiblelint/utils.py::ansiblelint.utils.parse_fqcn": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "stanfordnlp__dspy-1651",
+   "gold_files": [
+    "dspy/functional/functional.py"
+   ],
+   "gold_functions": [
+    "dspy/functional/functional.py::dspy.functional.functional.TypedPredictor.__init__"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 15.9,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "dspy/functional/functional.py::dspy.functional.functional.TypedPredictor.__init__": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 58.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "dspy/functional/functional.py::dspy.functional.functional.TypedPredictor.__init__": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "theoehrly__fast-f1-699",
+   "gold_files": [
+    "fastf1/core.py"
+   ],
+   "gold_functions": [
+    "fastf1/core.py::fastf1.core.Session._load_drivers_results"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 223.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "fastf1/core.py::fastf1.core.Session._load_drivers_results": 2
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 673.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "fastf1/core.py::fastf1.core.Session._load_drivers_results": 5
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "networkx__networkx-8013",
+   "gold_files": [
+    "networkx/algorithms/traversal/breadth_first_search.py"
+   ],
+   "gold_functions": [
+    "networkx/algorithms/traversal/breadth_first_search.py::networkx.algorithms.traversal.breadth_first_search.bfs_layers"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 59.0,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "networkx/algorithms/traversal/breadth_first_search.py::networkx.algorithms.traversal.breadth_first_search.bfs_layers": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 251.9,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "networkx/algorithms/traversal/breadth_first_search.py::networkx.algorithms.traversal.breadth_first_search.bfs_layers": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "aws-cloudformation__cfn-lint-3866",
+   "gold_files": [
+    "src/cfnlint/template/transforms/_language_extensions.py"
+   ],
+   "gold_functions": [
+    "src/cfnlint/template/transforms/_language_extensions.py::cfnlint.template.transforms._language_extensions._ForEachValueFnFindInMap.value"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 49.0,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "src/cfnlint/template/transforms/_language_extensions.py::cfnlint.template.transforms._language_extensions._ForEachValueFnFindInMap.value": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 130.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/cfnlint/template/transforms/_language_extensions.py::cfnlint.template.transforms._language_extensions._ForEachValueFnFindInMap.value": 3
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pvlib__pvlib-python-2292",
+   "gold_files": [
+    "pvlib/snow.py"
+   ],
+   "gold_functions": [
+    "pvlib/snow.py::pvlib.snow.coverage_nrel",
+    "pvlib/snow.py::pvlib.snow.fully_covered_nrel"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 136.8,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "pvlib/snow.py::pvlib.snow.coverage_nrel": 0,
+      "pvlib/snow.py::pvlib.snow.fully_covered_nrel": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 469.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "pvlib/snow.py::pvlib.snow.coverage_nrel": 0,
+      "pvlib/snow.py::pvlib.snow.fully_covered_nrel": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "mikedh__trimesh-2265",
+   "gold_files": [
+    "trimesh/boolean.py",
+    "trimesh/creation.py",
+    "trimesh/scene/scene.py"
+   ],
+   "gold_functions": [
+    "trimesh/boolean.py::trimesh.boolean.boolean_manifold",
+    "trimesh/boolean.py::trimesh.boolean.reduce_cascade",
+    "trimesh/boolean.py::trimesh.boolean.union",
+    "trimesh/creation.py::trimesh.creation.triangulate_polygon",
+    "trimesh/scene/scene.py::trimesh.scene.scene.split_scene"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 406.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "trimesh/boolean.py::trimesh.boolean.boolean_manifold": 7,
+      "trimesh/boolean.py::trimesh.boolean.reduce_cascade": 3,
+      "trimesh/boolean.py::trimesh.boolean.union": 4,
+      "trimesh/creation.py::trimesh.creation.triangulate_polygon": 3,
+      "trimesh/scene/scene.py::trimesh.scene.scene.split_scene": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1163.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "trimesh/boolean.py::trimesh.boolean.boolean_manifold": 7,
+      "trimesh/boolean.py::trimesh.boolean.reduce_cascade": 3,
+      "trimesh/boolean.py::trimesh.boolean.union": 4,
+      "trimesh/creation.py::trimesh.creation.triangulate_polygon": 5,
+      "trimesh/scene/scene.py::trimesh.scene.scene.split_scene": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "jazzband__tablib-613",
+   "gold_files": [
+    "src/tablib/formats/_ods.py"
+   ],
+   "gold_functions": [
+    "src/tablib/formats/_ods.py::tablib.formats._ods.ODSFormat.read_cell"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 655.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/tablib/formats/_ods.py::tablib.formats._ods.ODSFormat.read_cell": 2
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1941.3,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/tablib/formats/_ods.py::tablib.formats._ods.ODSFormat.read_cell": 3
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "quantumlib__Cirq-7293",
+   "gold_files": [
+    "cirq-core/cirq/ops/matrix_gates.py"
+   ],
+   "gold_functions": [
+    "cirq-core/cirq/ops/matrix_gates.py::cirq-core.cirq.ops.matrix_gates.MatrixGate._circuit_diagram_info_"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 16.3,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "cirq-core/cirq/ops/matrix_gates.py::cirq-core.cirq.ops.matrix_gates.MatrixGate._circuit_diagram_info_": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 79.0,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "cirq-core/cirq/ops/matrix_gates.py::cirq-core.cirq.ops.matrix_gates.MatrixGate._circuit_diagram_info_": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "koxudaxi__datamodel-code-generator-2334",
+   "gold_files": [
+    "src/datamodel_code_generator/arguments.py"
+   ],
+   "gold_functions": [],
+   "multi_file": false
+  },
+  {
+   "instance_id": "shapely__shapely-2255",
+   "gold_files": [
+    "shapely/_ragged_array.py"
+   ],
+   "gold_functions": [
+    "shapely/_ragged_array.py::shapely._ragged_array._linestring_from_flatcoords",
+    "shapely/_ragged_array.py::shapely._ragged_array._multipoint_from_flatcoords"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 128.4,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "shapely/_ragged_array.py::shapely._ragged_array._linestring_from_flatcoords": 0,
+      "shapely/_ragged_array.py::shapely._ragged_array._multipoint_from_flatcoords": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 770.6,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "shapely/_ragged_array.py::shapely._ragged_array._linestring_from_flatcoords": 0,
+      "shapely/_ragged_array.py::shapely._ragged_array._multipoint_from_flatcoords": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pytransitions__transitions-694",
+   "gold_files": [
+    "transitions/extensions/nesting.py"
+   ],
+   "gold_functions": [
+    "transitions/extensions/nesting.py::transitions.extensions.nesting.FunctionWrapper.add"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 94.9,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "transitions/extensions/nesting.py::transitions.extensions.nesting.FunctionWrapper.add": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1330.6,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "transitions/extensions/nesting.py::transitions.extensions.nesting.FunctionWrapper.add": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pyca__cryptography-12812",
+   "gold_files": [],
+   "gold_functions": [],
+   "multi_file": false
+  },
+  {
+   "instance_id": "beeware__briefcase-1972",
+   "gold_files": [
+    "src/briefcase/platforms/macOS/utils.py"
+   ],
+   "gold_functions": [
+    "src/briefcase/platforms/macOS/utils.py::briefcase.platforms.macOS.utils.AppPackagesMergeMixin.find_binary_packages"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 77.2,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "src/briefcase/platforms/macOS/utils.py::briefcase.platforms.macOS.utils.AppPackagesMergeMixin.find_binary_packages": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 214.8,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "src/briefcase/platforms/macOS/utils.py::briefcase.platforms.macOS.utils.AppPackagesMergeMixin.find_binary_packages": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "kozea__weasyprint-2425",
+   "gold_files": [
+    "weasyprint/formatting_structure/boxes.py",
+    "weasyprint/formatting_structure/build.py",
+    "weasyprint/layout/absolute.py",
+    "weasyprint/layout/block.py"
+   ],
+   "gold_functions": [
+    "weasyprint/formatting_structure/build.py::weasyprint.formatting_structure.build.marker_to_box",
+    "weasyprint/layout/absolute.py::weasyprint.layout.absolute.absolute_box_layout",
+    "weasyprint/layout/absolute.py::weasyprint.layout.absolute.absolute_width",
+    "weasyprint/layout/block.py::weasyprint.layout.block.block_container_layout"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 83.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "weasyprint/formatting_structure/build.py::weasyprint.formatting_structure.build.marker_to_box": 0,
+      "weasyprint/layout/absolute.py::weasyprint.layout.absolute.absolute_box_layout": 0,
+      "weasyprint/layout/absolute.py::weasyprint.layout.absolute.absolute_width": 0,
+      "weasyprint/layout/block.py::weasyprint.layout.block.block_container_layout": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 341.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "weasyprint/formatting_structure/build.py::weasyprint.formatting_structure.build.marker_to_box": 1,
+      "weasyprint/layout/absolute.py::weasyprint.layout.absolute.absolute_box_layout": 1,
+      "weasyprint/layout/absolute.py::weasyprint.layout.absolute.absolute_width": 0,
+      "weasyprint/layout/block.py::weasyprint.layout.block.block_container_layout": 4
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "dynaconf__dynaconf-1241",
+   "gold_files": [
+    "dynaconf/utils/parse_conf.py"
+   ],
+   "gold_functions": [
+    "dynaconf/utils/parse_conf.py::dynaconf.utils.parse_conf.Merge.__init__"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 311.8,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "dynaconf/utils/parse_conf.py::dynaconf.utils.parse_conf.Merge.__init__": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 941.9,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "dynaconf/utils/parse_conf.py::dynaconf.utils.parse_conf.Merge.__init__": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "ag2ai__faststream-1796",
+   "gold_files": [
+    "faststream/broker/fastapi/route.py",
+    "faststream/nats/response.py"
+   ],
+   "gold_functions": [
+    "faststream/broker/fastapi/route.py::faststream.broker.fastapi.route.make_fastapi_execution",
+    "faststream/broker/fastapi/route.py::faststream.broker.fastapi.route.make_fastapi_execution.app",
+    "faststream/nats/response.py::faststream.nats.response.NatsResponse.__init__"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 24.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "faststream/broker/fastapi/route.py::faststream.broker.fastapi.route.make_fastapi_execution": 2,
+      "faststream/broker/fastapi/route.py::faststream.broker.fastapi.route.make_fastapi_execution.app": 2,
+      "faststream/nats/response.py::faststream.nats.response.NatsResponse.__init__": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 205.3,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "faststream/broker/fastapi/route.py::faststream.broker.fastapi.route.make_fastapi_execution": 4,
+      "faststream/broker/fastapi/route.py::faststream.broker.fastapi.route.make_fastapi_execution.app": 4,
+      "faststream/nats/response.py::faststream.nats.response.NatsResponse.__init__": 2
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pdm-project__pdm-3440",
+   "gold_files": [
+    "src/pdm/cli/commands/run.py",
+    "src/pdm/models/requirements.py"
+   ],
+   "gold_functions": [
+    "src/pdm/cli/commands/run.py::pdm.cli.commands.run.TaskRunner._get_script_env",
+    "src/pdm/models/requirements.py::pdm.models.requirements.FileRequirement._parse_url"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 118.7,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/pdm/cli/commands/run.py::pdm.cli.commands.run.TaskRunner._get_script_env": 1,
+      "src/pdm/models/requirements.py::pdm.models.requirements.FileRequirement._parse_url": 3
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 256.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/pdm/cli/commands/run.py::pdm.cli.commands.run.TaskRunner._get_script_env": 3,
+      "src/pdm/models/requirements.py::pdm.models.requirements.FileRequirement._parse_url": 3
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "fsspec__filesystem_spec-1829",
+   "gold_files": [
+    "fsspec/implementations/local.py"
+   ],
+   "gold_functions": [
+    "fsspec/implementations/local.py::fsspec.implementations.local.LocalFileOpener.commit"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 179.3,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "fsspec/implementations/local.py::fsspec.implementations.local.LocalFileOpener.commit": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 525.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "fsspec/implementations/local.py::fsspec.implementations.local.LocalFileOpener.commit": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "cyclotruc__gitingest-115",
+   "gold_files": [
+    "src/gitingest/parse_query.py"
+   ],
+   "gold_functions": [
+    "src/gitingest/parse_query.py::gitingest.parse_query.parse_query"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 14.7,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/gitingest/parse_query.py::gitingest.parse_query.parse_query": 4
+     }
+    },
+    "200": {
+     "commits": 188,
+     "span_days": 40.3,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/gitingest/parse_query.py::gitingest.parse_query.parse_query": 6
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "fonttools__fonttools-3726",
+   "gold_files": [
+    "Lib/fontTools/feaLib/builder.py",
+    "Lib/fontTools/otlLib/builder.py"
+   ],
+   "gold_functions": [
+    "Lib/fontTools/feaLib/builder.py::Lib.fontTools.feaLib.builder.Builder.add_ligature_subst"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 55.2,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "Lib/fontTools/feaLib/builder.py::Lib.fontTools.feaLib.builder.Builder.add_ligature_subst": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 307.3,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "Lib/fontTools/feaLib/builder.py::Lib.fontTools.feaLib.builder.Builder.add_ligature_subst": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "reflex-dev__reflex-4256",
+   "gold_files": [
+    "reflex/state.py"
+   ],
+   "gold_functions": [
+    "reflex/state.py::reflex.state.BaseState.__init__"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 9.8,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "reflex/state.py::reflex.state.BaseState.__init__": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 41.7,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "reflex/state.py::reflex.state.BaseState.__init__": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "instructlab__instructlab-3118",
+   "gold_files": [
+    "src/instructlab/cli/model/download.py",
+    "src/instructlab/defaults.py"
+   ],
+   "gold_functions": [
+    "src/instructlab/cli/model/download.py::instructlab.cli.model.download.download"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 10.7,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "src/instructlab/cli/model/download.py::instructlab.cli.model.download.download": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 81.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/instructlab/cli/model/download.py::instructlab.cli.model.download.download": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "sympy__sympy-27395",
+   "gold_files": [
+    "sympy/physics/quantum/qapply.py",
+    "sympy/physics/quantum/qexpr.py",
+    "sympy/physics/quantum/state.py"
+   ],
+   "gold_functions": [
+    "sympy/physics/quantum/qapply.py::sympy.physics.quantum.qapply.qapply",
+    "sympy/physics/quantum/qapply.py::sympy.physics.quantum.qapply.qapply_Mul",
+    "sympy/physics/quantum/qexpr.py::sympy.physics.quantum.qexpr.QExpr.free_symbols",
+    "sympy/physics/quantum/state.py::sympy.physics.quantum.state.Wavefunction.free_symbols"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 52.0,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "sympy/physics/quantum/qapply.py::sympy.physics.quantum.qapply.qapply": 0,
+      "sympy/physics/quantum/qapply.py::sympy.physics.quantum.qapply.qapply_Mul": 0,
+      "sympy/physics/quantum/qexpr.py::sympy.physics.quantum.qexpr.QExpr.free_symbols": 0,
+      "sympy/physics/quantum/state.py::sympy.physics.quantum.state.Wavefunction.free_symbols": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 162.4,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "sympy/physics/quantum/qapply.py::sympy.physics.quantum.qapply.qapply": 0,
+      "sympy/physics/quantum/qapply.py::sympy.physics.quantum.qapply.qapply_Mul": 0,
+      "sympy/physics/quantum/qexpr.py::sympy.physics.quantum.qexpr.QExpr.free_symbols": 0,
+      "sympy/physics/quantum/state.py::sympy.physics.quantum.state.Wavefunction.free_symbols": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "qubvel-org__segmentation_models.pytorch-1108",
+   "gold_files": [
+    "segmentation_models_pytorch/decoders/fpn/decoder.py",
+    "segmentation_models_pytorch/decoders/fpn/model.py",
+    "segmentation_models_pytorch/decoders/manet/decoder.py",
+    "segmentation_models_pytorch/decoders/manet/model.py",
+    "segmentation_models_pytorch/decoders/pan/decoder.py",
+    "segmentation_models_pytorch/decoders/pan/model.py",
+    "segmentation_models_pytorch/decoders/unet/model.py",
+    "segmentation_models_pytorch/decoders/unetplusplus/decoder.py",
+    "segmentation_models_pytorch/decoders/unetplusplus/model.py"
+   ],
+   "gold_functions": [
+    "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNBlock.__init__",
+    "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNBlock.forward",
+    "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNDecoder.__init__",
+    "segmentation_models_pytorch/decoders/fpn/model.py::segmentation_models_pytorch.decoders.fpn.model.FPN.__init__",
+    "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.DecoderBlock.__init__",
+    "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.DecoderBlock.forward",
+    "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MAnetDecoder.__init__",
+    "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MFABBlock.__init__",
+    "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MFABBlock.forward",
+    "segmentation_models_pytorch/decoders/manet/model.py::segmentation_models_pytorch.decoders.manet.model.MAnet.__init__",
+    "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.GAUBlock.__init__",
+    "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.GAUBlock.forward",
+    "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.PANDecoder.__init__",
+    "segmentation_models_pytorch/decoders/pan/model.py::segmentation_models_pytorch.decoders.pan.model.PAN.__init__",
+    "segmentation_models_pytorch/decoders/unet/model.py::segmentation_models_pytorch.decoders.unet.model.Unet.__init__",
+    "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.DecoderBlock.__init__",
+    "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.DecoderBlock.forward",
+    "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.UnetPlusPlusDecoder.__init__",
+    "segmentation_models_pytorch/decoders/unetplusplus/model.py::segmentation_models_pytorch.decoders.unetplusplus.model.UnetPlusPlus.__init__"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 79.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNBlock.__init__": 0,
+      "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNBlock.forward": 0,
+      "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNDecoder.__init__": 0,
+      "segmentation_models_pytorch/decoders/fpn/model.py::segmentation_models_pytorch.decoders.fpn.model.FPN.__init__": 0,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.DecoderBlock.__init__": 1,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.DecoderBlock.forward": 0,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MAnetDecoder.__init__": 1,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MFABBlock.__init__": 1,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MFABBlock.forward": 0,
+      "segmentation_models_pytorch/decoders/manet/model.py::segmentation_models_pytorch.decoders.manet.model.MAnet.__init__": 1,
+      "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.GAUBlock.__init__": 0,
+      "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.GAUBlock.forward": 0,
+      "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.PANDecoder.__init__": 0,
+      "segmentation_models_pytorch/decoders/pan/model.py::segmentation_models_pytorch.decoders.pan.model.PAN.__init__": 0,
+      "segmentation_models_pytorch/decoders/unet/model.py::segmentation_models_pytorch.decoders.unet.model.Unet.__init__": 1,
+      "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.DecoderBlock.__init__": 1,
+      "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.DecoderBlock.forward": 0,
+      "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.UnetPlusPlusDecoder.__init__": 1,
+      "segmentation_models_pytorch/decoders/unetplusplus/model.py::segmentation_models_pytorch.decoders.unetplusplus.model.UnetPlusPlus.__init__": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1355.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNBlock.__init__": 2,
+      "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNBlock.forward": 2,
+      "segmentation_models_pytorch/decoders/fpn/decoder.py::segmentation_models_pytorch.decoders.fpn.decoder.FPNDecoder.__init__": 2,
+      "segmentation_models_pytorch/decoders/fpn/model.py::segmentation_models_pytorch.decoders.fpn.model.FPN.__init__": 4,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.DecoderBlock.__init__": 3,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.DecoderBlock.forward": 2,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MAnetDecoder.__init__": 3,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MFABBlock.__init__": 2,
+      "segmentation_models_pytorch/decoders/manet/decoder.py::segmentation_models_pytorch.decoders.manet.decoder.MFABBlock.forward": 1,
+      "segmentation_models_pytorch/decoders/manet/model.py::segmentation_models_pytorch.decoders.manet.model.MAnet.__init__": 4,
+      "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.GAUBlock.__init__": 1,
+      "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.GAUBlock.forward": 2,
+      "segmentation_models_pytorch/decoders/pan/decoder.py::segmentation_models_pytorch.decoders.pan.decoder.PANDecoder.__init__": 2,
+      "segmentation_models_pytorch/decoders/pan/model.py::segmentation_models_pytorch.decoders.pan.model.PAN.__init__": 4,
+      "segmentation_models_pytorch/decoders/unet/model.py::segmentation_models_pytorch.decoders.unet.model.Unet.__init__": 5,
+      "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.DecoderBlock.__init__": 3,
+      "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.DecoderBlock.forward": 2,
+      "segmentation_models_pytorch/decoders/unetplusplus/decoder.py::segmentation_models_pytorch.decoders.unetplusplus.decoder.UnetPlusPlusDecoder.__init__": 3,
+      "segmentation_models_pytorch/decoders/unetplusplus/model.py::segmentation_models_pytorch.decoders.unetplusplus.model.UnetPlusPlus.__init__": 6
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "joke2k__faker-2203",
+   "gold_files": [
+    "faker/providers/profile/__init__.py",
+    "faker/proxy.py"
+   ],
+   "gold_functions": [
+    "faker/providers/profile/__init__.py::faker.providers.profile.Provider.simple_profile",
+    "faker/proxy.py::faker.proxy.UniqueProxy._wrap.wrapper"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 41.9,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "faker/providers/profile/__init__.py::faker.providers.profile.Provider.simple_profile": 0,
+      "faker/proxy.py::faker.proxy.UniqueProxy._wrap.wrapper": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 186.1,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "faker/providers/profile/__init__.py::faker.providers.profile.Provider.simple_profile": 0,
+      "faker/proxy.py::faker.proxy.UniqueProxy._wrap.wrapper": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "yt-dlp__yt-dlp-12684",
+   "gold_files": [
+    "yt_dlp/extractor/youtube/_video.py",
+    "yt_dlp/jsinterp.py"
+   ],
+   "gold_functions": [
+    "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_formats_and_subtitles",
+    "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_n_function_code",
+    "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_player_url",
+    "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._fixup_n_function_code",
+    "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._parse_sig_js",
+    "yt_dlp/jsinterp.py::yt_dlp.jsinterp.JSInterpreter.extract_function"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 25.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_formats_and_subtitles": 2,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_n_function_code": 1,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_player_url": 1,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._fixup_n_function_code": 1,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._parse_sig_js": 1,
+      "yt_dlp/jsinterp.py::yt_dlp.jsinterp.JSInterpreter.extract_function": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 119.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_formats_and_subtitles": 2,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_n_function_code": 1,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._extract_player_url": 1,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._fixup_n_function_code": 1,
+      "yt_dlp/extractor/youtube/_video.py::yt_dlp.extractor.youtube._video.YoutubeIE._parse_sig_js": 1,
+      "yt_dlp/jsinterp.py::yt_dlp.jsinterp.JSInterpreter.extract_function": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "sdv-dev__SDV-2472",
+   "gold_files": [
+    "sdv/single_table/base.py"
+   ],
+   "gold_functions": [
+    "sdv/single_table/base.py::sdv.single_table.base.BaseSingleTableSynthesizer.sample",
+    "sdv/single_table/base.py::sdv.single_table.base.BaseSynthesizer.__init__",
+    "sdv/single_table/base.py::sdv.single_table.base.BaseSynthesizer.fit"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 308.2,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "sdv/single_table/base.py::sdv.single_table.base.BaseSingleTableSynthesizer.sample": 0,
+      "sdv/single_table/base.py::sdv.single_table.base.BaseSynthesizer.__init__": 2,
+      "sdv/single_table/base.py::sdv.single_table.base.BaseSynthesizer.fit": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 2511.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "sdv/single_table/base.py::sdv.single_table.base.BaseSingleTableSynthesizer.sample": 3,
+      "sdv/single_table/base.py::sdv.single_table.base.BaseSynthesizer.__init__": 8,
+      "sdv/single_table/base.py::sdv.single_table.base.BaseSynthesizer.fit": 4
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "feature-engine__feature_engine-856",
+   "gold_files": [
+    "feature_engine/selection/base_recursive_selector.py",
+    "feature_engine/selection/recursive_feature_addition.py",
+    "feature_engine/selection/recursive_feature_elimination.py"
+   ],
+   "gold_functions": [
+    "feature_engine/selection/base_recursive_selector.py::feature_engine.selection.base_recursive_selector.BaseRecursiveSelector.fit"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 362.2,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "feature_engine/selection/base_recursive_selector.py::feature_engine.selection.base_recursive_selector.BaseRecursiveSelector.fit": 3
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1085.3,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "feature_engine/selection/base_recursive_selector.py::feature_engine.selection.base_recursive_selector.BaseRecursiveSelector.fit": 8
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "huggingface__datasets-7353",
+   "gold_files": [
+    "src/datasets/iterable_dataset.py"
+   ],
+   "gold_functions": [
+    "src/datasets/iterable_dataset.py::datasets.iterable_dataset.MappedExamplesIterable._iter",
+    "src/datasets/iterable_dataset.py::datasets.iterable_dataset._batch_to_examples"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 87.1,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "src/datasets/iterable_dataset.py::datasets.iterable_dataset.MappedExamplesIterable._iter": 0,
+      "src/datasets/iterable_dataset.py::datasets.iterable_dataset._batch_to_examples": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 262.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/datasets/iterable_dataset.py::datasets.iterable_dataset.MappedExamplesIterable._iter": 1,
+      "src/datasets/iterable_dataset.py::datasets.iterable_dataset._batch_to_examples": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "sissbruecker__linkding-984",
+   "gold_files": [
+    "bookmarks/views/bookmarks.py"
+   ],
+   "gold_functions": [
+    "bookmarks/views/bookmarks.py::bookmarks.views.bookmarks.shared"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 132.4,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "bookmarks/views/bookmarks.py::bookmarks.views.bookmarks.shared": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 372.5,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "bookmarks/views/bookmarks.py::bookmarks.views.bookmarks.shared": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "jupyterlab__jupyter-ai-1022",
+   "gold_files": [
+    "packages/jupyter-ai/jupyter_ai/chat_handlers/base.py",
+    "packages/jupyter-ai/jupyter_ai/chat_handlers/default.py",
+    "packages/jupyter-ai/jupyter_ai/extension.py",
+    "packages/jupyter-ai/jupyter_ai/handlers.py",
+    "packages/jupyter-ai/jupyter_ai/models.py"
+   ],
+   "gold_functions": [
+    "packages/jupyter-ai/jupyter_ai/chat_handlers/base.py::packages.jupyter-ai.jupyter_ai.chat_handlers.base.BaseChatHandler.__init__",
+    "packages/jupyter-ai/jupyter_ai/chat_handlers/default.py::packages.jupyter-ai.jupyter_ai.chat_handlers.default.DefaultChatHandler.process_message",
+    "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension._init_chat_handlers",
+    "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension._init_context_provders",
+    "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension.initialize_settings",
+    "packages/jupyter-ai/jupyter_ai/handlers.py::packages.jupyter-ai.jupyter_ai.handlers.RootChatHandler._clear_chat_history_at",
+    "packages/jupyter-ai/jupyter_ai/handlers.py::packages.jupyter-ai.jupyter_ai.handlers.RootChatHandler.on_message"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 82.7,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "packages/jupyter-ai/jupyter_ai/chat_handlers/base.py::packages.jupyter-ai.jupyter_ai.chat_handlers.base.BaseChatHandler.__init__": 4,
+      "packages/jupyter-ai/jupyter_ai/chat_handlers/default.py::packages.jupyter-ai.jupyter_ai.chat_handlers.default.DefaultChatHandler.process_message": 5,
+      "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension._init_chat_handlers": 4,
+      "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension._init_context_provders": 4,
+      "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension.initialize_settings": 4,
+      "packages/jupyter-ai/jupyter_ai/handlers.py::packages.jupyter-ai.jupyter_ai.handlers.RootChatHandler._clear_chat_history_at": 1,
+      "packages/jupyter-ai/jupyter_ai/handlers.py::packages.jupyter-ai.jupyter_ai.handlers.RootChatHandler.on_message": 2
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 302.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "packages/jupyter-ai/jupyter_ai/chat_handlers/base.py::packages.jupyter-ai.jupyter_ai.chat_handlers.base.BaseChatHandler.__init__": 7,
+      "packages/jupyter-ai/jupyter_ai/chat_handlers/default.py::packages.jupyter-ai.jupyter_ai.chat_handlers.default.DefaultChatHandler.process_message": 10,
+      "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension._init_chat_handlers": 8,
+      "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension._init_context_provders": 8,
+      "packages/jupyter-ai/jupyter_ai/extension.py::packages.jupyter-ai.jupyter_ai.extension.AiExtension.initialize_settings": 15,
+      "packages/jupyter-ai/jupyter_ai/handlers.py::packages.jupyter-ai.jupyter_ai.handlers.RootChatHandler._clear_chat_history_at": 1,
+      "packages/jupyter-ai/jupyter_ai/handlers.py::packages.jupyter-ai.jupyter_ai.handlers.RootChatHandler.on_message": 3
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "apify__crawlee-python-1181",
+   "gold_files": [
+    "src/crawlee/statistics/_error_tracker.py"
+   ],
+   "gold_functions": [
+    "src/crawlee/statistics/_error_tracker.py::crawlee.statistics._error_tracker.ErrorTracker._get_error_message"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 25.2,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/crawlee/statistics/_error_tracker.py::crawlee.statistics._error_tracker.ErrorTracker._get_error_message": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 87.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/crawlee/statistics/_error_tracker.py::crawlee.statistics._error_tracker.ErrorTracker._get_error_message": 2
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "run-llama__llama_deploy-397",
+   "gold_files": [
+    "llama_deploy/message_queues/rabbitmq.py"
+   ],
+   "gold_functions": [
+    "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue._publish",
+    "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.cleanup_local",
+    "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.from_url_params",
+    "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.register_consumer",
+    "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.register_consumer.start_consuming_callable"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 49.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue._publish": 2,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.cleanup_local": 1,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.from_url_params": 1,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.register_consumer": 2,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.register_consumer.start_consuming_callable": 2
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 178.5,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue._publish": 3,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.cleanup_local": 2,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.from_url_params": 2,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.register_consumer": 4,
+      "llama_deploy/message_queues/rabbitmq.py::llama_deploy.message_queues.rabbitmq.RabbitMQMessageQueue.register_consumer.start_consuming_callable": 4
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pypa__twine-1188",
+   "gold_files": [
+    "twine/commands/check.py"
+   ],
+   "gold_functions": [
+    "twine/commands/check.py::twine.commands.check.check"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 212.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "twine/commands/check.py::twine.commands.check.check": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1261.4,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "twine/commands/check.py::twine.commands.check.check": 2
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "flexget__flexget-4306",
+   "gold_files": [
+    "flexget/plugins/clients/qbittorrent.py"
+   ],
+   "gold_functions": [
+    "flexget/plugins/clients/qbittorrent.py::flexget.plugins.clients.qbittorrent.OutputQBitTorrent.add_entries"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 17.1,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "flexget/plugins/clients/qbittorrent.py::flexget.plugins.clients.qbittorrent.OutputQBitTorrent.add_entries": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 53.2,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "flexget/plugins/clients/qbittorrent.py::flexget.plugins.clients.qbittorrent.OutputQBitTorrent.add_entries": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "bridgecrewio__checkov-7002",
+   "gold_files": [
+    "checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py",
+    "checkov/terraform/checks/resource/gcp/GoogleSubnetworkPrivateGoogleEnabled.py"
+   ],
+   "gold_functions": [
+    "checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py::checkov.terraform.checks.resource.gcp.GoogleSubnetworkIPV6PrivateGoogleEnabled.GoogleSubnetworkLoggingEnabled.scan_resource_conf",
+    "checkov/terraform/checks/resource/gcp/GoogleSubnetworkPrivateGoogleEnabled.py::checkov.terraform.checks.resource.gcp.GoogleSubnetworkPrivateGoogleEnabled.GoogleSubnetworkPrivateGoogleEnabled.scan_resource_conf"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 27.2,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py::checkov.terraform.checks.resource.gcp.GoogleSubnetworkIPV6PrivateGoogleEnabled.GoogleSubnetworkLoggingEnabled.scan_resource_conf": 0,
+      "checkov/terraform/checks/resource/gcp/GoogleSubnetworkPrivateGoogleEnabled.py::checkov.terraform.checks.resource.gcp.GoogleSubnetworkPrivateGoogleEnabled.GoogleSubnetworkPrivateGoogleEnabled.scan_resource_conf": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 91.5,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "checkov/terraform/checks/resource/gcp/GoogleSubnetworkIPV6PrivateGoogleEnabled.py::checkov.terraform.checks.resource.gcp.GoogleSubnetworkIPV6PrivateGoogleEnabled.GoogleSubnetworkLoggingEnabled.scan_resource_conf": 0,
+      "checkov/terraform/checks/resource/gcp/GoogleSubnetworkPrivateGoogleEnabled.py::checkov.terraform.checks.resource.gcp.GoogleSubnetworkPrivateGoogleEnabled.GoogleSubnetworkPrivateGoogleEnabled.scan_resource_conf": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "arviz-devs__arviz-2408",
+   "gold_files": [
+    "arviz/plots/backends/bokeh/hdiplot.py",
+    "arviz/plots/backends/bokeh/lmplot.py",
+    "arviz/plots/backends/matplotlib/lmplot.py",
+    "arviz/plots/lmplot.py"
+   ],
+   "gold_functions": [
+    "arviz/plots/backends/bokeh/hdiplot.py::arviz.plots.backends.bokeh.hdiplot.plot_hdi",
+    "arviz/plots/backends/bokeh/lmplot.py::arviz.plots.backends.bokeh.lmplot.plot_lm",
+    "arviz/plots/backends/matplotlib/lmplot.py::arviz.plots.backends.matplotlib.lmplot.plot_lm",
+    "arviz/plots/lmplot.py::arviz.plots.lmplot.plot_lm"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 311.7,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "arviz/plots/backends/bokeh/hdiplot.py::arviz.plots.backends.bokeh.hdiplot.plot_hdi": 0,
+      "arviz/plots/backends/bokeh/lmplot.py::arviz.plots.backends.bokeh.lmplot.plot_lm": 1,
+      "arviz/plots/backends/matplotlib/lmplot.py::arviz.plots.backends.matplotlib.lmplot.plot_lm": 0,
+      "arviz/plots/lmplot.py::arviz.plots.lmplot.plot_lm": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1039.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "arviz/plots/backends/bokeh/hdiplot.py::arviz.plots.backends.bokeh.hdiplot.plot_hdi": 0,
+      "arviz/plots/backends/bokeh/lmplot.py::arviz.plots.backends.bokeh.lmplot.plot_lm": 2,
+      "arviz/plots/backends/matplotlib/lmplot.py::arviz.plots.backends.matplotlib.lmplot.plot_lm": 1,
+      "arviz/plots/lmplot.py::arviz.plots.lmplot.plot_lm": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "conan-io__conan-17092",
+   "gold_files": [
+    "conan/internal/default_settings.py",
+    "conan/tools/build/flags.py"
+   ],
+   "gold_functions": [
+    "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_apple_clang",
+    "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_clang",
+    "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_gcc"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 33.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_apple_clang": 1,
+      "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_clang": 0,
+      "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_gcc": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 132.9,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_apple_clang": 1,
+      "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_clang": 0,
+      "conan/tools/build/flags.py::conan.tools.build.flags._cppstd_gcc": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "geopandas__geopandas-3502",
+   "gold_files": [
+    "geopandas/geodataframe.py"
+   ],
+   "gold_functions": [
+    "geopandas/geodataframe.py::geopandas.geodataframe.GeoDataFrame.__setitem__"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 195.4,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "geopandas/geodataframe.py::geopandas.geodataframe.GeoDataFrame.__setitem__": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 416.4,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "geopandas/geodataframe.py::geopandas.geodataframe.GeoDataFrame.__setitem__": 1
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "python__mypy-18966",
+   "gold_files": [
+    "mypy/checker.py",
+    "mypy/nodes.py",
+    "mypy/semanal.py",
+    "mypy/suggestions.py",
+    "mypy/typeops.py"
+   ],
+   "gold_functions": [
+    "mypy/checker.py::mypy.checker.TypeChecker.check_func_def",
+    "mypy/nodes.py::mypy.nodes.FuncBase.__init__",
+    "mypy/semanal.py::mypy.semanal.SemanticAnalyzer.analyze_function_body",
+    "mypy/semanal.py::mypy.semanal.SemanticAnalyzer.prepare_method_signature",
+    "mypy/suggestions.py::mypy.suggestions.SuggestionEngine.get_suggestion",
+    "mypy/typeops.py::mypy.typeops.callable_type"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 15.2,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "mypy/checker.py::mypy.checker.TypeChecker.check_func_def": 0,
+      "mypy/nodes.py::mypy.nodes.FuncBase.__init__": 0,
+      "mypy/semanal.py::mypy.semanal.SemanticAnalyzer.analyze_function_body": 0,
+      "mypy/semanal.py::mypy.semanal.SemanticAnalyzer.prepare_method_signature": 0,
+      "mypy/suggestions.py::mypy.suggestions.SuggestionEngine.get_suggestion": 0,
+      "mypy/typeops.py::mypy.typeops.callable_type": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 99.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "mypy/checker.py::mypy.checker.TypeChecker.check_func_def": 2,
+      "mypy/nodes.py::mypy.nodes.FuncBase.__init__": 0,
+      "mypy/semanal.py::mypy.semanal.SemanticAnalyzer.analyze_function_body": 0,
+      "mypy/semanal.py::mypy.semanal.SemanticAnalyzer.prepare_method_signature": 1,
+      "mypy/suggestions.py::mypy.suggestions.SuggestionEngine.get_suggestion": 0,
+      "mypy/typeops.py::mypy.typeops.callable_type": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pallets__flask-5626",
+   "gold_files": [
+    "src/flask/app.py",
+    "src/flask/wrappers.py"
+   ],
+   "gold_functions": [
+    "src/flask/wrappers.py::flask.wrappers.Request.max_content_length"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 322.8,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/flask/wrappers.py::flask.wrappers.Request.max_content_length": 1
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 841.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "src/flask/wrappers.py::flask.wrappers.Request.max_content_length": 3
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pydata__xarray-9682",
+   "gold_files": [
+    "xarray/core/dataset.py",
+    "xarray/core/datatree.py",
+    "xarray/namedarray/daskmanager.py",
+    "xarray/namedarray/parallelcompat.py"
+   ],
+   "gold_functions": [
+    "xarray/core/dataset.py::xarray.core.dataset.Dataset._persist_inplace",
+    "xarray/core/dataset.py::xarray.core.dataset.Dataset.persist"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 23.2,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "xarray/core/dataset.py::xarray.core.dataset.Dataset._persist_inplace": 0,
+      "xarray/core/dataset.py::xarray.core.dataset.Dataset.persist": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 107.2,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "xarray/core/dataset.py::xarray.core.dataset.Dataset._persist_inplace": 1,
+      "xarray/core/dataset.py::xarray.core.dataset.Dataset.persist": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "python-control__python-control-1138",
+   "gold_files": [
+    "control/freqplot.py"
+   ],
+   "gold_functions": [
+    "control/freqplot.py::control.freqplot.singular_values_plot"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 197.1,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "control/freqplot.py::control.freqplot.singular_values_plot": 3
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 1057.0,
+     "file_covered": true,
+     "fn_covered": true,
+     "gold_fn_hits": {
+      "control/freqplot.py::control.freqplot.singular_values_plot": 6
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "matplotlib__matplotlib-29696",
+   "gold_files": [
+    "lib/matplotlib/axes/_axes.py",
+    "lib/matplotlib/pyplot.py"
+   ],
+   "gold_functions": [
+    "lib/matplotlib/axes/_axes.py::lib.matplotlib.axes._axes.Axes.bar_label",
+    "lib/matplotlib/pyplot.py::lib.matplotlib.pyplot.bar_label"
+   ],
+   "multi_file": true,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 28.6,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "lib/matplotlib/axes/_axes.py::lib.matplotlib.axes._axes.Axes.bar_label": 0,
+      "lib/matplotlib/pyplot.py::lib.matplotlib.pyplot.bar_label": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 107.5,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "lib/matplotlib/axes/_axes.py::lib.matplotlib.axes._axes.Axes.bar_label": 0,
+      "lib/matplotlib/pyplot.py::lib.matplotlib.pyplot.bar_label": 0
+     }
+    }
+   }
+  },
+  {
+   "instance_id": "pypa__pipenv-6380",
+   "gold_files": [
+    "pipenv/utils/markers.py"
+   ],
+   "gold_functions": [
+    "pipenv/utils/markers.py::pipenv.utils.markers._format_pyspec",
+    "pipenv/utils/markers.py::pipenv.utils.markers.fix_version_tuple"
+   ],
+   "multi_file": false,
+   "windows": {
+    "50": {
+     "commits": 50,
+     "span_days": 173.3,
+     "file_covered": false,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "pipenv/utils/markers.py::pipenv.utils.markers._format_pyspec": 0,
+      "pipenv/utils/markers.py::pipenv.utils.markers.fix_version_tuple": 0
+     }
+    },
+    "200": {
+     "commits": 200,
+     "span_days": 281.2,
+     "file_covered": true,
+     "fn_covered": false,
+     "gold_fn_hits": {
+      "pipenv/utils/markers.py::pipenv.utils.markers._format_pyspec": 0,
+      "pipenv/utils/markers.py::pipenv.utils.markers.fix_version_tuple": 0
+     }
+    }
+   }
+  }
+ ]
+}
