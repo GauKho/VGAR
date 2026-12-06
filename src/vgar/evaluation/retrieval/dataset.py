@@ -48,7 +48,9 @@ def validate_task(row):
         raise ValueError("Invalid GitHub repository name")
     if not re.fullmatch(r"[0-9a-f]{40}", row.get("base_commit", "")):
         raise ValueError("base_commit must be pinned 40-character SHA")
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", row.get("instance_id", "")):
+    # A dot is allowed inside (SWE-bench-Live repo names hold dots); no leading dot and no "..", so the id stays one safe file name.
+    instance_id = row.get("instance_id", "")
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*", instance_id) or ".." in instance_id:
         raise ValueError("Invalid instance ID")
     if not isinstance(row.get("problem_statement"), str) or not row["problem_statement"].strip():
         raise ValueError("Missing problem_statement")

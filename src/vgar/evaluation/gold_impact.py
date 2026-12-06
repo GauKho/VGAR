@@ -159,6 +159,28 @@ def evaluate_task(task_id: str, checkout: Path, task_roots: list[str], row: dict
                                       **layers.builder_kwargs()).build(checkout)
         if layers.any_optional:
             out['layers'] = layer_summary(document, layers)
+    except Exception as error:  # noqa: BLE001 -- every task stays in the denominator with its reason
+        return out | {'status': 'ERROR', 'reason': f'{type(error).__name__}: {error}'}
+    return out | impact_on_document(task_id, document, checkout, task_roots, row, impact_flags=impact_flags)
+
+
+def impact_on_document(task_id: str, document: dict, checkout: Path, task_roots: list[str], row: dict, *,
+                       impact_flags: dict | None = None) -> dict:
+    """Graph impact and diff-only regions of the gold patch on a graph already built from ``checkout``.
+
+    Args:
+        task_id: Task instance id.
+        document: Graph of the baseline checkout.
+        checkout: Baseline source tree the graph was built from.
+        task_roots: Roots that bound which gold files count as source changes.
+        row: Needs ``patch``, ``test_patch`` and ``FAIL_TO_PASS``.
+        impact_flags: Optional ``analyze_patch_impact`` flags.
+    """
+    impact_flags = dict(impact_flags or {})
+    out: dict = {'task_id': task_id}
+    if any(impact_flags.values()):
+        out['impact_flags'] = impact_flags
+    try:
         files = {n['path'] for n in document['nodes'] if n['type'] == 'File'}
         keep = {p for p in files if _under(p, task_roots)}
         diff, dropped = filter_patch(row['patch'], keep)

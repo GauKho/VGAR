@@ -198,3 +198,11 @@ def test_cross_file_reach_is_empty_for_a_single_file_patch(tmp_path):
 
     (tmp_path / 'a.py').write_text('def f():\n    return 1\n', encoding='utf-8')
     assert cross_file_reach(_hunk('a.py', 2, '    return 1', '    return 2'), {'nodes': []}, tmp_path) == []
+
+
+def test_impact_on_document_equals_evaluate_task(repo):
+    from vgar.evaluation.gold_impact import impact_on_document
+    from vgar.graph.builder import PythonGraphBuilder
+
+    document = PythonGraphBuilder(repo_key='demo__w10-1', repository_revision='base').build(repo)
+    assert impact_on_document('demo__w10-1', document, repo, ['pkg'], ROW) == evaluate_task('demo__w10-1', repo, ['pkg'], ROW)
