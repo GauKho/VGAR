@@ -129,7 +129,10 @@ def _bind(patch, root):
     predicted, transport = {}, []
     for path, hunks in patch.files.items():
         original = (root / path).read_bytes()
-        lines = original.decode('utf-8').splitlines(keepends=True)
+        try:
+            lines = original.decode('utf-8').splitlines(keepends=True)
+        except UnicodeDecodeError:
+            raise ValueError(f'{path} is not UTF-8; patch checks read changed files as UTF-8') from None
         newline = '\r\n' if b'\r\n' in original else '\n'
         quote = lambda p: json.dumps(p, ensure_ascii=False) if any(c.isspace() for c in p) else p
         transport.extend(['--- ' + quote('a/' + path) + '\n', '+++ ' + quote('b/' + path) + '\n'])

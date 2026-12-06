@@ -171,3 +171,13 @@ def test_no_tool_accepts_root_or_timeout_or_writes():
             fields = set(_schema(tool).get("properties", {}))
             assert not fields & {"repo_path", "timeout_seconds"}, (module.__name__, tool.name)
             assert "patch" not in tool.name and "write" not in tool.name, tool.name
+
+
+def test_run_pytest_that_collects_nothing_is_error_not_fail(lease, monkeypatch):
+    # pytest exit 5 (no tests collected) or 2-4 (interrupted, internal, usage error) is not a failing test.
+    from vgar.mcp import pytest_runner
+
+    monkeypatch.setattr(pytest_runner, "run_selector", lambda root, selector, *, timeout_seconds, output_cap:
+                        {"exit_code": 5, "stdout": "no tests ran", "stderr": "", "truncated": False})
+    _allow(monkeypatch, "tests")
+    assert execution_server.run_pytest("tests/test_auth.py")["data"]["verdict"] == "ERROR"

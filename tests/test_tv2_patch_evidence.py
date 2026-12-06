@@ -393,3 +393,63 @@ def test_summary_view_names_the_new_lint_error(tmp_path):
     view = verify_view(with_checked_diff(result, {"source": "argument", "files": ["auth.py"], "not_checked": []}), False)
     assert any(reason.startswith("F821 auth.py:2") for reason in view["checks"]["lint"]["reasons"]), view["checks"]["lint"]
     assert "lint FAIL (F821 auth.py:2" in view["summary"]
+
+
+def test_baseline_tests_that_cannot_run_are_error_not_fail(tmp_path, monkeypatch):
+    # Spec 2026-11-11 §7.6: a runner problem is ERROR, not a failing test (pytest 4 = usage error, 5 = no tests).
+    from vgar.mcp import pytest_runner
+    from vgar.repair.patch_evidence import run_patch_tests
+
+    monkeypatch.setattr(pytest_runner, "run_selector", lambda root, selector, *, timeout_seconds, output_cap:
+                        {"exit_code": 4, "stdout": "", "stderr": "", "truncated": False})
+    service, version = _service(tmp_path)
+    result = run_patch_tests(service, REF, graph_version=version, failing_tests=FAILING)
+    assert result["status"] == "ERROR", result
+    assert any(reason.startswith("TEST_RUN_ERROR") for reason in result["reasons"])
+    assert result["baseline"][FAILING[0]] == "ERROR" and result["candidate"] == {}
+
+
+BREAK_IMPORT = ("--- a/auth.py\n+++ b/auth.py\n@@ -1,2 +1,3 @@\n+import vgar_module_that_is_not_installed\n"
+                " def login(value):\n     return bool(value)\n")
+
+
+def test_patch_that_stops_tests_from_collecting_is_a_regression(tmp_path):
+    # The patch, not the environment, makes pytest stop with a collection error: that is a regression (FAIL).
+    from vgar.repair.patch_evidence import run_patch_tests
+    service, version = _service(tmp_path)
+    result = run_patch_tests(service, BREAK_IMPORT, graph_version=version, failing_tests=FAILING)
+    assert result["status"] == "FAIL" and "REGRESSION" in result["reasons"], result
+    assert "tests/test_auth.py::test_login_accepts_name" in result["regressions"]
+    assert result["candidate"]["tests/test_auth.py::test_login_accepts_name"] == "ERROR"
+
+
+def _repo_with_latin1_module(tmp_path) -> Path:
+    # A valid Python file declared latin-1 (PEP 263) with a non-ASCII byte before its first symbol.
+    import shutil
+    repo = tmp_path / "repo"
+    shutil.copytree(LOGIN_REPO, repo)
+    (repo / "legacy.py").write_bytes(b'# -*- coding: latin-1 -*-\nFOLD = {"\xe9": "e"}\n\n\ndef fold(text):\n'
+                                     b'    return "".join(FOLD.get(c, c) for c in text)\n')
+    return repo
+
+
+def test_unchanged_latin1_file_does_not_block_patch_checks(tmp_path):
+    # ParcelHub run 05/12: one latin-1 file made every check fail with "Symbol range is not a UTF-8 boundary".
+    from vgar.repair.patch_evidence import run_patch_tests
+    service, version = _service(tmp_path, repo=_repo_with_latin1_module(tmp_path))
+    verified = verify_patch(service, REF, graph_version=version)
+    assert verified["status"] == "PASS", verified
+    tested = run_patch_tests(service, REF, graph_version=version, failing_tests=FAILING)
+    assert tested["status"] == "PASS", tested
+
+
+LATIN1_EDIT = ("--- a/legacy.py\n+++ b/legacy.py\n@@ -5,2 +5,2 @@\n def fold(text):\n"
+               "-    return \"\".join(FOLD.get(c, c) for c in text)\n"
+               "+    return \"\".join(FOLD.get(c, c) for c in text.lower())\n")
+
+
+def test_patch_to_a_non_utf8_file_says_so(tmp_path):
+    service, version = _service(tmp_path, repo=_repo_with_latin1_module(tmp_path))
+    result = verify_patch(service, LATIN1_EDIT, graph_version=version)
+    assert result["status"] != "PASS", result
+    assert "legacy.py is not UTF-8" in str(result), result

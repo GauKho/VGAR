@@ -106,14 +106,8 @@ def _snapshot(document: dict, root: Path) -> dict[str, bytes]:
             raise ValueError('Graph source hash differs from baseline')
         if node['type'] == 'File' and (start != 0 or end != len(data)):
             raise ValueError('File node must bind all baseline bytes')
-        if node['type'] in _SYMBOLS:
-            if start == end:
-                raise ValueError('Baseline symbol range must be nonempty')
-            try:
-                data[:start].decode('utf-8')
-                data[:end].decode('utf-8')
-            except UnicodeDecodeError as error:
-                raise ValueError('Symbol range is not a UTF-8 boundary') from error
+        if node['type'] in _SYMBOLS and start == end:
+            raise ValueError('Baseline symbol range must be nonempty')
     return sources
 
 

@@ -272,6 +272,17 @@ class _StaticRun:
                                                 scope_truncated=self.truncated)}
 
 
+def outcome(exit_code: int) -> str:
+    """PASS (pytest 0), FAIL (1: a test failed) or ERROR (2-5: interrupted, internal or usage error, nothing collected).
+
+    Spec 2026-11-11 §7.6 keeps a failing test (FAIL) apart from a runner problem (ERROR).
+
+    Args:
+        exit_code: Exit code of ``pytest``.
+    """
+    return "PASS" if exit_code == 0 else "FAIL" if exit_code == 1 else "ERROR"
+
+
 class _BudgetExceeded(Exception):
     """The whole test run used up its time budget."""
 
@@ -284,7 +295,7 @@ def _run(root: Path, selectors: list[str], timeout_seconds: int, output_cap: int
             raise _BudgetExceeded
         result = pytest_runner.run_selector(root, selector, timeout_seconds=max(1, min(timeout_seconds, int(remaining))),
                                             output_cap=output_cap)
-        outcomes[selector] = "PASS" if result["exit_code"] == 0 else "FAIL"
+        outcomes[selector] = outcome(result["exit_code"])
     if time.monotonic() > deadline:
         raise _BudgetExceeded
     return outcomes
@@ -349,6 +360,10 @@ def run_patch_tests(service: Any, diff: str, *, graph_version: str, failing_test
             return record
         baseline = _run(copy, selectors, timeout_seconds, output_cap, deadline)
         record["baseline"] = baseline
+        unrunnable = [item for item in selectors if baseline[item] == "ERROR"]
+        if unrunnable:   # the environment, not the patch: nothing can be compared
+            record.update(status="ERROR", reasons=[f"TEST_RUN_ERROR: {item}" for item in unrunnable])
+            return record
         missing = [item for item in failing_tests or [] if baseline.get(item) != "FAIL"]
         if missing:
             record.update(status="NOT_RUN", reasons=["FAILING_TEST_NOT_REPRODUCED"])
@@ -358,8 +373,9 @@ def run_patch_tests(service: Any, diff: str, *, graph_version: str, failing_test
         candidate = _run(copy, selectors, timeout_seconds, output_cap, deadline)
         record["candidate"] = candidate
         fixed = [item for item in selectors if baseline[item] == "FAIL" and candidate[item] == "PASS"]
-        regressions = [item for item in selectors if baseline[item] == "PASS" and candidate[item] == "FAIL"]
-        still_failing = [item for item in selectors if candidate[item] == "FAIL" and item not in regressions]
+        # After the patch, ERROR counts as not passing: the patch made the test stop running (e.g. an import error).
+        regressions = [item for item in selectors if baseline[item] == "PASS" and candidate[item] != "PASS"]
+        still_failing = [item for item in selectors if candidate[item] != "PASS" and item not in regressions]
         record.update(previously_failing_fixed=fixed, regressions=regressions,
                       status="FAIL" if regressions or still_failing else "PASS",
                       reasons=[*(["REGRESSION"] if regressions else []), *(["STILL_FAILING"] if still_failing else [])])

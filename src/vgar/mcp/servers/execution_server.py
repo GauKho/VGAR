@@ -80,7 +80,8 @@ def _run(selector: str) -> dict[str, Any]:
     _check_selector(root, selector)
     result = pytest_runner.run_selector(root, selector, timeout_seconds=PYTEST_TIMEOUT_SECONDS,
                                         output_cap=PYTEST_OUTPUT_CAP)
-    return {"selector": selector, "verdict": "PASS" if result["exit_code"] == 0 else "FAIL", **result}
+    from vgar.repair.patch_evidence import outcome
+    return {"selector": selector, "verdict": outcome(result["exit_code"]), **result}
 
 
 @mcp.tool()
