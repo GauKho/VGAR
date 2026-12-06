@@ -519,8 +519,9 @@ async def build_or_update_graph(repo_path: str) -> dict[str, Any]:
     verify_patch_graph_constraints, no tests) and returns the results in checks_before_update; read them before
     continuing.
     Calls are resolved with SCIP when installed, with LSP only when SCIP fails, otherwise with the built-in static
-    resolver; ``layers`` says which ran (``ready``, ``skipped``, ``failed`` with the reason, ``off``). With a resolver
-    on, every build is a full build (``mode`` ``cold``); ``changed_files`` still lists the files that changed.
+    resolver; ``layers`` says which ran (``ready``, ``skipped``, ``failed`` with the reason, ``off``). The first build,
+    a build after a new commit (HEAD) and every build with Joern are full builds (``mode`` ``cold``); otherwise the
+    update is incremental, resolvers included. ``changed_files`` lists the files that changed.
 
     Args:
         repo_path: The repository root this server is configured for (VGAR_REPOSITORY_ROOT); any other path is refused.

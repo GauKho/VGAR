@@ -319,7 +319,8 @@ the whole repository when a Python file, a stub or config file, the installed pa
 or its runtime changed, and reuses its index otherwise. LSP, alone or as SCIP's
 fallback, also updates incrementally and reuses its answers while the sources, stubs,
 interpreter and limits it reads are unchanged; a SCIP failure is not retried until one of
-SCIP's inputs changes. With Jarvis or Joern every build is a full build.
+SCIP's inputs changes. JARVIS also reuses its result while its inputs are unchanged. Only
+Joern makes every build a full build.
 
 ## Working session (proposal §10–§11)
 

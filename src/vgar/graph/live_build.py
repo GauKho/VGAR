@@ -110,8 +110,8 @@ class LiveGraphBuilder:
 
         Returns:
             ``graph_version``, ``previous_graph_version``, ``mode`` (``cold`` or ``incremental``),
-            ``changed_files``, ``nodes``, ``edges``, ``duration_ms`` and ``unchanged``. With Jarvis or Joern
-            every build is full (``mode`` ``cold``). A full or cold build's ``changed_files`` lists the files that
+            ``changed_files``, ``nodes``, ``edges``, ``duration_ms`` and ``unchanged``. With Joern every
+            build is full (``mode`` ``cold``). A full or cold build's ``changed_files`` lists the files that
             differ from the last published graph.
         """
         with self._guard:
