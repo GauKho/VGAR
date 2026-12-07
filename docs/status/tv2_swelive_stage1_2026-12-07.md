@@ -1,64 +1,78 @@
-# TV2 · SWE-bench-Live giai đoạn 1: kết quả (07/12/2026)
+# TV2 · Đánh giá trên SWE-bench-Live, giai đoạn 1 (cập nhật 08/12/2026)
 
-> Spec `docs/superpowers/specs/2026-12-06-swelive-500-evaluation-design.md` (đã duyệt 06/12, đăng ký trước), plan
-> `docs/superpowers/plans/2026-12-06-swelive-evaluation.md`, hướng dẫn chạy `docs/status/tv2_swelive_runs_2026-12-06.md`.
-> Kết quả thô: `D:\kltn\swe-live\eval\results\stage1\` (`tasks/*.json`, `summary.json`, `summary.md`, `build_time.csv`,
-> `stage1.log`).
+> Spec `docs/superpowers/specs/2026-12-06-swelive-500-evaluation-design.md` (duyệt 06/12, đăng ký trước) · plan
+> `docs/superpowers/plans/2026-12-06-swelive-evaluation.md` · hướng dẫn chạy `docs/status/tv2_swelive_runs_2026-12-06.md`.
+> Kết quả thô: `D:\kltn\swe-live\eval\results\stage1\` (R1, I1, thời gian) và `D:\kltn\swe-live\eval\results\trace_tsg\`
+> (TR-1). Mỗi thư mục có `tasks/*.json`, `summary.json`, `summary.md`, `build_time.csv` và log.
 
-## 1. Đăng ký trước và điều kiện chạy
+## 0. Tóm tắt
 
-| Mục | Giá trị |
+**Mục tiêu.** Kiểm tra thuật toán hiện tại có dùng được trên nhiều task và nhiều bug mới (SWE-bench-Live), đặc biệt là
+**bug phải sửa nhiều file**. Đây là đo offline, không chạy agent. Cấu hình đo là cấu hình server đang chạy, chốt trước
+khi đo và không chỉnh sau khi thấy số liệu.
+
+| Câu hỏi | Kết quả |
 |---|---|
-| Dữ liệu | SWE-bench-Live `verified`, revision `babb27e45e072219195db7a744bbf0d3c1a36e56` |
-| Manifest | `swelive-babb27e45e07-stage1-185.json` (`sha256:4fc0c3c0…`): 157 task nhiều file + 28 task một file (mẫu `sample50`), 81 repo |
-| Commit | `f0b2a95e`, `builder_hash sha256:5e6c962a…` (một hash duy nhất cho cả 185 task) |
-| Cấu hình | Cấu hình server: TSG + SCIP, LSP chỉ dự phòng khi SCIP lỗi; cánh `task_trace` = `RetrievalConfig()`; ngân sách 4000 (chính) và 12.000 (phụ); SCIP 600 s, LSP 30 s / 200 request; giới hạn 3600 s mỗi task |
-| Công cụ | tree-sitter-graph 0.12.0, scip-python 0.6.6, pyright (langserver) từ `~/vgar-tools`, Python `~/.vgar-wsl` |
-| Máy | WSL Ubuntu, RAM 11 GB; chạy tuần tự, ngày 06/12 09:00 → 18:00 UTC (8,8 giờ) |
+| Chạy được trên bao nhiêu task? | **183/185** (81 repo). 1 task quá giới hạn 1 giờ (repo 45.000 file), 1 task lỗi |
+| Tìm đúng file cần sửa (R1)? | Top 5 file chứa **39%** số file cần sửa. Bug **một file 68%**, bug **nhiều file 34%** |
+| Đủ mọi file cần sửa trong ngữ cảnh 4000 token? | Một file **82%**, nhiều file **18,5%**. Lên 12.000 token: nhiều file 33% |
+| Bug nhiều file khó hơn ở đâu? | File đúng **đầu tiên** được tìm thấy sớm như nhau (MRR không khác). Cái thiếu là các file đúng **còn lại** |
+| Chỉ đúng component liên quan tới issue (TR-1)? | Component xếp đầu đúng **58,5%** (ngẫu nhiên 12,5%, chọn component lớn nhất 44,3%) |
+| Vùng ảnh hưởng bắt được test fail (I1)? | Graph bắt **31,9%** test F2P, chỉ nhìn diff bắt 22,1%. Đổi lại vùng ảnh hưởng lớn hơn khoảng 13 lần |
+| Có "học thuộc" bộ dev không? | Không: repo đã gặp ở dev và repo mới cho kết quả như nhau |
+| Nhanh không? | Build graph trung vị **71 s**, retrieval **1,4 s**. Repo tới 4.500 file build xong trong khoảng 7 phút |
 
-Không chỉnh tham số nào sau khi thấy số liệu Live. Pilot (8 task, commit `2e91a404`) cho thấy LSP vẫn chạy chồng lên SCIP
-khi SCIP đã chạy được, trái spec §5.1. Lỗi này đã được sửa để runner khớp cấu hình server (`served_layers`, commit
-`f0b2a95e`). Số pilot bị bỏ, và 8 task pilot được chạy lại trong giai đoạn 1.
+**Điểm yếu chính:** với bug nhiều file, hệ thống thường tìm được một file đúng nhưng bỏ sót các file đúng còn lại.
 
-## 2. Độ bền
+## 1. Các lượt chạy
 
-| | Số task |
+| Lượt | Ngày | Commit · `builder_hash` | Cấu hình | Dùng cho | Kết quả |
+|---|---|---|---|---|---|
+| Pilot (8 task) | 06/12 | `2e91a404` · `ee9d034…` | Server | Không dùng (đã bỏ) | Tìm ra lỗi: runner cho LSP chạy chồng lên SCIP. Đã sửa ở `f0b2a95e` |
+| **Lượt chính** | 06/12 | `f0b2a95e` · `5e6c962a…` | Server: TSG + SCIP, LSP chỉ dự phòng | **R1, I1, độ bền, thời gian** | 183/185, 8,8 giờ |
+| **Lượt đo trace** | 07–08/12 | `96dba380` · `4303b11…` | Graph chỉ có TSG | **TR-1** | 183/185, khoảng 6,3 giờ (gồm chạy lại 28 task lỗi mạng) |
+
+**Dữ liệu.** SWE-bench-Live `verified`, revision `babb27e45e072219195db7a744bbf0d3c1a36e56`. Manifest
+`swelive-babb27e45e07-stage1-185.json` (`sha256:4fc0c3c0…`):
+- **157 task nhiều file**: toàn bộ task nhiều file của bộ dữ liệu;
+- **28 task một file**: lấy từ mẫu `sample50`;
+- tổng 185 task, 81 repo; 6 repo trùng với bộ dev.
+
+**Cấu hình lượt chính.**
+- Retrieval: cánh `task_trace` = `RetrievalConfig()`, đúng như `get_related_context` của server.
+- Ngân sách ngữ cảnh: 4000 token (chính) và 12.000 token (phụ).
+- Giới hạn: SCIP 600 s; LSP 30 s và 200 request; 3600 s mỗi task.
+- Công cụ: tree-sitter-graph 0.12.0, scip-python 0.6.6, pyright.
+- Máy: WSL Ubuntu, 16 nhân, RAM 11 GB, chạy tuần tự.
+
+**Vì sao có lượt đo trace riêng.** Ở lượt chính, hàm chấm trace bị lỗi đếm trùng (mục 4.1). Đã sửa, nhưng file kết quả
+cũ không đủ thông tin để chấm lại. Đo lại trên graph chỉ có TSG thì nhanh hơn, và đã kiểm rằng SCIP không làm đổi kết
+quả trace (mục 4.2).
+
+## 2. Cách đọc các metric
+
+| Metric | Nghĩa |
 |---|---|
-| Chạy được | **183 / 185** |
-| Lỗi do thuật toán (độ bền) | 1: `Azure__azure-sdk-for-python-40487`, `TimeoutExpired` |
-| Lỗi do hạ tầng | 1: `meta-llama__llama-stack-1105`, `Archive root does not match` |
-| SCIP chạy được | 168 |
-| SCIP lỗi, LSP dự phòng chạy được | 15 (11 SCIP bị dừng với mã −6, 2 vượt 600 s, 2 thoát với mã 1) |
-| Không có resolver | 0 |
-| TSG chạy được | 183 / 183 |
-| Issue có ít nhất một anchor | 183 / 183 |
+| `file_recall@k` | Trong k file hệ thống xếp đầu, tìm được bao nhiêu phần số file thật sự cần sửa |
+| `file_mrr` / `function_mrr` | File (hàm) đúng **đầu tiên** đứng ở thứ hạng nào. 1 là đứng đầu, 0,5 là thứ 2… |
+| `file_all_gold@k` | Tỉ lệ task có **đủ tất cả** file cần sửa trong top k |
+| `packed_…_in_context` | Sau khi cắt cho vừa ngân sách token, file (hàm) đúng còn nằm trong ngữ cảnh gửi cho agent không |
+| `packed_all_gold_files_in_context` | Tỉ lệ task có **đủ mọi** file cần sửa trong ngữ cảnh |
+| Precision (P) / Recall (R) của trace | P: trong các component hệ thống chỉ ra, bao nhiêu phần đúng. R: trong các component đúng, tìm được bao nhiêu phần |
+| I1 recall F2P | Tỉ lệ test "đang fail, sửa đúng thì pass" (F2P) nằm trong vùng ảnh hưởng mà graph chỉ ra |
+| `[a; b]` | Khoảng tin cậy 95% (bootstrap theo task, 2000 vòng) |
 
-- **Azure SDK:** monorepo gồm 44.981 file `.py`, 696 MB. TSG chạy tuần tự, mỗi file một tiến trình
-  (`builder.py:1680`), nên sau 3600 s graph vẫn chưa build xong. RAM cao nhất 6,4 GB. Đây là giới hạn thật của bản
-  build full; hướng cải tiến là chạy TSG song song.
-- **15 task SCIP lỗi** (LSP dự phòng chạy thay, cả 15 task vẫn SUCCEEDED). Tôi chạy lại một task cho mỗi kiểu lỗi
-  ngày 07/12 để đọc `stderr.log`:
-  - −6, 11 task (keras ×6, python-control ×5): Node hết heap ở giới hạn `--max-old-space-size=6144`
-    (`FATAL ERROR: … JavaScript heap out of memory`). Repo nhỏ (131 file trong dự án của python-control) nhưng
-    pyright phân tích cả các thư viện phụ thuộc, nên RSS vẫn lên khoảng 6,7 GB.
-  - Mã 1, 2 task (Cirq, sympy): `RangeError: Maximum call stack size exceeded` trong bộ suy luận kiểu của pyright
-    (`protocols.ts` / `typeEvaluator.ts`), dù đã chạy với `--stack-size=16000`. Đây là lỗi của scip-python.
-  - Vượt 600 s, 2 task (pvlib ×2): RAM chỉ khoảng 0,9 GB. Riêng bước "Parse and search for dependencies" đã mất
-    9 phút cho 166 file (đứng khoảng 6 phút ở file 100–126). Bước phân tích vừa bắt đầu thì hết giới hạn 600 s.
-- **llama-stack:** GitHub đã đổi tên repo `meta-llama/llama-stack` thành `ogx-ai/ogx`. Codeload chuyển hướng sang repo
-  mới, nên thư mục gốc trong archive là `ogx-<commit>/` thay vì `llama-stack-<commit>/`. Task dừng sau 2,5 s, trước
-  khi build. Lỗi này không phụ thuộc thuật toán. Ở giai đoạn 2, `hiyouga/LLaMA-Factory` (đã đổi thành `LlamaFactory`)
-  cũng sẽ gặp lỗi tương tự. Các repo chỉ đổi chủ sở hữu (starlette, mesa, dvc, fastmcp, torchtune, gitingest,
-  datamodel-code-generator) không bị ảnh hưởng.
+"Đúng" là nhãn xấp xỉ: những file, hàm và component mà **patch gốc** của bug đã sửa. Có thể tồn tại cách sửa đúng khác.
 
-## 3. R1: ngữ cảnh truy hồi (ngân sách 4000, bảng chính, task lỗi tính 0)
+**Bảng chính** tính task lỗi là 0 điểm. **Bảng phụ** chỉ gồm task chạy được. Với 2/185 task lỗi, hai bảng chênh nhau
+khoảng 0,002–0,006.
 
-Mỗi ô ghi trung bình, CI95 bootstrap theo task và n. Metric hàm có n nhỏ hơn vì có task mà patch gold không sửa hàm nào.
+## 3. R1: tìm đúng file và hàm cần sửa (lượt chính, ngân sách 4000, bảng chính)
 
 | Metric | Tất cả (185) | Nhiều file (157) | Một file (28) |
 |---|---|---|---|
 | file_recall@1 | 0,188 [0,15; 0,23] | 0,132 [0,10; 0,16] | 0,500 [0,32; 0,68] |
-| file_recall@5 | **0,393** [0,34; 0,45] | **0,342** [0,29; 0,39] | 0,679 [0,50; 0,86] |
+| **file_recall@5** | **0,393** [0,34; 0,45] | **0,342** [0,29; 0,39] | **0,679** [0,50; 0,86] |
 | file_recall@10 | 0,535 [0,48; 0,59] | 0,478 [0,42; 0,53] | 0,857 [0,71; 0,96] |
 | file_recall@20 | 0,640 [0,58; 0,69] | 0,594 [0,54; 0,65] | 0,893 [0,75; 1,00] |
 | file_mrr | 0,503 [0,44; 0,56] | 0,484 [0,42; 0,54] | 0,607 [0,44; 0,76] |
@@ -68,164 +82,183 @@ Mỗi ô ghi trung bình, CI95 bootstrap theo task và n. Metric hàm có n nh�
 | file_all_gold@10 | 0,319 [0,25; 0,38] | 0,223 [0,16; 0,29] | 0,857 [0,71; 0,96] |
 | packed_gold_file_in_context | 0,495 [0,44; 0,55] | 0,437 [0,38; 0,49] | 0,821 [0,64; 0,96] |
 | packed_gold_function_in_context | 0,174 [0,13; 0,22] | 0,144 [0,10; 0,19] | 0,346 [0,17; 0,54] |
-| packed_all_gold_files_in_context | 0,281 [0,22; 0,35] | 0,185 [0,13; 0,24] | 0,821 [0,64; 0,96] |
+| **packed_all_gold_files_in_context** | 0,281 [0,22; 0,35] | **0,185** [0,13; 0,24] | **0,821** [0,64; 0,96] |
 | packed_frontier_in_context | 0,157 [0,12; 0,20] | 0,135 [0,10; 0,17] | 0,280 [0,13; 0,44] |
 
-**Bảng chỉ gồm task chạy được** (183 task): các giá trị chỉ cao hơn bảng chính khoảng 0,002–0,006, ví dụ
-file_recall@5 tăng từ 0,393 lên 0,397. Hai task lỗi gần như không làm đổi kết luận.
+Metric hàm có n nhỏ hơn số task (178, 152, 26), vì có task mà patch gốc không sửa hàm nào.
 
-**Ngân sách 12.000** (bảng phụ): các metric xếp hạng giữ nguyên vì không phụ thuộc ngân sách. Các metric đo phần ngữ cảnh
-được đóng gói thì tăng:
+### 3.1 Nhiều file so với một file
 
-| Metric | Tất cả, 4000 → 12.000 | Nhiều file, 4000 → 12.000 |
+| Metric | Nhiều file − một file | CI95 | Khác biệt rõ? |
+|---|---|---|---|
+| file_recall@5 | −0,336 | [−0,505; −0,155] | Có |
+| file_all_gold@10 | −0,634 | [−0,771; −0,491] | Có |
+| packed_all_gold_files_in_context | −0,637 | [−0,780; −0,484] | Có |
+| file_mrr | −0,124 | [−0,282; 0,042] | **Không** (CI chứa 0) |
+| function_mrr | −0,006 | [−0,154; 0,132] | **Không** |
+
+Dùng bootstrap không ghép cặp.
+
+**Ý nghĩa:**
+- Hệ thống tìm được file đúng **đầu tiên** sớm như nhau ở cả hai nhóm. Khó khăn của bug nhiều file nằm ở các file
+  đúng **còn lại**: trung bình mỗi task có 3,5 file cần sửa, và chỉ 18,5% task nhiều file có đủ mọi file đó trong ngữ
+  cảnh 4000 token.
+- Đây là con số nên dùng khi nói về bài toán bug nhiều file: điểm yếu chính và hướng cải thiện tiếp theo.
+
+### 3.2 Ngân sách 12.000 token
+
+Thứ hạng không đổi, vì xếp hạng không phụ thuộc ngân sách. Chỉ phần ngữ cảnh đóng gói được nhiều hơn:
+
+| Metric | Tất cả: 4000 → 12.000 | Nhiều file: 4000 → 12.000 |
 |---|---|---|
 | packed_gold_file_in_context | 0,495 → 0,642 | 0,437 → 0,597 |
 | packed_all_gold_files_in_context | 0,281 → 0,416 | 0,185 → 0,331 |
 | packed_gold_function_in_context | 0,174 → 0,247 | 0,144 → 0,214 |
 
-### Nhiều file − một file (4000, bảng chính, CI95 bootstrap không ghép cặp)
+### 3.3 Repo đã gặp ở dev và repo mới
 
-| Metric | Hiệu | CI95 |
-|---|---|---|
-| file_recall@5 | −0,336 | [−0,505; −0,155] |
-| file_all_gold@10 | −0,634 | [−0,771; −0,491] |
-| packed_all_gold_files_in_context | −0,637 | [−0,780; −0,484] |
-| file_mrr | −0,124 | [−0,282; 0,042] |
-| function_mrr | −0,006 | [−0,154; 0,132] |
+20 task thuộc repo đã gặp ở dev, 165 task thuộc repo mới. Ví dụ file_recall@5 là 0,407 [0,27; 0,57] so với 0,392
+[0,34; 0,45]. Mọi metric đều có CI chồng nhau, nên không có dấu hiệu thuật toán khớp riêng với bộ dev.
 
-Đọc kết quả:
-- **Nhiều file khó hơn một file rõ rệt** ở mọi metric đòi đủ các file gold (recall@k, all_gold, phần đã đóng gói), và CI
-  không chứa 0.
-- **File gold đầu tiên được tìm thấy ở thứ hạng gần như nhau.** Với `file_mrr` và `function_mrr`, CI chứa 0. Thuật toán
-  thường tìm được một file đúng sớm, nhưng ở task nhiều file (trung bình 3,5 file gold mỗi task trên cả bộ) thì phần còn lại nằm
-  ngoài top-k: ở ngân sách 4000, chỉ 18,5% task nhiều file có đủ mọi file gold trong ngữ cảnh.
-- **Dùng các số trên khi viết về bài toán bug nhiều file**. Đây là điểm yếu chính cần cải
-  thiện.
+### 3.4 Đối chiếu với dev (chỉ để mô tả)
 
-### Đã gặp ở dev − mới (20 task / 165 task)
+Ở dev (SWE-bench Verified, 50 task, chỉ 5 task nhiều file; `tv2_r1_scip_2026-11-18.md`): R@5 file 0,703, R@5 hàm
+0,311, MRR hàm 0,249. Trên Live: R@5 file 0,393, R@5 hàm 0,146, MRR hàm 0,238.
 
-Tất cả các metric có CI chồng nhau, ví dụ file_recall@5 là 0,407 [0,27; 0,57] với repo đã gặp, so với 0,392
-[0,34; 0,45] với repo mới. Không thấy dấu hiệu thuật toán khớp riêng với các repo của bộ dev.
+R@5 thấp hơn khớp với việc Live có 85% task nhiều file, so với 10% ở dev. Hai bộ khác dữ liệu, khác cách chọn task và
+có thể khác cấu hình resolver, nên không kiểm định sự khác biệt.
 
-### Đối chiếu với dev (chỉ mô tả, spec §5.4)
-
-Ở dev (SWE-bench Verified, 50 task, 5 task nhiều file; `tv2_r1_scip_2026-11-18.md`, cánh `task_trace` có SCIP):
-R@5 file 0,703, R@5 hàm 0,311, MRR hàm 0,249. Trên Live, R@5 file là 0,393 và R@5 hàm là 0,146, còn MRR hàm 0,238
-gần bằng dev.
-
-Phần chênh lớn ở R@5 khớp với tỉ lệ task nhiều file: 85% trên Live so với 10% ở dev. Hai bộ khác dữ liệu, khác cách
-chọn task và có thể khác cấu hình resolver, nên không so sánh theo kiểm định.
-
-## 4. Liên kết trace (TR-1): đo lại ngày 07/12, graph chỉ có TSG
+## 4. TR-1: liên kết từ issue tới component (lượt đo trace)
 
 ### 4.1 Vì sao phải đo lại
 
-Ở lượt chính, `score_task` lấy **mọi** cạnh `TRACES_TO`, gồm cả cạnh Requirement → Component do GT-1 thêm vào
-(17/11). Vì vậy một component gold bị đếm nhiều lần, recall vượt 1. Retrieval phía server chỉ dùng cạnh của Issue
-(`retrieval.py:667`), nên R1 không bị ảnh hưởng.
+Ở lượt chính, hàm chấm `score_task` lấy **mọi** cạnh `TRACES_TO`, gồm cả cạnh Requirement → Component mà GT-1 thêm vào
+ngày 17/11. Vì vậy một component đúng bị đếm nhiều lần, và recall lên tới 1,25 (vô lý). Ở dev (TR-1 ngày 10/11, trước
+GT-1) không có lỗi này.
 
-Đã sửa `score_task` để chỉ chấm cạnh của Issue (commit `96dba380`, có test). File kết quả của lượt chính không lưu nguồn
-của từng cạnh, nên trace được đo lại trong một lượt riêng.
+- **Đã sửa** ở commit `96dba380`: chỉ chấm cạnh của Issue, giống cách retrieval của server đọc (`retrieval.py:667`).
+  Có test.
+- R1 ở mục 3 không bị ảnh hưởng, vì retrieval vốn chỉ dùng cạnh của Issue.
+- Ví dụ `instructlab-2004`: trước khi sửa có 4 cạnh, 4 cạnh đúng trên 2 component gold. Sau khi sửa: 2 cạnh, 2 đúng,
+  2 gold.
 
 ### 4.2 Cách đo lại
 
-- **Lượt chạy:** commit `96dba380`, `builder_hash sha256:4303b11…`, kết quả ở
-  `D:\kltn\swe-live\evalesults	race_tsg\`. Cùng manifest 185 task.
-- **Graph chỉ có TSG**, không truyền SCIP/LSP, để rút thời gian từ 8,8 xuống khoảng 6 giờ.
-- **Kiểm trước khi chạy:** trên 4 task (crawlee-1181, arviz-2408, pipenv-6380, instructlab-2004), danh sách trace giống
-  hệt nhau giữa build đầy đủ (TSG + SCIP + LSP) và build chỉ có TSG. Lý do: component lấy theo thư mục, còn anchor lấy
-  từ node; SCIP chỉ thêm cạnh gọi hàm. Kết luận "trace không phụ thuộc SCIP" là suy ra cho các task còn lại từ 4 task
-  này.
-- **Lỗi mạng:** 28 task lỗi vì mạng (mất DNS, timeout đọc), lỗi dồn quanh đoạn task 120–160. Cả 28 được chạy lại trên
-  cùng commit, không sửa code, và đều thành công.
-- **Kết quả:** 183/185 chạy được.
-  - Azure: timeout, như lượt chính.
-  - llama-stack: đọc được archive (bản sửa repo đổi tên có tác dụng), nhưng crash ở `grounding.py:288`. Issue có đoạn
-    log `http://['::',`, và `urlsplit` ném `ValueError: Invalid IPv6 URL`. Đây là **lỗi độ bền thật trên đường chạy
-    của server**: `get_related_context` cũng crash với issue này. Lỗi chưa sửa; cách sửa là bỏ qua link không hợp lệ.
-- Không còn task nào có số cạnh đúng lớn hơn số component gold (lượt chính có 12 task như vậy).
+- **Graph chỉ có TSG** (không SCIP/LSP), nên nhanh hơn khoảng 2 lần.
+- **Kiểm trước khi chạy:** 4 task (crawlee-1181, arviz-2408, pipenv-6380, instructlab-2004) cho danh sách trace giống
+  hệt nhau giữa graph đầy đủ (TSG + SCIP + LSP) và graph chỉ có TSG. Lý do: component lấy theo thư mục, anchor lấy từ
+  node, còn SCIP chỉ thêm cạnh gọi hàm.
+- **28 task lỗi mạng** (mất DNS, timeout tải archive) được chạy lại trên **cùng commit, không sửa code**, và đều thành
+  công.
+- **Kết quả:** 183/185. Không còn task nào có số cạnh đúng lớn hơn số component đúng (lượt chính có 12 task như vậy).
 
-### 4.3 Kết quả TR-1 (183 task; đáp án xấp xỉ = component chứa file mà patch gold sửa; CI95 bootstrap theo task)
+### 4.3 Kết quả
 
-| Cách chọn cạnh | Tất cả (183) | Nhiều file (155) | Một file (28) |
+| Cách chọn component | Tất cả (183) | Nhiều file (155) | Một file (28) |
 |---|---|---|---|
-| confidence ≥ 0,7 (số chính, như TR-1 dev) | **P 0,384** [0,30; 0,48] · **R 0,380** [0,29; 0,49] | P 0,414 [0,32; 0,52] · R 0,371 [0,27; 0,48] | P 0,230 [0,14; 0,42] · R 0,500 [0,32; 0,68] |
-| Top-1 mỗi issue | P 0,585 [0,49; 0,67] · R 0,198 [0,16; 0,25] | P 0,582 · R 0,180 | P 0,600 · R 0,429 |
+| **Component xếp đầu (top-1)** | **P 0,585** [0,49; 0,67] · R 0,198 [0,16; 0,25] | P 0,582 · R 0,180 | P 0,600 · R 0,429 |
+| Mọi cạnh có confidence ≥ 0,7 (số chính như TR-1 dev) | P 0,384 [0,30; 0,48] · R 0,380 [0,29; 0,49] | P 0,414 [0,32; 0,52] · R 0,371 [0,27; 0,48] | P 0,230 [0,14; 0,42] · R 0,500 [0,32; 0,68] |
 | Mọi cạnh | P 0,303 · R 0,602 | P 0,318 · R 0,584 | P 0,213 · R 0,821 |
 | MRR | 0,663 | 0,656 | 0,702 |
-| Baseline: component nhiều file nhất | P 0,443 · R 0,211 | P 0,445 · R 0,194 | P 0,429 · R 0,429 |
-| Baseline: chọn ngẫu nhiên (precision) | 0,125 | 0,121 | 0,145 |
-| Issue → file code được nhắc tới | P 0,069 · R 0,538 | P 0,074 · R 0,527 | P 0,037 · R 0,786 |
+| *Baseline:* luôn chọn component nhiều file nhất | P 0,443 · R 0,211 | P 0,445 · R 0,194 | P 0,429 · R 0,429 |
+| *Baseline:* chọn ngẫu nhiên | P 0,125 | P 0,121 | P 0,145 |
 
-Theo traceback:
+Theo việc issue có traceback hay không:
 
-| Nhóm | n | ≥ 0,7: P · R | Top-1: P · R | MRR |
+| Nhóm | n | Top-1: P · R | ≥ 0,7: P · R | MRR |
 |---|---|---|---|---|
-| Có traceback | 21 | 0,225 · 0,742 | 0,650 · 0,419 | 0,800 |
-| Không có traceback | 162 | 0,442 · 0,348 | 0,573 · 0,178 | 0,645 |
+| Có traceback | 21 | 0,650 · 0,419 | 0,225 · 0,742 | 0,800 |
+| Không có traceback | 162 | 0,573 · 0,178 | 0,442 · 0,348 | 0,645 |
 
-Repo đã gặp ở dev (20 task) và repo mới (163 task) có CI chồng nhau (≥ 0,7: P 0,448 so với 0,379).
+**Ý nghĩa:**
+- Component xếp đầu đúng **58,5%**, cao hơn rõ so với chọn ngẫu nhiên (12,5%) và chọn component lớn nhất (44,3%).
+- Recall top-1 thấp (0,198) là do cách đếm: task nhiều file có trung bình 2,3 component đúng, mà top-1 chỉ chọn được 1.
+- Issue có traceback thì tìm được nhiều component đúng hơn (≥ 0,7: R 0,742), nhưng cũng kéo theo nhiều component sai
+  hơn.
+- Repo đã gặp ở dev và repo mới có CI chồng nhau (≥ 0,7: P 0,448 so với 0,379).
+- Đối chiếu dev (31 task, chỉ mô tả): ≥ 0,7 P 0,45 · R 0,58; top-1 P 0,70 · R 0,50. Live có recall thấp hơn vì nhiều
+  task nhiều file hơn.
 
-Đọc kết quả:
-- **Precision top-1 0,585 cao hơn rõ baseline ngẫu nhiên** (0,125) và cao hơn baseline component lớn nhất (0,443).
-- **Recall top-1 thấp (0,198)** vì task nhiều file có trung bình khoảng 2,3 component gold (356/155), trong khi top-1 chỉ chọn 1.
-  Ở ngưỡng ≥ 0,7, recall lên 0,380.
-- **Có traceback thì recall cao hơn nhiều** (≥ 0,7: 0,742), nhưng precision thấp hơn vì traceback kéo thêm nhiều
-  component.
-- MRR và top-1 giống hệt lượt chính, vì cạnh xếp đầu luôn là cạnh của Issue. Chỉ các số tính trên mọi cạnh và ở ngưỡng
-  ≥ 0,7 thay đổi: ở lượt chính, ngưỡng ≥ 0,7 cho P 0,52, R 0,70, tức bị thổi phồng.
-- **Đối chiếu dev** (TR-1 ngày 10/11, 31 task, chỉ mô tả): ≥ 0,7 P 0,45 · R 0,58; top-1 P 0,70 · R 0,50. Trên Live,
-  recall thấp hơn, vì 85% task sửa nhiều file nên có nhiều component gold hơn.
+## 5. I1: vùng ảnh hưởng có bắt được test fail không (lượt chính)
 
-## 5. I1: vùng ảnh hưởng chứa test F2P
+Câu hỏi: khi sửa code, graph có chỉ ra được các test sẽ bị ảnh hưởng không? Cụ thể là test F2P: test đang fail và sẽ
+pass khi sửa đúng.
 
 | | Tất cả | Nhiều file | Một file |
 |---|---|---|---|
-| Task có test F2P đo được | 82 / 185 | 71 / 157 | 11 / 28 |
-| Test F2P đo được / tổng | 408 / 874 | 388 / 780 | 20 / 94 |
-| Recall micro: graph (diff + impact) | **0,319** | 0,312 | 0,450 |
-| Recall micro: chỉ diff | 0,221 | 0,222 | 0,200 |
-| Recall macro: graph / chỉ diff | 0,391 / 0,354 | 0,391 / 0,374 | 0,391 / 0,227 |
-| Trung vị vùng ảnh hưởng (số node): graph / chỉ diff | 108 / 8 | 131 / 8 | 33 / 3 |
+| Task đo được | 82 / 185 | 71 / 157 | 11 / 28 |
+| Số test F2P đo được / tổng | 408 / 874 | 388 / 780 | 20 / 94 |
+| **Recall (micro): dùng graph** | **0,319** | 0,312 | 0,450 |
+| Recall (micro): chỉ nhìn diff | 0,221 | 0,222 | 0,200 |
+| Recall (macro): graph / chỉ diff | 0,391 / 0,354 | 0,391 / 0,374 | 0,391 / 0,227 |
+| Cỡ vùng ảnh hưởng (trung vị, số node): graph / chỉ diff | 108 / 8 | 131 / 8 | 33 / 3 |
 
-- 93 task không có test F2P nào đo được. Lý do: các test F2P của chúng do `test_patch` thêm mới, nên không tồn tại
-  trong graph dựng từ mã gốc.
-- 10 task bị lỗi I1:
-  - 2 là hai task build lỗi ở mục 2;
-  - 4 lỗi `Diff must modify an existing a/b path`, vì patch gold tạo file mới;
-  - 4 lỗi `Original hunk context/removal mismatch`.
-- Graph tăng recall micro thêm khoảng 0,10 so với chỉ dùng diff, đổi lại vùng ảnh hưởng lớn hơn khoảng 13 lần.
-- Ở dev, sau hướng B: 43,2% so với 29,5% khi chỉ dùng diff. Live thấp hơn nhưng cùng chiều.
+- Dùng graph bắt thêm khoảng 10 điểm phần trăm số test, đổi lại vùng ảnh hưởng lớn hơn khoảng 13 lần.
+- **Hơn nửa số task (93) không đo được**, vì test F2P của chúng là test mới do bản vá test thêm vào, không có trong mã
+  gốc.
+- 10 task lỗi I1:
+  - 2 task không build được graph;
+  - 4 task có patch gốc tạo file mới (`Diff must modify an existing a/b path`);
+  - 4 task lỗi `Original hunk context/removal mismatch`.
+- Ở dev (hướng B): 43,2% so với 29,5% khi chỉ nhìn diff. Live thấp hơn nhưng cùng chiều.
 
-## 6. Thời gian và bộ nhớ
+## 6. Độ bền: task nào lỗi, vì sao
+
+### 6.1 Hai task không chạy được
+
+| Task | Lượt chính | Lượt đo trace | Nguyên nhân | Loại lỗi |
+|---|---|---|---|---|
+| `Azure__azure-sdk-for-python-40487` | Timeout 3600 s | Timeout 3600 s | Monorepo **44.981 file `.py`** (696 MB). TSG xử lý tuần tự từng file nên sau 1 giờ graph vẫn chưa xong. RAM 6,4 GB | Giới hạn thật của hệ thống (mục 7.3) |
+| `meta-llama__llama-stack-1105` | `Archive root does not match` | `ValueError: Invalid IPv6 URL` | Lượt chính: repo bị đổi tên trên GitHub thành `ogx-ai/ogx`, nên thư mục gốc trong archive khác tên (đã sửa ở `96dba380`). Lượt đo trace: archive đọc được, nhưng issue chứa đoạn log `http://['::',`, làm `urlsplit` ở `grounding.py:288` crash | Lượt chính: hạ tầng. Lượt đo trace: **lỗi code thật, chưa sửa** (mục 9) |
+
+Lỗi ở `grounding.py:288` nằm trên đường chạy của server: `get_related_context` cũng crash với issue này. Cách sửa là bỏ
+qua link không hợp lệ.
+
+Repo đổi tên còn ảnh hưởng tới `hiyouga/LLaMA-Factory` (giai đoạn 2), nhưng bản sửa ở `96dba380` đã xử lý trường hợp
+này. Các repo chỉ đổi chủ sở hữu (starlette, mesa, dvc, fastmcp, torchtune, gitingest, datamodel-code-generator) không
+bị ảnh hưởng.
+
+### 6.2 SCIP lỗi ở 15 task, LSP dự phòng chạy thay
+
+Cả 15 task vẫn chạy được: SCIP chạy được 168 task, LSP chạy thay 15 task, không task nào thiếu resolver. TSG chạy được
+183/183, và 183/183 issue có ít nhất một anchor. Mỗi kiểu lỗi được kiểm bằng cách chạy lại một task và đọc
+`stderr.log`:
+
+| Kiểu lỗi | Số task | Nguyên nhân |
+|---|---|---|
+| Mã −6 | 11 (keras ×6, python-control ×5) | **Node hết heap** ở giới hạn 6144 MB (`JavaScript heap out of memory`). Repo nhỏ nhưng pyright phân tích cả thư viện phụ thuộc, RAM lên khoảng 6,7 GB |
+| Mã 1 | 2 (Cirq, sympy) | **Pyright tràn ngăn xếp** (`Maximum call stack size exceeded`) khi suy luận kiểu, dù đã đặt `--stack-size=16000`. Lỗi của scip-python |
+| Vượt 600 s | 2 (pvlib ×2) | **Phân tích thư viện phụ thuộc quá chậm**: 9 phút mới xong bước tìm phụ thuộc cho 166 file. RAM chỉ 0,9 GB |
+
+### 6.3 Lỗi mạng (chỉ ở lượt đo trace)
+
+28 task lỗi vì mạng rớt (mất DNS, timeout tải archive). Đây là lỗi hạ tầng, nên được chạy lại trên cùng commit và
+không sửa code (spec §6). Cả 28 đều thành công.
+
+## 7. Thời gian, bộ nhớ và cỡ repo build được (lượt chính)
+
+### 7.1 Thời gian
 
 | | Giá trị |
 |---|---|
-| Tổng thời gian | 8,8 giờ cho 185 task (trong đó 1 giờ là task Azure) |
-| Build graph | trung vị 71 s, p90 325 s, lớn nhất 689 s (không tính Azure) |
-| Retrieval | trung vị 1,35 s, trung bình 2,3 s |
-| Số file nguồn mỗi repo | trung vị 177, lớn nhất 2.488 (không tính Azure) |
+| Tổng | 8,8 giờ cho 185 task, trong đó 1 giờ là task Azure |
+| Build graph | trung vị **71 s**, p90 325 s, lớn nhất 689 s (không tính Azure) |
+| Retrieval | trung vị **1,35 s**, trung bình 2,3 s |
 | Độ dốc log-log của thời gian build theo số file | 0,68 |
 | RAM cao nhất | 6.791 MB |
 
-Độ dốc nhỏ hơn 1 vì phần chi phí cố định (khởi động SCIP và pyright) chiếm phần lớn ở các repo nhỏ. Monorepo cỡ
-45.000 file vượt giới hạn 1 giờ (mục 2).
+Độ dốc nhỏ hơn 1 (build tăng chậm hơn số file) vì ở repo nhỏ, phần lớn thời gian là khởi động SCIP và pyright.
 
-### 6.1 Kích thước graph đã build được (183 task thành công)
+### 7.2 Repo cỡ nào build được graph
 
-Mục này cho biết repo cỡ nào build được graph với cấu hình đã chạy (TSG chạy tuần tự, giới hạn 1 giờ mỗi task,
-WSL 11 GB RAM).
-
-Có hai cách đếm file:
-- **file trong graph**: mọi file `.py` mà TSG xử lý, gồm cả test (`tools.tsg.file_count`);
-- **file nguồn**: file `.py` ngoài thư mục test/docs (`source_file_count`), là phần R1 dùng.
+Có hai cách đếm:
+- **file trong graph**: mọi file `.py` mà TSG xử lý, gồm cả test;
+- **file nguồn**: file `.py` ngoài thư mục test/docs, là phần R1 dùng.
 
 | | Nhỏ nhất | p25 | Trung vị | p75 | p90 | Lớn nhất | Trung bình |
 |---|---|---|---|---|---|---|---|
 | File trong graph | 23 | 166 | **365** | 785 | 1.264 | **4.541** | 642 |
 | File nguồn | 14 | 82 | **177** | 365 | 881 | **2.488** | 384 |
-
-Tổng cộng 117.527 file trong 183 graph.
 
 | File trong graph | Số task | Build (trung vị) | Node (trung vị) | Cạnh (trung vị) |
 |---|---|---|---|---|
@@ -247,116 +280,81 @@ Các graph lớn nhất đã build xong:
 | bridgecrewio__checkov-6612 | 4.454 | 2.442 | 115.174 | 237.833 | 434 s |
 | aws-cloudformation__cfn-lint-4116 | 2.422 | 2.025 | 31.201 | 57.516 | 221 s |
 
-**Ngưỡng thực tế trong lượt này:**
-- **Đã chứng minh:** repo đến khoảng **4.500 file `.py`** (khoảng 2.500 file nguồn, khoảng 120.000 node,
-  250.000 cạnh) build xong trong khoảng **7 phút**. Mức này mới dùng khoảng 12% giới hạn 1 giờ, và RAM cao nhất của cả
-  lượt là 6,8 GB.
-- **Chưa build được:** repo cỡ **45.000 file** (Azure SDK, gấp khoảng 10 lần mức trên). Sau 1 giờ vẫn chưa xong, RAM
-  đã lên 6,4 GB.
-- **Chưa biết:** khoảng 4.500–45.000 file không có repo nào trong 185 task nên chưa đo được. Ngoại suy tuyến tính từ
-  checkov (khoảng 0,1 s mỗi file) cho thấy repo khoảng **20.000–30.000 file** có thể vẫn kịp 1 giờ về thời gian, nhưng
-  RAM là giới hạn chưa đo.
-- Số node phụ thuộc vào lượng code hơn là số file. Ví dụ cfn-lint có khoảng 2.400 file nhưng chỉ khoảng 30.000 node,
-  vì phần lớn là các file rule ngắn.
-- Danh sách từng task nằm trong `D:\kltn\swe-live\eval\results\stage1\build_time.csv`.
+**Ngưỡng thực tế:**
 
-Spike TSG song song và tình trạng repo 45.000 file: xem §6.2.
+| Cỡ repo | Kết luận |
+|---|---|
+| Đến khoảng **4.500 file** (khoảng 120.000 node) | ✅ **Đã chứng minh:** build xong trong khoảng 7 phút, mới dùng khoảng 12% giới hạn 1 giờ |
+| Khoảng 4.500–45.000 file | ❓ **Chưa đo:** không có repo nào cỡ này trong 185 task. Ngoại suy từ checkov (khoảng 0,1 s/file): khoảng 20.000–30.000 file có thể vẫn kịp 1 giờ, nhưng chưa biết RAM có đủ không |
+| Khoảng **45.000 file** (Azure SDK) | ❌ **Không build được** trong 1 giờ |
 
-### 6.2 TSG song song và task 45.000 file (Azure SDK)
+Số node phụ thuộc lượng code hơn là số file. Ví dụ cfn-lint có khoảng 2.400 file nhưng chỉ khoảng 30.000 node, vì phần
+lớn là file rule ngắn. Danh sách từng task nằm trong `stage1\build_time.csv`.
 
-#### Vấn đề
+### 7.3 Chạy TSG song song (spike) và repo 45.000 file
 
-Code server chạy TSG tuần tự. `_collect_tsg_facts` (`src/vgar/graph/builder.py:1680`) gọi
-`tsg_extractor.run_file` lần lượt cho từng file, và mỗi lần gọi là một `subprocess.run` mở một tiến trình
-`tree-sitter-graph` mới. Vì vậy thời gian TSG tăng tuyến tính theo số file và chỉ dùng 1 nhân CPU, trong khi WSL có
-16 nhân.
+**Vấn đề.** Code server chạy TSG tuần tự: `_collect_tsg_facts` (`builder.py:1680`) mở một tiến trình
+`tree-sitter-graph` cho mỗi file, xong file này mới tới file sau. Vì vậy chỉ dùng 1 trên 16 nhân CPU.
 
-#### Cách chạy song song (spike, không sửa code server)
+**Spike** (`spikes/tsg_parallel/tsg_parallel.py`, chạy bằng `spikes/tsg_parallel/run_wsl.sh <task> <số luồng>`;
+không sửa code server):
+- thay vòng lặp bằng `ThreadPoolExecutor`, giữ nguyên thứ tự file và cách ghi lỗi;
+- đo thời gian từng bước (tsg, scip, lsp, build tổng);
+- so graph bằng digest sha256 của toàn bộ node và cạnh.
 
-File `spikes/tsg_parallel/tsg_parallel.py`:
-- **Cách làm:** thay `PythonGraphBuilder._collect_tsg_facts` bằng một bản dùng `ThreadPoolExecutor(max_workers=N)`.
-  Mỗi luồng gọi đúng `self._run_tsg_file(root, path)` như code gốc.
-  - Dùng thread là đủ, vì việc nặng chạy trong tiến trình con `tree-sitter-graph`, Python chỉ chờ kết quả.
-  - `pool.map` giữ nguyên thứ tự file, và `TsgError` vẫn được ghi vào `failed_files`, nên báo cáo TSG và các fact giống
-    bản gốc.
-- **Đo thời gian từng bước:** bọc `_collect_tsg_facts` (tsg), `_prepare_scip` (scip), `_resolve_lsp` (lsp) và
-  `load_or_build_graph` (build_total) để lấy thời gian.
-- **Kiểm graph có giống nhau không:** tính digest sha256 của toàn bộ node và cạnh sau khi sắp xếp.
-- **Phần còn lại chạy y như giai đoạn 1:** gọi `run_swelive_eval.evaluate_live_task`, cùng cấu hình server, cùng
-  manifest. Xong thì ghi `~/rt1live/results/tsg_parallel/<task>-w<N>.json` gồm thời gian từng bước, digest, số node và
-  cạnh, metric ở ngân sách 4000, và top 10 xếp hạng.
-- `--workers 0` giữ vòng lặp tuần tự của server, dùng làm baseline. Spike **không** có giới hạn 1 giờ.
+**Kết quả trên crawlee (156 file nguồn):**
 
-Lệnh chạy trong WSL (wrapper `spikes/tsg_parallel/run_wsl.sh <task> <số luồng>` chạy đúng lệnh này):
-
-```bash
-cd ~/vgar-live; ulimit -s 65536; export NODE_OPTIONS="--max-old-space-size=6144"; T=~/vgar-tools
-PYTHONPATH=src ~/.vgar-wsl/bin/python spikes/tsg_parallel/tsg_parallel.py ~/rt1live \
-  ~/rt1live/data/manifests/swelive-babb27e45e07-stage1-185.json <task> --workers <N> \
-  --out ~/rt1live/results/tsg_parallel/<task>-w<N>.json \
-  --node $T/node-big --scip-entry $T/node_modules/@sourcegraph/scip-python/index.js \
-  --lsp-entry $T/node_modules/pyright/langserver.index.js \
-  --tsg-executable ~/tsg/bin/tree-sitter-graph --tsg-tree-sitter-dir ~/tsg/config
-```
-
-#### Kết quả trên crawlee (`apify__crawlee-python-1181`, 156 file nguồn)
-
-| | Tuần tự (`--workers 0`) | 16 luồng |
+| | Tuần tự | 16 luồng |
 |---|---|---|
 | TSG | 31 s | **5 s** |
 | SCIP | 19 s | 19 s |
 | Build tổng | 53 s | **27 s** |
-| Cả task | 70 s | 45 s |
-| RAM cao nhất | 888 MB | 902 MB |
-| Digest graph | `457bc742…` | `457bc742…`, **giống hệt** |
-| Node / cạnh | 16.778 / 33.653 | 16.778 / 33.653 |
-| Top 10 xếp hạng, metric 4000 | | **giống hệt** |
+| RAM | 888 MB | 902 MB |
+| Graph, top 10, metric | | **Giống hệt** (cùng digest `457bc742…`) |
 
-Kết luận: chạy song song không đổi kết quả. TSG nhanh khoảng 6 lần; build tổng nhanh khoảng 2 lần, vì SCIP không đổi
-và chiếm phần còn lại.
+Song song không đổi kết quả. TSG nhanh khoảng 6 lần; build tổng nhanh khoảng 2 lần, vì SCIP không nhanh lên.
 
-#### Task 45.000 file: `Azure__azure-sdk-for-python-40487`
+**Repo 45.000 file (Azure):**
 
-| Lần chạy | Cấu hình | Kết quả |
+| Lần chạy | Kết quả |
+|---|---|
+| Lượt chính (tuần tự) | Timeout ở 3600 s, RAM 6,4 GB. Ở phút 28 vẫn đang chạy TSG |
+| Spike 16 luồng | **Bị dừng giữa chừng** vì máy Windows sắp hết RAM. Không có số liệu |
+| Spike 8 luồng | Chưa chạy |
+
+Câu hỏi còn mở: nút thắt của Azure là tốc độ TSG hay là RAM khi gộp graph 45.000 file?
+- Cách kiểm: chạy trong terminal WSL
+  `bash /mnt/d/kltn/vgar_mcp_mvp_demo/spikes/tsg_parallel/run_wsl.sh Azure__azure-sdk-for-python-40487 8 2>&1 | tee ~/rt1live/azure_par.log`,
+  và mở thêm một terminal chạy `watch -n 10 free -g`.
+- Nếu hết RAM: tăng `memory=` trong `%UserProfile%\.wslconfig`, chạy `wsl --shutdown`, rồi chạy lại.
+- Muốn đưa TSG song song vào server thì phải: sửa `builder.py`, viết test so bản tuần tự với bản song song, commit
+  mới, rồi chạy lại các lượt đo.
+
+## 8. Giới hạn
+
+1. Nhóm một file chỉ có 28 task, nên khoảng tin cậy rộng.
+2. "Đúng" là những chỗ patch gốc đã sửa (nhãn xấp xỉ), không bao gồm mọi cách sửa đúng có thể có.
+3. I1 chỉ đo được test F2P đã có trong mã gốc (408/874).
+4. TR-1 đo trên graph chỉ có TSG. Kết luận "trace không phụ thuộc SCIP" mới kiểm trên 4 task.
+5. `peak_rss_mb` là RAM lớn nhất của **một** tiến trình con hoặc cháu, không phải tổng RAM.
+6. Chưa có baseline văn bản (BM25, grep, embedding): người dùng đã loại khỏi phạm vi.
+7. Task lỗi bị tính 0 ở các metric hàm, kể cả khi nếu chạy được thì metric đó có thể không xác định. Ảnh hưởng nhỏ vì
+   chỉ có 2 task.
+
+## 9. Việc còn mở
+
+| Việc | Ai làm | Ghi chú |
 |---|---|---|
-| Giai đoạn 1 (06/12) | Server, TSG tuần tự, giới hạn 3600 s | `FAILED / TimeoutExpired` ở 3600 s, RAM 6,4 GB. Ở phút 28 vẫn đang chạy TSG. Chưa tới bước retrieval |
-| Spike (07/12) | 16 luồng, không giới hạn thời gian | **Bị dừng giữa chừng**: Claude Code dừng tiến trình nền vì máy Windows sắp hết RAM (WSL dùng gần hết 11 GB). Không có số liệu. WSL sau đó trống, không còn tiến trình sót |
-| Spike 8 luồng | Đề xuất | **Chưa chạy** |
+| Sửa crash `grounding.py:288` (URL không hợp lệ trong issue), kèm test | Claude | Lỗi trên đường chạy của server |
+| G1 component boundary: gán nhãn 60 component trong `~/rt1/g1/components/components.csv`, rồi `--lock` và `--score` | Người dùng | Để G1 đủ 5/5 metric |
+| Spike Azure 8 luồng | Người dùng (tuỳ chọn) | Trả lời câu hỏi ở mục 7.3 |
+| Giai đoạn 2 (315 task, đều là task một file) | Tuỳ chọn, ưu tiên thấp | Không thêm task nhiều file. Nếu chạy, phải chạy lại giai đoạn 1 trên cùng commit |
 
-- **Kích thước repo:** 44.981 file `.py`, 696 MB, gấp khoảng 10 lần repo lớn nhất đã build xong (checkov, 4.541 file,
-  436 s).
-- **Còn bỏ ngỏ:** nút thắt của Azure là tốc độ TSG hay RAM khi gộp graph 45.000 file?
-  - Ngoại suy từ crawlee: TSG tuần tự khoảng 1,5 giờ, chạy song song có thể còn khoảng 15 phút.
-  - Nhưng trích AST, SCIP (rất có thể lỗi rồi chuyển sang LSP) và bước nối cạnh trên khoảng 1,2 triệu node có thể vẫn
-    vượt 1 giờ hoặc vượt 11 GB.
-- **Cách kiểm:**
-  - Chạy spike Azure 8 luồng **trực tiếp trong terminal WSL** (để Claude Code không dừng tiến trình), mở thêm một
-    terminal chạy `watch -n 10 free -g`:
-    `bash /mnt/d/kltn/vgar_mcp_mvp_demo/spikes/tsg_parallel/run_wsl.sh Azure__azure-sdk-for-python-40487 8 2>&1 | tee ~/rt1live/azure_par.log`
-  - Nếu hết RAM, tăng `memory=` trong `%UserProfile%\.wslconfig`, chạy `wsl --shutdown`, rồi chạy lại.
-  - Cách đọc kết quả:
-    - chạy xong: so `build_total` với 3600 s;
-    - bị kill vì hết RAM: nút thắt là bộ nhớ, TSG song song không đủ.
-- **Muốn đưa TSG song song vào server** thì phải:
-  - sửa `_collect_tsg_facts` trong `builder.py` (và kiểm bản incremental dùng cùng hàm);
-  - viết test so sánh bản tuần tự với bản song song;
-  - commit mới, rồi chạy lại cả giai đoạn đo, vì `builder_hash` đổi.
+## Phụ lục: theo repo (lượt chính)
 
-## 7. Giới hạn
+`stage1\summary.json` → `repos` có đủ 81 repo. 14 repo có file_recall@5 bằng 0. Các repo có nhiều task nhất:
 
-1. Nhóm một file chỉ có 28 task, lấy từ `sample50`, nên CI rộng.
-2. Nhãn gold là các file và hàm mà patch gold sửa (nhãn xấp xỉ), không phải mọi vị trí sửa đúng có thể có.
-3. I1 chỉ đo được test F2P đã có sẵn trong mã gốc (408/874).
-4. `peak_rss_mb` là RSS lớn nhất của một tiến trình con hoặc cháu, không phải tổng RSS.
-5. TR-1 đo trên graph chỉ có TSG. Kết luận trace không phụ thuộc SCIP mới kiểm trên 4 task (mục 4.2).
-6. Chưa có baseline văn bản (embedding/grep/BM25): người dùng đã loại khỏi phạm vi.
-7. Các metric hàm tính 0 cho task lỗi, trong khi nếu task chạy được thì có thể là None. Ảnh hưởng nhỏ vì chỉ có 2 task.
-
-## 8. Phụ lục: theo repo
-
-`summary.json` → `repos` có đủ 81 repo. 14 repo có file_recall@5 bằng 0. Các repo có nhiều task nhất:
-
-| Repo | n | file_recall@5 |
+| Repo | Số task | file_recall@5 |
 |---|---|---|
 | aws-cloudformation/cfn-lint | 17 | 0,167 |
 | instructlab/instructlab | 7 | 0,631 |
@@ -366,12 +364,3 @@ và chiếm phần còn lại.
 | keras-team/keras | 6 | 0,167 |
 | matplotlib/matplotlib | 5 | 0,400 |
 | pydata/xarray | 5 | 0,422 |
-
-## 9. Bước tiếp theo (người dùng quyết định)
-
-- **Đã làm:** sửa `score_task` và sửa đọc archive khi repo đổi tên (`96dba380`); đo lại TR-1 (mục 4).
-- **Còn mở:**
-  - Sửa crash `grounding.py:288` (URL không hợp lệ trong issue), kèm test.
-  - G1 component boundary: người gán nhãn 60 component (`~/rt1/g1/components/components.csv`), rồi `--lock` và
-    `--score`.
-- **Giai đoạn 2 (315 task, đều là task một file):** ưu tiên thấp. Nếu chạy, phải chạy lại giai đoạn 1 trên cùng commit.
