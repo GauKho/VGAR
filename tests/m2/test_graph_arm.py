@@ -184,3 +184,21 @@ def test_source_tree_publication_retries_windows_sharing_error(tmp_path, monkeyp
     meta = extract_python_tree(tmp_path / 'a.tar.gz', 'o/r', SHA, tmp_path / 'tree')
     assert meta['python_file_count'] == 1
     assert len(attempts) == 3
+
+
+def test_renamed_repository_archive_is_read_by_its_commit(tmp_path):
+    # GitHub redirects a renamed repo (meta-llama/llama-stack -> ogx-ai/ogx): the root is "<new name>-<commit>/".
+    from vgar.evaluation.retrieval.dataset import read_archive_sources
+    make_tar(tmp_path / "a.tar.gz", {"pkg/a.py": b"x = 1\n"}, repo="new/ogx")
+    assert extract_python_tree(tmp_path / "a.tar.gz", "old/llama-stack", SHA, tmp_path / "t")["python_file_count"] == 1
+    assert list(read_archive_sources(tmp_path / "a.tar.gz", "old/llama-stack", SHA)[0]) == ["pkg/a.py"]
+
+
+def test_archive_with_two_roots_is_rejected(tmp_path):
+    with tarfile.open(tmp_path / "two.tar.gz", "w:gz") as bundle:
+        for name in (f"a-{SHA}/x.py", f"b-{SHA}/y.py"):
+            info = tarfile.TarInfo(name)
+            info.size = 1
+            bundle.addfile(info, io.BytesIO(b"x"))
+    with pytest.raises(ValueError, match="Archive root"):
+        extract_python_tree(tmp_path / "two.tar.gz", "o/a", SHA, tmp_path / "t")

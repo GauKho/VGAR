@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from .chunks import normalize_path
+from .dataset import archive_root
 from .evidence import sha256
 from .frontier import dependency_frontier
 from .gold_labels import extract_gold
@@ -47,16 +48,15 @@ def extract_python_tree(archive_path, repo: str, commit: str, destination, *, in
     if partial.exists():
         shutil.rmtree(partial)
     partial.mkdir(parents=True)
-    prefix = repo.split("/")[-1] + "-" + commit + "/"
+    prefix = None
     files: dict[str, str] = {}
     auxiliary: dict[str, str] = {}
     skipped: list[dict[str, str]] = []
     with tarfile.open(archive_path, "r|gz") as bundle:
         for member in bundle:
+            prefix = archive_root(member.name, commit, prefix)
             if member.isdir() and member.name.rstrip("/") == prefix.rstrip("/"):
                 continue
-            if not member.name.startswith(prefix):
-                raise ValueError("Archive root does not match pinned repository/commit")
             if not member.isfile():
                 continue
             rel = normalize_path(member.name[len(prefix):])

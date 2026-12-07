@@ -52,7 +52,10 @@ def score_task(document: dict[str, Any], overlay: TaskOverlay, gold_files: Seque
     components = [node for node in document["nodes"] if node["type"] == "Component"]
     gold_components = {node["id"] for node in components if gold & set(node["properties"]["files"])}
     largest = min(components, key=lambda node: (-len(node["properties"]["files"]), node["id"]), default=None)
-    ranked = rank_component_traces(edge for edge in overlay.edges if edge["type"] == "TRACES_TO")
+    # Only the issue's own edges, as served retrieval reads them: GT-1 Requirement edges repeat its components.
+    requirements = {node["id"] for node in overlay.nodes if node["type"] == "Requirement"}
+    ranked = rank_component_traces(edge for edge in overlay.edges
+                                   if edge["type"] == "TRACES_TO" and edge["source_id"] not in requirements)
     paths = {node["id"]: node.get("path") for node in [*document["nodes"], *overlay.nodes]}
     mentioned = {paths[edge["target_id"]] for edge in overlay.edges if edge["type"] == "MENTIONS" and paths[edge["target_id"]]}
     code_files = {path for path in mentioned if not PythonGraphBuilder._is_test_path(path)}

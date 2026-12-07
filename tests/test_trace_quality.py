@@ -158,3 +158,12 @@ def test_mentioned_files_leave_out_tests_and_task_nodes() -> None:
     edges = [{"type": "MENTIONS", "source_id": "issue", "target_id": target} for target in ("x", "y", "z", "t", "frame")]
     score = score_task(document, _stub(edges, [frame]), ["a/x.py"])
     assert (score.mentioned_files, score.mentioned_correct) == (2, 1) and score.has_traceback is True
+
+
+def test_requirement_traces_are_not_scored() -> None:
+    # GT-1 adds Requirement -> Component edges; served retrieval reads only the issue's edges, so does the score.
+    document = {"nodes": [_component("a", ["a/x.py"]), _component("b", ["b/x.py"])]}
+    requirement = {"id": "req1", "type": "Requirement", "path": None, "properties": {"text": "x"}}
+    edges = [_trace("a", 0.9, 1), {**_trace("a", 0.8, 1), "source_id": "req1"}, {**_trace("b", 0.8, 1), "source_id": "req1"}]
+    score = score_task(document, _stub(edges, [requirement]), ["a/x.py"])
+    assert score.traces == (RankedTrace(0.9, True),)

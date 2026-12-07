@@ -193,15 +193,23 @@ def prepare_dataset(root, count=25, dataset_id="princeton-nlp/SWE-bench_Verified
     return destination, manifest
 
 
+def archive_root(name, commit, prefix=None):
+    """The archive's ``<name>-<commit>/`` root. Only the commit is checked: a renamed GitHub repo is redirected and its
+    archive root carries the new name. Raises ValueError for another commit or a second root."""
+    root = name.split("/", 1)[0] + "/"
+    if not root.endswith("-" + commit + "/") or prefix not in (None, root):
+        raise ValueError("Archive root does not match pinned repository/commit")
+    return root
+
+
 def read_archive_sources(archive_path, repo, commit):
-    prefix = repo.split("/")[-1] + "-" + commit + "/"
+    prefix = None
     sources, excluded = {}, []
     with tarfile.open(archive_path, "r|gz") as bundle:
         for member in bundle:
+            prefix = archive_root(member.name, commit, prefix)
             if member.isdir() and member.name.rstrip("/") == prefix.rstrip("/"):
                 continue
-            if not member.name.startswith(prefix):
-                raise ValueError("Archive root does not match pinned repository/commit")
             path = normalize_path(member.name[len(prefix):])
             if not member.isfile() or not is_source(path):
                 continue
