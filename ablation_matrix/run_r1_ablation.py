@@ -180,7 +180,7 @@ def evaluate_task(root: Path, row: dict[str, Any], args: argparse.Namespace, bui
     tree = root / "data" / "repositories" / "trees" / runner.key_of(row)
     extract_python_tree(provenance["cache_path"], row["repo"], row["base_commit"], tree)
     document, graph_meta = runner.load_or_build_graph(root, row, tree, rebuild=False, builder_hash=builder_hash,
-                                                      cache=False, layers=run_layers(args))
+                                                      cache=args.cache_graphs, layers=run_layers(args))
     corpus = CorpusIndex(sources)
     graph_arms, run_text = arms_for(args)
     counts, history_label, history = None, None, None
@@ -433,6 +433,7 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
                         help="truncate each chunk and the query to this many model tokens (GPU memory)")
     parser.add_argument("--embedding-batch-size", type=int, default=8)
     parser.add_argument("--embedding-cache", type=Path, help="folder of the chunk vector cache")
+    parser.add_argument("--cache-graphs", action="store_true", help="save each graph under <root>/data/graphs for later analysis")
     parser.add_argument("--embedding-device", default="cuda")
     parser.add_argument("--allow-heldout", action="store_true",
                         help="FINAL held-out run only, after the protocol-freeze-r1 tag; never while tuning")
