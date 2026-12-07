@@ -116,20 +116,66 @@ gần bằng dev.
 Phần chênh lớn ở R@5 khớp với tỉ lệ task nhiều file: 85% trên Live so với 10% ở dev. Hai bộ khác dữ liệu, khác cách
 chọn task và có thể khác cấu hình resolver, nên không so sánh theo kiểm định.
 
-## 4. Liên kết trace (TR-1): **lượt này không dùng được**
+## 4. Liên kết trace (TR-1): đo lại ngày 07/12, graph chỉ có TSG
 
-`score_task` (`src/vgar/evaluation/trace_quality.py:55`) lấy **mọi** cạnh `TRACES_TO` của overlay, gồm cả cạnh
-Requirement → Component do GT-1 thêm vào ngày 17/11. Vì vậy một component gold bị đếm nhiều lần, và recall tính trên
-toàn bộ cạnh vượt 1 (1,25). Retrieval phía server chỉ dùng cạnh xuất phát từ issue (`retrieval.py:667`), nên R1 không bị
-ảnh hưởng.
+### 4.1 Vì sao phải đo lại
 
-File kết quả chỉ lưu `(confidence, correct)` của từng cạnh, không lưu nguồn của cạnh, nên không lọc lại được sau khi
-chạy. Muốn có số đúng phải sửa `score_task` (chỉ giữ cạnh từ issue), commit, rồi chạy lại.
+Ở lượt chính, `score_task` lấy **mọi** cạnh `TRACES_TO`, gồm cả cạnh Requirement → Component do GT-1 thêm vào
+(17/11). Vì vậy một component gold bị đếm nhiều lần, recall vượt 1. Retrieval phía server chỉ dùng cạnh của Issue
+(`retrieval.py:667`), nên R1 không bị ảnh hưởng.
 
-Số dưới đây chỉ để tham khảo, **không dùng trong báo cáo**:
-- MRR 0,662 (trên danh sách cạnh trộn từ issue và Requirement);
-- top-1: precision 0,585, recall 0,198;
-- baseline component lớn nhất: precision 0,443.
+Đã sửa `score_task` để chỉ chấm cạnh của Issue (commit `96dba380`, có test). File kết quả của lượt chính không lưu nguồn
+của từng cạnh, nên trace được đo lại trong một lượt riêng.
+
+### 4.2 Cách đo lại
+
+- **Lượt chạy:** commit `96dba380`, `builder_hash sha256:4303b11…`, kết quả ở
+  `D:\kltn\swe-live\evalesults	race_tsg\`. Cùng manifest 185 task.
+- **Graph chỉ có TSG**, không truyền SCIP/LSP, để rút thời gian từ 8,8 xuống khoảng 6 giờ.
+- **Kiểm trước khi chạy:** trên 4 task (crawlee-1181, arviz-2408, pipenv-6380, instructlab-2004), danh sách trace giống
+  hệt nhau giữa build đầy đủ (TSG + SCIP + LSP) và build chỉ có TSG. Lý do: component lấy theo thư mục, còn anchor lấy
+  từ node; SCIP chỉ thêm cạnh gọi hàm. Kết luận "trace không phụ thuộc SCIP" là suy ra cho các task còn lại từ 4 task
+  này.
+- **Lỗi mạng:** 28 task lỗi vì mạng (mất DNS, timeout đọc), lỗi dồn quanh đoạn task 120–160. Cả 28 được chạy lại trên
+  cùng commit, không sửa code, và đều thành công.
+- **Kết quả:** 183/185 chạy được.
+  - Azure: timeout, như lượt chính.
+  - llama-stack: đọc được archive (bản sửa repo đổi tên có tác dụng), nhưng crash ở `grounding.py:288`. Issue có đoạn
+    log `http://['::',`, và `urlsplit` ném `ValueError: Invalid IPv6 URL`. Đây là **lỗi độ bền thật trên đường chạy
+    của server**: `get_related_context` cũng crash với issue này. Lỗi chưa sửa; cách sửa là bỏ qua link không hợp lệ.
+- Không còn task nào có số cạnh đúng lớn hơn số component gold (lượt chính có 12 task như vậy).
+
+### 4.3 Kết quả TR-1 (183 task; đáp án xấp xỉ = component chứa file mà patch gold sửa; CI95 bootstrap theo task)
+
+| Cách chọn cạnh | Tất cả (183) | Nhiều file (155) | Một file (28) |
+|---|---|---|---|
+| confidence ≥ 0,7 (số chính, như TR-1 dev) | **P 0,384** [0,30; 0,48] · **R 0,380** [0,29; 0,49] | P 0,414 [0,32; 0,52] · R 0,371 [0,27; 0,48] | P 0,230 [0,14; 0,42] · R 0,500 [0,32; 0,68] |
+| Top-1 mỗi issue | P 0,585 [0,49; 0,67] · R 0,198 [0,16; 0,25] | P 0,582 · R 0,180 | P 0,600 · R 0,429 |
+| Mọi cạnh | P 0,303 · R 0,602 | P 0,318 · R 0,584 | P 0,213 · R 0,821 |
+| MRR | 0,663 | 0,656 | 0,702 |
+| Baseline: component nhiều file nhất | P 0,443 · R 0,211 | P 0,445 · R 0,194 | P 0,429 · R 0,429 |
+| Baseline: chọn ngẫu nhiên (precision) | 0,125 | 0,121 | 0,145 |
+| Issue → file code được nhắc tới | P 0,069 · R 0,538 | P 0,074 · R 0,527 | P 0,037 · R 0,786 |
+
+Theo traceback:
+
+| Nhóm | n | ≥ 0,7: P · R | Top-1: P · R | MRR |
+|---|---|---|---|---|
+| Có traceback | 21 | 0,225 · 0,742 | 0,650 · 0,419 | 0,800 |
+| Không có traceback | 162 | 0,442 · 0,348 | 0,573 · 0,178 | 0,645 |
+
+Repo đã gặp ở dev (20 task) và repo mới (163 task) có CI chồng nhau (≥ 0,7: P 0,448 so với 0,379).
+
+Đọc kết quả:
+- **Precision top-1 0,585 cao hơn rõ baseline ngẫu nhiên** (0,125) và cao hơn baseline component lớn nhất (0,443).
+- **Recall top-1 thấp (0,198)** vì task nhiều file có trung bình khoảng 2,3 component gold (356/155), trong khi top-1 chỉ chọn 1.
+  Ở ngưỡng ≥ 0,7, recall lên 0,380.
+- **Có traceback thì recall cao hơn nhiều** (≥ 0,7: 0,742), nhưng precision thấp hơn vì traceback kéo thêm nhiều
+  component.
+- MRR và top-1 giống hệt lượt chính, vì cạnh xếp đầu luôn là cạnh của Issue. Chỉ các số tính trên mọi cạnh và ở ngưỡng
+  ≥ 0,7 thay đổi: ở lượt chính, ngưỡng ≥ 0,7 cho P 0,52, R 0,70, tức bị thổi phồng.
+- **Đối chiếu dev** (TR-1 ngày 10/11, 31 task, chỉ mô tả): ≥ 0,7 P 0,45 · R 0,58; top-1 P 0,70 · R 0,50. Trên Live,
+  recall thấp hơn, vì 85% task sửa nhiều file nên có nhiều component gold hơn.
 
 ## 5. I1: vùng ảnh hưởng chứa test F2P
 
@@ -302,7 +348,7 @@ và chiếm phần còn lại.
 2. Nhãn gold là các file và hàm mà patch gold sửa (nhãn xấp xỉ), không phải mọi vị trí sửa đúng có thể có.
 3. I1 chỉ đo được test F2P đã có sẵn trong mã gốc (408/874).
 4. `peak_rss_mb` là RSS lớn nhất của một tiến trình con hoặc cháu, không phải tổng RSS.
-5. Liên kết trace bị lỗi đếm (mục 4).
+5. TR-1 đo trên graph chỉ có TSG. Kết luận trace không phụ thuộc SCIP mới kiểm trên 4 task (mục 4.2).
 6. Chưa có baseline văn bản (embedding/grep/BM25): người dùng đã loại khỏi phạm vi.
 7. Các metric hàm tính 0 cho task lỗi, trong khi nếu task chạy được thì có thể là None. Ảnh hưởng nhỏ vì chỉ có 2 task.
 
@@ -323,10 +369,9 @@ và chiếm phần còn lại.
 
 ## 9. Bước tiếp theo (người dùng quyết định)
 
-- **Giai đoạn 2 (315 task, khoảng 13–15 giờ)** chỉ gộp được với giai đoạn 1 nếu chạy trên **cùng commit**.
-- Hai việc nên sửa trước giai đoạn 2:
-  - (a) `score_task` chỉ giữ cạnh xuất phát từ issue;
-  - (b) chấp nhận thư mục gốc của archive khi repo bị đổi tên.
-
-  Cả hai đều đổi `builder_hash`, nên khi đó phải **chạy lại giai đoạn 1** (khoảng 9 giờ) rồi mới chạy giai đoạn 2.
-- Nếu không sửa thì R1 và I1 của giai đoạn 1 vẫn dùng được như trên; trace để trống.
+- **Đã làm:** sửa `score_task` và sửa đọc archive khi repo đổi tên (`96dba380`); đo lại TR-1 (mục 4).
+- **Còn mở:**
+  - Sửa crash `grounding.py:288` (URL không hợp lệ trong issue), kèm test.
+  - G1 component boundary: người gán nhãn 60 component (`~/rt1/g1/components/components.csv`), rồi `--lock` và
+    `--score`.
+- **Giai đoạn 2 (315 task, đều là task một file):** ưu tiên thấp. Nếu chạy, phải chạy lại giai đoạn 1 trên cùng commit.
