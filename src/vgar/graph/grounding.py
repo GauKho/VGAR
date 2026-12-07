@@ -285,7 +285,10 @@ class TaskAnchorFinder:
                 # numbers refer to another revision, so do not infer a local range.
                 visible = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
                 for link in re.finditer(r"https?://[^\s<>`]+", visible):
-                    url = urlsplit(link.group().rstrip(".,)"))
+                    try:
+                        url = urlsplit(link.group().rstrip(".,)"))
+                    except ValueError:   # pasted logs hold URL-like text such as "http://['::',"
+                        continue
                     if url.hostname not in {"github.com", "raw.githubusercontent.com"}:
                         continue
                     if url.hostname == "github.com" and "/blob/" not in url.path:

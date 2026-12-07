@@ -100,14 +100,6 @@ def _source_roots(files: list[str]) -> list[str]:
     return sorted({path.split("/", 1)[0] if "/" in path else path for path in files})
 
 
-def served_layers(args: argparse.Namespace):
-    """``run_layers`` with LSP as SCIP's fallback only, as the server's ``layer_configs`` sets it (spec §5.1)."""
-    from dataclasses import replace
-
-    layers = run_layers(args)
-    return replace(layers, lsp=replace(layers.lsp, fallback_only=True)) if layers.scip and layers.lsp else layers
-
-
 def evaluate_live_task(root: Path, row: dict, args: argparse.Namespace) -> dict[str, Any]:
     """Build one task's graph once and score R1 (every budget), trace links and I1 on it.
 
@@ -125,7 +117,7 @@ def evaluate_live_task(root: Path, row: dict, args: argparse.Namespace) -> dict[
     sources, provenance = read_repository_sources(row, root / "data" / "repositories", network=not args.offline)
     tree = root / "data" / "repositories" / "trees" / (runner.key_of(row) + TREE_SUFFIX)
     extract_python_tree(provenance["cache_path"], row["repo"], row["base_commit"], tree, include_scip_inputs=True)
-    layers = served_layers(args)
+    layers = run_layers(args)
     builder_hash = code_hash(ROOT)
     document, graph_meta = runner.load_or_build_graph(root, row, tree, rebuild=False, builder_hash=builder_hash,
                                                       cache=False, layers=layers)

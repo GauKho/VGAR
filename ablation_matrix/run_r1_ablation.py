@@ -248,6 +248,8 @@ def run_layers(args: argparse.Namespace):
     lsp = lsp_config(args.lsp_entry, node=args.node, total_timeout=args.lsp_timeout, request_timeout=5,
                      max_requests=args.lsp_max_requests, python=None, import_roots=("src", "lib"),
                      strict=False) if args.lsp_entry else None
+    if scip and lsp:   # as the server's layer_configs: LSP runs only when SCIP is not ready
+        lsp = replace(lsp, fallback_only=True)
     return replace(layers_from_args(args), scip=scip, lsp=lsp)
 
 

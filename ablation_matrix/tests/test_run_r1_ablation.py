@@ -48,6 +48,8 @@ def test_scip_and_lsp_options_turn_on_the_resolver_layers(tmp_path):
                                                    "--lsp-entry", str(lsp), "--lsp-max-requests", "2000"]))
     assert str(scip.resolve()) in layers.scip.command and layers.scip.timeout_seconds == 2700
     assert str(lsp.resolve()) in layers.lsp.command and layers.lsp.max_requests == 2000
+    assert layers.lsp.fallback_only is True   # as the server's layer_configs: LSP only when SCIP is not ready
+    assert run.run_layers(run.parse_args(base + ["--lsp-entry", str(lsp)])).lsp.fallback_only is False
     assert not run.run_layers(run.parse_args(base)).any_optional
 
 

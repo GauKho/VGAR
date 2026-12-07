@@ -214,3 +214,8 @@ def test_no_text_fallback_when_another_anchor_exists(tmp_path):
 def test_no_text_fallback_without_stored_source(tmp_path):
     service, version = _service(tmp_path, PAGES, with_sources=False)
     assert service.find_task_anchors(NO_NAME_TEXT, graph_version=version, task_id="t")["anchors"] == []
+
+
+def test_malformed_url_in_issue_is_skipped_not_raised(finder):
+    # SWE-bench-Live meta-llama__llama-stack-1105 pastes a log with "http://['::'," and urlsplit raises on it.
+    finder.find_task_anchors("Server log: http://['::', 8321] failed to bind")

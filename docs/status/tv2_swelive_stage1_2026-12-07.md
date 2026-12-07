@@ -209,10 +209,11 @@ pass khi sửa đúng.
 | Task | Lượt chính | Lượt đo trace | Nguyên nhân | Loại lỗi |
 |---|---|---|---|---|
 | `Azure__azure-sdk-for-python-40487` | Timeout 3600 s | Timeout 3600 s | Monorepo **44.981 file `.py`** (696 MB). TSG xử lý tuần tự từng file nên sau 1 giờ graph vẫn chưa xong. RAM 6,4 GB | Giới hạn thật của hệ thống (mục 7.3) |
-| `meta-llama__llama-stack-1105` | `Archive root does not match` | `ValueError: Invalid IPv6 URL` | Lượt chính: repo bị đổi tên trên GitHub thành `ogx-ai/ogx`, nên thư mục gốc trong archive khác tên (đã sửa ở `96dba380`). Lượt đo trace: archive đọc được, nhưng issue chứa đoạn log `http://['::',`, làm `urlsplit` ở `grounding.py:288` crash | Lượt chính: hạ tầng. Lượt đo trace: **lỗi code thật, chưa sửa** (mục 9) |
+| `meta-llama__llama-stack-1105` | `Archive root does not match` | `ValueError: Invalid IPv6 URL` | Lượt chính: repo bị đổi tên trên GitHub thành `ogx-ai/ogx`, nên thư mục gốc trong archive khác tên (đã sửa ở `96dba380`). Lượt đo trace: archive đọc được, nhưng issue chứa đoạn log `http://['::',`, làm `urlsplit` ở `grounding.py:288` crash | Lượt chính: hạ tầng. Lượt đo trace: **lỗi code thật**, đã sửa sau lượt đo (mục 9) |
 
-Lỗi ở `grounding.py:288` nằm trên đường chạy của server: `get_related_context` cũng crash với issue này. Cách sửa là bỏ
-qua link không hợp lệ.
+Lỗi ở `grounding.py:288` nằm trên đường chạy của server: `get_related_context` cũng crash với issue này. **Đã sửa**
+sau lượt đo: link không hợp lệ được bỏ qua, có test. Số liệu trong báo cáo vẫn là của code trước khi sửa, nên task
+này vẫn tính là lỗi.
 
 Repo đổi tên còn ảnh hưởng tới `hiyouga/LLaMA-Factory` (giai đoạn 2), nhưng bản sửa ở `96dba380` đã xử lý trường hợp
 này. Các repo chỉ đổi chủ sở hữu (starlette, mesa, dvc, fastmcp, torchtune, gitingest, datamodel-code-generator) không
@@ -345,7 +346,7 @@ Câu hỏi còn mở: nút thắt của Azure là tốc độ TSG hay là RAM kh
 
 | Việc | Ai làm | Ghi chú |
 |---|---|---|
-| Sửa crash `grounding.py:288` (URL không hợp lệ trong issue), kèm test | Claude | Lỗi trên đường chạy của server |
+| ~~Sửa crash `grounding.py:288`~~ | Claude | ✅ Đã sửa, kèm test. Cùng commit: `run_layers()` tự đặt LSP chỉ dự phòng như server; `served_layers()` bị xoá |
 | G1 component boundary: gán nhãn 60 component trong `~/rt1/g1/components/components.csv`, rồi `--lock` và `--score` | Người dùng | Để G1 đủ 5/5 metric |
 | Spike Azure 8 luồng | Người dùng (tuỳ chọn) | Trả lời câu hỏi ở mục 7.3 |
 | Giai đoạn 2 (315 task, đều là task một file) | Tuỳ chọn, ưu tiên thấp | Không thêm task nhiều file. Nếu chạy, phải chạy lại giai đoạn 1 trên cùng commit |

@@ -190,9 +190,9 @@ def test_lsp_is_only_scips_fallback_as_served(tmp_path):
     (tmp_path / "l.js").write_text("", encoding="utf-8")
     args = run.parse_args([str(tmp_path), str(path), "--out", str(tmp_path / "out"),
                            "--scip-entry", str(tmp_path / "s.js"), "--lsp-entry", str(tmp_path / "l.js")])
-    assert run.served_layers(args).lsp.fallback_only is True
+    assert run.run_layers(args).lsp.fallback_only is True
     lsp_only = run.parse_args([str(tmp_path), str(path), "--out", str(tmp_path / "out"), "--lsp-entry", str(tmp_path / "l.js")])
-    assert run.served_layers(lsp_only).lsp.fallback_only is False
+    assert run.run_layers(lsp_only).lsp.fallback_only is False
 
 
 def test_code_hash_covers_the_runner_folder(tmp_path):
