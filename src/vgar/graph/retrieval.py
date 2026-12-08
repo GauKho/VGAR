@@ -329,52 +329,67 @@ class GraphContextRetriever:
             failing_tests, {}, relations={"CALLS", "CALLERS", "TESTS", "TESTED_BY"},
         )
         history_max = max(self.change_counts.values(), default=0) if self.change_counts is not None else 0
-        candidates = []
-        filtered_by_include = 0
-        for node_id, (distance, confidence, rationale) in states.items():
-            node = self.nodes[node_id]
-            if include is not None and (not include(node) or node["qualified_name"].startswith("tests.")):
-                filtered_by_include += 1
-                continue
-            public = (node_id in self._port_symbols if self.config.public_api_from_ports and self._port_symbols
-                      else node["properties"].get("visibility") == "public")
-            fanin = len(self.callers[node_id])
-            direct_similarity = self._task_similarity(node, task_words, diagnostic_scores, topic_words)
-            raw_test_proximity = 1 / (1 + test_states[node_id][0]) if node_id in test_states else 0.0
-            test_proximity = raw_test_proximity
-            if self.config.gate_failing_test_evidence and task_words and node["type"] != "Test":
-                # A failing test also calls setup/cleanup helpers. Their test
-                # proximity supports ranking only in proportion to direct
-                # evidence from the issue, without a task-specific threshold.
-                test_proximity *= direct_similarity
-            features = {
-                "task_similarity": self._path_similarity(node_id, distance, rationale, task_words, diagnostic_scores, topic_words),
-                # A weak prose seed must not gain full distance credit merely
-                # because it is at hop zero.
-                "graph_distance": confidence / (1 + distance), "edge_confidence": confidence,
-                "failing_test_proximity": test_proximity if failing_tests else None,
-                "public_api_risk": (0.5 + 0.5 * fanin / (1 + fanin)) if public else 0.0,
-                "recent_change_frequency": (self.change_counts.get(node_id,
-                    self.change_counts.get(node["path"], 0)) / history_max if history_max else 0.0)
-                    if self.change_counts is not None else None,
-            }
-            score = sum(self.config.weights[name] * features[name] for name in available) / weight_sum
-            candidates.append({"node_id": node_id, "path": node["path"], "symbol": node["qualified_name"],
-                               "graph_distance": distance, "confidence": confidence,
-                               "direct_task_similarity": direct_similarity,
-                               "raw_failing_test_proximity": raw_test_proximity if failing_tests else None,
-                               "failing_test_rationale": list(test_states[node_id][2]) if node_id in test_states else [],
-                               "source_task_similarity": self._source_evidence.similarity(node_id, task_words)
-                               if self._source_evidence and node_id in self._source_evidence.terms else None,
-                               "diagnostic_fragments": diagnostic_matches.get(node_id, []),
-                               "topic_source_similarity": self._source_evidence.similarity(node_id, topic_words)
-                               if topic_words and self._source_evidence and node_id in self._source_evidence.terms else None,
-                               "component_hints": component_nodes.get(node_id, []) if node_id in component_seeds else [],
-                               "graph_rationale": list(rationale), "features": features,
-                               "relevance_score": score})
-        # Inherited similarity makes many neighbours tie; a node's own issue evidence breaks the tie before its name.
-        candidates.sort(key=lambda item: (-item["relevance_score"], -item["direct_task_similarity"],
-                                          item["graph_distance"], item["path"], item["symbol"], item["node_id"]))
+
+        def build_candidates() -> tuple[list[dict[str, Any]], int]:
+            """Score every current state and sort the candidates.
+
+            Args:
+                None. The closure reads ``states``, ``include`` and the per-query
+                ranking evidence from the enclosing ``retrieve`` call.
+            """
+            built = []
+            skipped = 0
+            for node_id, (distance, confidence, rationale) in states.items():
+                node = self.nodes[node_id]
+                if include is not None and (not include(node) or node["qualified_name"].startswith("tests.")):
+                    skipped += 1
+                    continue
+                public = (node_id in self._port_symbols if self.config.public_api_from_ports and self._port_symbols
+                          else node["properties"].get("visibility") == "public")
+                fanin = len(self.callers[node_id])
+                direct_similarity = self._task_similarity(node, task_words, diagnostic_scores, topic_words)
+                raw_test_proximity = 1 / (1 + test_states[node_id][0]) if node_id in test_states else 0.0
+                test_proximity = raw_test_proximity
+                if self.config.gate_failing_test_evidence and task_words and node["type"] != "Test":
+                    # A failing test also calls setup/cleanup helpers. Their test
+                    # proximity supports ranking only in proportion to direct
+                    # evidence from the issue, without a task-specific threshold.
+                    test_proximity *= direct_similarity
+                features = {
+                    "task_similarity": self._path_similarity(node_id, distance, rationale, task_words, diagnostic_scores, topic_words),
+                    # A weak prose seed must not gain full distance credit merely
+                    # because it is at hop zero.
+                    "graph_distance": confidence / (1 + distance), "edge_confidence": confidence,
+                    "failing_test_proximity": test_proximity if failing_tests else None,
+                    "public_api_risk": (0.5 + 0.5 * fanin / (1 + fanin)) if public else 0.0,
+                    "recent_change_frequency": (self.change_counts.get(node_id,
+                        self.change_counts.get(node["path"], 0)) / history_max if history_max else 0.0)
+                        if self.change_counts is not None else None,
+                }
+                score = sum(self.config.weights[name] * features[name] for name in available) / weight_sum
+                built.append({"node_id": node_id, "path": node["path"], "symbol": node["qualified_name"],
+                              "graph_distance": distance, "confidence": confidence,
+                              "direct_task_similarity": direct_similarity,
+                              "raw_failing_test_proximity": raw_test_proximity if failing_tests else None,
+                              "failing_test_rationale": list(test_states[node_id][2]) if node_id in test_states else [],
+                              "source_task_similarity": self._source_evidence.similarity(node_id, task_words)
+                              if self._source_evidence and node_id in self._source_evidence.terms else None,
+                              "diagnostic_fragments": diagnostic_matches.get(node_id, []),
+                              "topic_source_similarity": self._source_evidence.similarity(node_id, topic_words)
+                              if topic_words and self._source_evidence and node_id in self._source_evidence.terms else None,
+                              "component_hints": component_nodes.get(node_id, []) if node_id in component_seeds else [],
+                              "graph_rationale": list(rationale), "features": features,
+                              "relevance_score": score})
+            # Inherited similarity makes many neighbours tie; a node's own issue evidence breaks the tie before its name.
+            built.sort(key=lambda item: (-item["relevance_score"], -item["direct_task_similarity"],
+                                         item["graph_distance"], item["path"], item["symbol"], item["node_id"]))
+            return built, skipped
+
+        candidates, filtered_by_include = build_candidates()
+        if self.config.use_result_expansion and candidates:
+            seeds = [candidate["node_id"] for candidate in candidates[:self.config.expansion_seeds]]
+            states.update(self._expand_from_results(seeds, states, include))
+            candidates, filtered_by_include = build_candidates()
         items: list[ContextItem] = []
         omissions = []
         total = 0
@@ -646,6 +661,65 @@ class GraphContextRetriever:
                     added[reader] = (1, confidence, ("CO_READER", variable))
                     kept += 1
         return added
+
+    def _expand_from_results(
+        self, seeds: list[str], states: dict[str, tuple[int, float, tuple[str, ...]]],
+        include: Callable[[dict[str, Any]], bool] | None,
+    ) -> dict[str, tuple[int, float, tuple[str, ...]]]:
+        """Walk one step from the first round's top results (spec 2026-12-08 §4).
+
+        Args:
+            seeds: Node ids of the top-ranked first-round candidates.
+            states: Current walk states; existing distances and confidences are never lowered.
+            include: Optional evaluation filter applied to newly added nodes.
+        """
+        def included(node_id: str) -> bool:
+            node = self.nodes[node_id]
+            return include is None or (include(node) and not node["qualified_name"].startswith("tests."))
+
+        def addable(node_id: str) -> bool:
+            return included(node_id) and not self.nodes[node_id]["qualified_name"].startswith("tests.")
+
+        def rank(state: tuple[int, float, tuple[str, ...]]) -> tuple[float, int, str]:
+            distance, confidence, rationale = state
+            return -confidence, distance, rationale[-1]
+
+        included_count = sum(1 for node_id in states if included(node_id))
+        best: dict[str, tuple[str, str, tuple[int, float, tuple[str, ...]]]] = {}
+        for seed in seeds:
+            seed_state = states.get(seed)
+            if seed_state is None:
+                continue
+            seed_distance, seed_confidence, seed_rationale = seed_state
+            for target, edge_confidence, relation in self.adjacency[seed]:
+                if relation not in self.config.expansion_relations:
+                    continue
+                tag = f"RESULT_EXPANSION:{relation}:{seed}->{target}"
+                state = (seed_distance + 1,
+                         min(seed_confidence, edge_confidence) * self.config.expansion_decay,
+                         seed_rationale + (tag,))
+                previous = best.get(target)
+                # Duplicate targets keep the highest confidence, then the shortest path, then tag order.
+                if previous is None or rank(state) < rank(previous[2]):
+                    best[target] = (seed, relation, state)
+        expanded: dict[str, tuple[int, float, tuple[str, ...]]] = {}
+        for target, (seed, relation, state) in best.items():
+            distance, confidence, rationale = state
+            existing = states.get(target)
+            if existing is None:
+                if not addable(target) or included_count >= self.config.max_candidates:
+                    continue
+                expanded[target] = state
+                included_count += 1
+                self.trace.emit("retrieval_result_expansion", node_id=target, seed=seed,
+                                relation=relation, confidence=confidence, added=True)
+                continue
+            if not self.config.expansion_boost_existing or confidence <= existing[1]:
+                continue
+            expanded[target] = (existing[0], confidence, existing[2] + (rationale[-1],))
+            self.trace.emit("retrieval_result_expansion", node_id=target, seed=seed,
+                            relation=relation, confidence=confidence, boosted=True)
+        return expanded
 
     def _component_dependents(self, anchors: list[str], states: dict[str, Any],
                               include: Callable[[dict[str, Any]], bool] | None) -> dict[str, tuple[int, float, tuple[str, ...]]]:
