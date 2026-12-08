@@ -180,3 +180,33 @@ def test_default_ranking_unchanged(tmp_path):
                     expansion_decay=0.8, expansion_relations=("CALLS",),
                     expansion_boost_existing=True)
     assert off.candidates == default.candidates
+
+
+def test_expanded_node_inherits_issue_relevance_like_a_walk(tmp_path):
+    # c.py shares no word with the issue, so only relevance inherited along CALLS can score it.
+    files = {**SIMPLE_FILES, "b.py": "from c import compute_total\n\n\ndef checkout_items():\n    return compute_total()\n",
+             "c.py": "def compute_total():\n    return 1\n"}
+    root = tmp_path / "repo"
+    root.mkdir()
+    for path, text in files.items():
+        (root / path).write_text(text, encoding="utf-8")
+    document = PythonGraphBuilder(repo_key="t/expansion", repository_revision="rev").build(root)
+    target = _node_id(document, "c.compute_total")
+    walked = next(c for c in _retrieve(root, document, max_hops=2).candidates if c["node_id"] == target)
+    expanded = next(c for c in _retrieve(root, document, max_hops=1, use_result_expansion=True, expansion_seeds=2,
+                                         expansion_relations=("CALLS",)).candidates if c["node_id"] == target)
+    assert walked["graph_distance"] == expanded["graph_distance"] == 2
+    assert walked["features"]["task_similarity"] > 0
+    assert expanded["features"]["task_similarity"] == pytest.approx(walked["features"]["task_similarity"])
+
+
+def test_boost_never_lowers_inherited_relevance(tmp_path):
+    root, document = _repo(tmp_path, boost=True)
+    _weaken_call(document, "a.checkout", "b.checkout_items", 0.7)
+    boosted = _node_id(document, "b.checkout_items")
+    off = next(c for c in _retrieve(root, document, max_hops=1).candidates if c["node_id"] == boosted)
+    on = next(c for c in _retrieve(root, document, max_hops=1, use_result_expansion=True, expansion_seeds=2,
+                                   expansion_decay=1.0, expansion_relations=("CALLS",),
+                                   expansion_boost_existing=True).candidates if c["node_id"] == boosted)
+    assert on["features"]["task_similarity"] >= off["features"]["task_similarity"]
+    assert on["relevance_score"] >= off["relevance_score"]

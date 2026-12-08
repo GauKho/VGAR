@@ -873,9 +873,11 @@ class GraphContextRetriever:
         # A dependency need not repeat the API name from the issue. Propagate
         # relevance only along semantic relations; file/sibling membership
         # alone must not make unrelated code relevant.
-        if not distance or len(rationale) < 2 or any(step.split(":", 1)[0] not in relations for step in rationale[1:]):
+        # A result-expansion step is an ordinary relation step for relevance (spec 2026-12-08).
+        steps = [step.removeprefix("RESULT_EXPANSION:") for step in rationale[1:]]
+        if not distance or not steps or any(step.split(":", 1)[0] not in relations for step in steps):
             return direct
-        origin = rationale[1].split(":", 1)[1].split("->", 1)[0]
+        origin = steps[0].split(":", 1)[1].split("->", 1)[0]
         if origin not in self.nodes:
             return direct
         inherited = self._task_similarity(self.nodes[origin], task_words, diagnostic_scores, topic_words) * 0.7 ** distance
