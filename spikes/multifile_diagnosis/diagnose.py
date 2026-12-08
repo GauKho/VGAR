@@ -318,13 +318,18 @@ def _summary(rows: list[dict[str, Any]], max_hops: int = DEFAULT_MAX_HOPS) -> di
             all_relations[relation] += 1
         if row["hops_from_g1"] == 1 and row["relations_from_g1"]:
             one_step[row["relations_from_g1"][0]] += 1
+    # A row without G1 has ``hops_from_g1=None`` by design; it is not "unreached from G1", so it gets its
+    # own bucket instead of inflating the ``unreached`` count.
+    with_g1 = [row for row in rows if row["g1_file"] is not None]
+    hops_from_g1 = _distribution(with_g1, "hops_from_g1", max_hops)
+    hops_from_g1["no_g1"] = len(rows) - len(with_g1)
     return {
         "tasks": len({row["instance_id"] for row in rows}),
         "rows": len(rows),
         "tasks_without_g1": len({row["instance_id"] for row in rows if row["g1_file"] is None}),
         "candidates": sum(row["candidate_file_rank"] is not None for row in rows),
         "top100": sum(bool(row["top100"]) for row in rows),
-        "hops_from_g1": _distribution(rows, "hops_from_g1", max_hops),
+        "hops_from_g1": hops_from_g1,
         "hops_from_anchors": _distribution(rows, "hops_from_anchors", max_hops),
         "same_component": sum(bool(row["same_component"]) for row in rows),
         "same_dir": sum(bool(row["same_dir"]) for row in rows),
