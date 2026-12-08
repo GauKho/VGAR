@@ -363,7 +363,13 @@ def _multifile(done: dict[str, Any], seed: int) -> tuple[dict[str, dict[str, dic
         return {i: v for i, d in done.items()
                 if i in multi and (v := d["arms"].get(arm, {}).get("metrics", {}).get(name)) is not None}
 
-    return _family(values, MULTIFILE_PAIRS, MULTIFILE_METRICS, seed)
+    family, info = _family(values, MULTIFILE_PAIRS, MULTIFILE_METRICS, seed)
+    for candidate, base in MULTIFILE_PAIRS:
+        pair = f"{candidate} - {base}"
+        for name in MULTIFILE_METRICS:
+            if name not in family.get(pair, {}):
+                family.setdefault(pair, {})[name] = {"p": 1.0, "p_holm": 1.0}
+    return family, info
 
 
 def _family(values: Any, pairs: tuple[tuple[str, str], ...], metrics: tuple[str, ...],

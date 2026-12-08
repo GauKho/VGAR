@@ -128,6 +128,22 @@ def test_multifile_family_uses_only_multi_file_tasks(tmp_path):
     assert summary["multifile_family"]["size"] == 2 and summary["multifile_family"]["missing"] == []
 
 
+def test_multifile_missing_cell_stays_in_family_with_p_one(tmp_path):
+    (tmp_path / "tasks").mkdir()
+    _write(tmp_path / "tasks", "mf", {"task_trace": 0.0, "task_trace_expand": 1.0},
+           is_multi_file=True, metrics=("file_all_gold@10",))   # packed_all_gold_files_in_context absent for both arms
+    _write(tmp_path / "tasks", "single", {"task_trace": 1.0, "task_trace_expand": 0.0},
+           is_multi_file=False, metrics=("file_all_gold@10", "packed_all_gold_files_in_context"))   # single-file
+    summary = run.summarize(tmp_path)
+    pair = summary["multifile"]["task_trace_expand - task_trace"]
+    cell = pair["packed_all_gold_files_in_context"]
+    assert cell["p"] == 1.0 and cell["p_holm"] == 1.0
+    assert "mean_delta" not in cell and "ci95" not in cell
+    assert pair["file_all_gold@10"]["mean_delta"] == 1.0   # present cell unaffected; single-file task excluded
+    assert summary["multifile_family"]["size"] == 2
+    assert "task_trace_expand - task_trace|packed_all_gold_files_in_context" in summary["multifile_family"]["missing"]
+
+
 def test_arm_flags_json_merges_into_arm_flags(tmp_path):
     path = tmp_path / "grid_1.json"
     path.write_text(json.dumps({"task_trace_expand": {"expansion_seeds": 3, "expansion_decay": 0.8},
