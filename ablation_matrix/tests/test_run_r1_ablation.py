@@ -12,10 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import run_r1_ablation as run
 
 
-def _write(directory: Path, instance_id: str, values: dict[str, float]) -> None:
-    arms = {arm: {"metrics": {"file_recall@5": value, "component_recall@5": value}} for arm, value in values.items()}
-    (directory / f"{instance_id}.json").write_text(json.dumps({"instance_id": instance_id, "status": "SUCCEEDED",
-                                                               "arms": arms}), encoding="utf-8")
+def _write(directory: Path, instance_id: str, values: dict[str, float], *,
+           is_multi_file: bool | None = None,
+           metrics: tuple[str, ...] = ("file_recall@5", "component_recall@5")) -> None:
+    arms = {arm: {"metrics": {name: value for name in metrics}} for arm, value in values.items()}
+    data = {"instance_id": instance_id, "status": "SUCCEEDED", "arms": arms}
+    if is_multi_file is not None:
+        data["is_multi_file"] = is_multi_file
+    (directory / f"{instance_id}.json").write_text(json.dumps(data), encoding="utf-8")
 
 
 def test_summary_reports_every_pair(tmp_path):
@@ -81,6 +85,60 @@ def test_arms_option_runs_only_those_graph_arms_and_no_text():
     assert run.arms_for(run.parse_args(base)) == (run.GRAPH_ARMS, True)
     with pytest.raises(SystemExit):
         run.parse_args(base + ["--arms", "no_such_arm"])
+
+
+def test_task_result_records_is_multi_file(tmp_path, monkeypatch):
+    # Only the flag recording is under test: every heavy collaborator is replaced so no graph is built.
+    patch = "--- a/pkg/mod.py\n+++ b/pkg/mod.py\n@@ -1 +1 @@\n-x = 1\n+x = 2\n"
+    row = {"instance_id": "t", "repo": "o/r", "base_commit": "c" * 40, "problem_statement": "fix it",
+           "gold_patch_path": "gold.patch", "patch_hash": run.runner.sha256(patch),
+           "query_hash": run.runner.sha256("fix it"), "is_multi_file": True}
+    (tmp_path / "gold.patch").write_text(patch, encoding="utf-8")
+    monkeypatch.setattr(run, "read_repository_sources",
+                        lambda row, root, network: ({}, {"cache_path": tmp_path / "archive.tgz"}))
+    monkeypatch.setattr(run, "extract_python_tree", lambda *args, **kwargs: {})
+    monkeypatch.setattr(run.runner, "load_or_build_graph",
+                        lambda *args, **kwargs: ({"nodes": [], "edges": []},
+                                                 {"build_seconds": 0.0, "nodes": 0, "edges": 0, "graph_version": "v"}))
+    monkeypatch.setattr(run, "variant_outputs", lambda *args, **kwargs: {
+        "task_trace": {"candidates": [], "anchors": [], "seconds": 0.0, "context": {}}})
+    monkeypatch.setattr(run, "evaluate_graph_task", lambda *args, **kwargs: {
+        "status": "SUCCEEDED", "gold": {"gold_files": []},
+        "arms": {"task_trace": {"metrics": {}, "ranked": []}}})
+    monkeypatch.setattr(run, "native_context_metrics", lambda *args, **kwargs: {})
+    monkeypatch.setattr(run, "component_metrics", lambda *args, **kwargs: {})
+    args = run.parse_args(["root", "m.json", "--out", "o", "--allow-fallback-counter",
+                           "--arms", "task_trace", "--offline"])
+    result = run.evaluate_task(tmp_path, row, args, "h", lambda text: len(text), "test")
+    assert result["is_multi_file"] is True
+
+
+def test_multifile_family_uses_only_multi_file_tasks(tmp_path):
+    (tmp_path / "tasks").mkdir()
+    metrics = run.MULTIFILE_METRICS
+    better = {"task_trace": 0.0, "task_trace_expand": 1.0}   # expand wins by 1.0
+    worse = {"task_trace": 1.0, "task_trace_expand": 0.0}    # expand loses by 1.0
+    _write(tmp_path / "tasks", "mf_a", better, is_multi_file=True, metrics=metrics)
+    _write(tmp_path / "tasks", "mf_b", better, is_multi_file=True, metrics=metrics)
+    _write(tmp_path / "tasks", "single", worse, is_multi_file=False, metrics=metrics)
+    summary = run.summarize(tmp_path)
+    pair = summary["multifile"]["task_trace_expand - task_trace"]
+    assert set(pair) == set(metrics)
+    assert pair["file_all_gold@10"]["mean_delta"] == 1.0 and "p_holm" in pair["file_all_gold@10"]
+    assert summary["multifile_family"]["size"] == 2 and summary["multifile_family"]["missing"] == []
+
+
+def test_arm_flags_json_merges_into_arm_flags(tmp_path):
+    path = tmp_path / "grid_1.json"
+    path.write_text(json.dumps({"task_trace_expand": {"expansion_seeds": 3, "expansion_decay": 0.8},
+                                "task_trace": {"max_hops": 3}}), encoding="utf-8")
+    base = ["root", "m.json", "--out", "o", "--allow-fallback-counter", "--use-variable-references"]
+    flags = run.arm_flags(run.parse_args(base + ["--arm-flags-json", str(path)]))
+    assert flags["task_trace"] == {"use_variable_references": True, "max_hops": 3}
+    assert flags["task_trace_expand"] == {"expansion_seeds": 3, "expansion_decay": 0.8}
+    path.write_text(json.dumps({"task_trace": {"use_variable_references": False}}), encoding="utf-8")
+    assert run.arm_flags(run.parse_args(base + ["--arm-flags-json", str(path)])) == {
+        "task_trace": {"use_variable_references": False}}
 
 
 def test_i1_multifile_summary_compares_graph_with_same_directory():

@@ -30,6 +30,13 @@ GRAPH_ARM_SPECS: dict[str, tuple[str, dict[str, Any], bool]] = {
     "arch_no_task_trace": ("symbols", {"use_component_dependents": True}, False),   # R-A1+arch
     "a3": ("overlay", {"use_component_dependents": True, "use_trace_component": True}, False),  # R-A3
     "task_trace_rt1": ("overlay", {"may_call_factor": 0.5}, False),             # R-A2 + RT1_CONFIG
+    "task_trace_hops3": ("overlay", {"max_hops": 3}, False),                    # R-A2 with one more hop
+    # Configuration-identical to a3; the multifile report uses it as a consistency check.
+    "task_trace_rt1_flags": ("overlay", {"use_component_dependents": True, "use_trace_component": True}, False),
+    # Second-round result expansion (spec 2026-12-08 §4); the dev grid overrides seeds/decay/boost per run.
+    "task_trace_expand": ("overlay", {"use_result_expansion": True, "expansion_seeds": 10, "expansion_decay": 0.5,
+                                      "expansion_relations": ("CALLS", "CALLERS", "MAY_CALL", "MAY_CALLED_BY"),
+                                      "expansion_boost_existing": True}, False),
 }
 GRAPH_ARMS = tuple(GRAPH_ARM_SPECS)
 AST_EDGES = frozenset({"CONTAINS", "HAS_METHOD", "HAS_CALLSITE"})

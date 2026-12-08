@@ -94,7 +94,11 @@ PRIMARY_METRICS = ("file_recall@1", "file_recall@5", "function_recall@5", "funct
 METRICS = ("file_recall@1", "file_recall@3", "file_recall@5", "file_recall@10", "function_recall@1",
            "function_recall@3", "function_recall@5", "function_recall@10", "file_mrr", "function_mrr",
            "packed_gold_file_in_context", "packed_gold_function_in_context", "packed_frontier_in_context", "context_tokens",
-           "component_recall@1", "component_recall@3", "component_recall@5", "component_mrr")
+           "component_recall@1", "component_recall@3", "component_recall@5", "component_mrr",
+           "file_all_gold@10", "packed_all_gold_files_in_context")
+# Multi-file tasks only (spec 2026-12-08 §4): does the arm reach every gold file at all?
+MULTIFILE_PAIRS = (("task_trace_expand", "task_trace"),)
+MULTIFILE_METRICS = ("file_all_gold@10", "packed_all_gold_files_in_context")
 
 
 def _text_arm(record: Any, gold: dict[str, Any], document: dict[str, Any], budget: int, counter: Any,
@@ -106,9 +110,32 @@ def _text_arm(record: Any, gold: dict[str, Any], document: dict[str, Any], budge
     return {"rank_hash": record.rank_hash, "ranked": detail["items"][:100], "meta": record.meta, "metrics": metrics}
 
 
-def arm_flags(args: argparse.Namespace) -> dict[str, dict[str, bool]]:
-    """Extra retrieval flags per arm: --use-variable-references applies to task_trace only (spec 2026-11-15 §5)."""
-    return {"task_trace": {"use_variable_references": True}} if args.use_variable_references else {}
+def arm_flags(args: argparse.Namespace) -> dict[str, dict[str, Any]]:
+    """Extra retrieval flags per arm.
+
+    ``--use-variable-references`` applies to task_trace only (spec 2026-11-15 §5); ``--arm-flags-json`` is merged
+    over that (and over any arm's spec flags), so the JSON wins.
+    """
+    flags: dict[str, dict[str, Any]] = (
+        {"task_trace": {"use_variable_references": True}} if args.use_variable_references else {})
+    for arm, overrides in (args.arm_flags_json or {}).items():
+        flags.setdefault(arm, {}).update(overrides)
+    return flags
+
+
+def _arm_flags_json(value: str) -> dict[str, dict[str, Any]]:
+    """``--arm-flags-json``: a JSON object ``{arm: {field: value}}``, every arm from ``GRAPH_ARM_SPECS``."""
+    path = Path(value)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise argparse.ArgumentTypeError(f"{value}: {error}") from error
+    if not isinstance(data, dict) or any(not isinstance(overrides, dict) for overrides in data.values()):
+        raise argparse.ArgumentTypeError(f"{value}: expected a JSON object of {{arm: {{field: value}}}}")
+    unknown = sorted(set(data) - set(GRAPH_ARMS))
+    if unknown:
+        raise argparse.ArgumentTypeError(f"{value}: unknown graph arm(s) {unknown}")
+    return data
 
 
 def arms_for(args: argparse.Namespace) -> tuple[tuple[str, ...], bool]:
@@ -217,6 +244,7 @@ def evaluate_task(root: Path, row: dict[str, Any], args: argparse.Namespace, bui
     provenance = layers_and_flags(args, document)
     if provenance is not None:
         result["layers_and_flags"] = provenance
+    result["is_multi_file"] = bool(row["is_multi_file"])
     return result
 
 
@@ -312,12 +340,35 @@ def summarize(out: Path, seed: int = 0) -> dict[str, Any]:
         else:
             pairs_missing.append(f"{candidate} - {base}")
     primary, family = _primary(values, seed)
+    multifile, multifile_family = _multifile(done, seed)
     return {"succeeded": len(done), "failed": failed, "means": means, "pairs": pairs, "pairs_missing": pairs_missing,
-            "primary": primary, "primary_family": family, "secondary": _secondary(done, seed)}
+            "primary": primary, "primary_family": family, "multifile": multifile,
+            "multifile_family": multifile_family, "secondary": _secondary(done, seed)}
 
 
 def _primary(values: Any, seed: int) -> tuple[dict[str, dict[str, dict[str, Any]]], dict[str, Any]]:
-    """Pre-registered pairs with bootstrap p and Holm over the whole fixed family (pairs x metrics).
+    """Pre-registered pairs with bootstrap p and Holm over the whole fixed family (pairs x metrics)."""
+    return _family(values, PRIMARY_PAIRS, PRIMARY_METRICS, seed)
+
+
+def _multifile(done: dict[str, Any], seed: int) -> tuple[dict[str, dict[str, dict[str, Any]]], dict[str, Any]]:
+    """Pre-registered multi-file family, over succeeded tasks whose saved result says ``is_multi_file``.
+
+    A result without the field is excluded, never guessed. Holm covers exactly ``MULTIFILE_PAIRS`` x
+    ``MULTIFILE_METRICS``, so the family never shrinks with the dev set.
+    """
+    multi = {i for i, d in done.items() if d.get("is_multi_file") is True}
+
+    def values(arm: str, name: str) -> dict[str, float]:
+        return {i: v for i, d in done.items()
+                if i in multi and (v := d["arms"].get(arm, {}).get("metrics", {}).get(name)) is not None}
+
+    return _family(values, MULTIFILE_PAIRS, MULTIFILE_METRICS, seed)
+
+
+def _family(values: Any, pairs: tuple[tuple[str, str], ...], metrics: tuple[str, ...],
+            seed: int) -> tuple[dict[str, dict[str, dict[str, Any]]], dict[str, Any]]:
+    """Bootstrap p and Holm over a whole fixed family (pairs x metrics).
 
     A pre-registered cell without data stays in the family with p = 1, so a missing arm never shrinks the Holm
     correction; ``family`` lists the size and the missing cells.
@@ -325,8 +376,8 @@ def _primary(values: Any, seed: int) -> tuple[dict[str, dict[str, dict[str, Any]
     cells: dict[tuple[str, str], dict[str, Any]] = {}
     pvalues: dict[str, float] = {}
     missing: list[str] = []
-    for candidate, base in PRIMARY_PAIRS:
-        for name in PRIMARY_METRICS:
+    for candidate, base in pairs:
+        for name in metrics:
             key = f"{candidate} - {base}|{name}"
             cand, ref = values(candidate, name), values(base, name)
             deltas = [cand[i] - ref[i] for i in sorted(cand.keys() & ref.keys())]
@@ -338,10 +389,10 @@ def _primary(values: Any, seed: int) -> tuple[dict[str, dict[str, dict[str, Any]
                                                     "ci95": _bootstrap(deltas, seed), "p": bootstrap_p(deltas, seed)}
             pvalues[key] = cells[f"{candidate} - {base}", name]["p"]
     adjusted = holm_adjust(pvalues)
-    primary: dict[str, dict[str, dict[str, Any]]] = {}
+    family: dict[str, dict[str, dict[str, Any]]] = {}
     for (pair, name), cell in cells.items():
-        primary.setdefault(pair, {})[name] = {**cell, "p_holm": adjusted[f"{pair}|{name}"]}
-    return primary, {"size": len(pvalues), "missing": missing}
+        family.setdefault(pair, {})[name] = {**cell, "p_holm": adjusted[f"{pair}|{name}"]}
+    return family, {"size": len(pvalues), "missing": missing}
 
 
 def _secondary(done: dict[str, Any], seed: int) -> dict[str, Any]:
@@ -441,6 +492,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
 
     add_layer_options(parser)
     parser.add_argument("--arms", help="comma-separated graph arms to run (tuning); skips the text baselines")
+    parser.add_argument("--arm-flags-json", type=_arm_flags_json, metavar="PATH",
+                        help="JSON {arm: {field: value}} merged over each arm's RetrievalConfig flags (grid runs)")
     parser.add_argument("--node", default="node", help="Node executable for SCIP / LSP")
     parser.add_argument("--scip-entry", type=Path, help="scip-python index.js; turns the SCIP resolver on")
     parser.add_argument("--scip-timeout", type=float, default=900, help="seconds for SCIP indexing per task")
