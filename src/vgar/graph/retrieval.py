@@ -38,11 +38,11 @@ RESOURCE_LIMIT_CANDIDATES = 6000
 # Dependency relations: walked first, carry issue relevance along paths. MAY_CALL is a guessed call (§6.4).
 _SEMANTIC_RELATIONS = frozenset({"CALLS", "CALLERS", "MAY_CALL", "MAY_CALLED_BY", "TESTS", "TESTED_BY",
                                  "MEMBER_REFERENCE", "MEMBER_REFERENCED_BY"})
-# Every forward and reverse relation name that _index_relations can emit (plus COMPONENT_DEPENDENT).
+# Every forward and reverse relation name that _index_relations can emit, i.e. every name adjacency stores.
 _RELATIONS = frozenset({"CALLS", "CALLERS", "IMPORTS", "IMPORTED_BY", "MAY_CALL", "MAY_CALLED_BY",
                         "MEMBER_REFERENCE", "MEMBER_REFERENCED_BY", "CONTAINS", "CONTAINED_BY", "TESTS",
                         "TESTED_BY", "INHERITS", "SUBCLASS", "REFERENCES", "REFERENCED_BY", "SOURCE_CONTAINS",
-                        "SOURCE_FILE", "COMPONENT_DEPENDENT"})
+                        "SOURCE_FILE"})
 
 
 @dataclass(frozen=True)
