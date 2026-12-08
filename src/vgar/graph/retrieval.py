@@ -38,6 +38,11 @@ RESOURCE_LIMIT_CANDIDATES = 6000
 # Dependency relations: walked first, carry issue relevance along paths. MAY_CALL is a guessed call (§6.4).
 _SEMANTIC_RELATIONS = frozenset({"CALLS", "CALLERS", "MAY_CALL", "MAY_CALLED_BY", "TESTS", "TESTED_BY",
                                  "MEMBER_REFERENCE", "MEMBER_REFERENCED_BY"})
+# Every forward and reverse relation name that _index_relations can emit (plus COMPONENT_DEPENDENT).
+_RELATIONS = frozenset({"CALLS", "CALLERS", "IMPORTS", "IMPORTED_BY", "MAY_CALL", "MAY_CALLED_BY",
+                        "MEMBER_REFERENCE", "MEMBER_REFERENCED_BY", "CONTAINS", "CONTAINED_BY", "TESTS",
+                        "TESTED_BY", "INHERITS", "SUBCLASS", "REFERENCES", "REFERENCED_BY", "SOURCE_CONTAINS",
+                        "SOURCE_FILE", "COMPONENT_DEPENDENT"})
 
 
 @dataclass(frozen=True)
@@ -62,6 +67,12 @@ class RetrievalConfig:
     # Spec 2026-11-15 §4: variables an anchor reads and their other readers (needs tree-sitter-graph reader edges).
     use_variable_references: bool = False
     variable_co_readers: int = 3
+    # Spec 2026-12-08: second-round expansion from the first round's results, off by default.
+    use_result_expansion: bool = False
+    expansion_seeds: int = 5
+    expansion_decay: float = 0.5
+    expansion_relations: tuple[str, ...] = ()
+    expansion_boost_existing: bool = False
 
     def __post_init__(self) -> None:
         for name, value, minimum in (("max_hops", self.max_hops, 0),
@@ -98,6 +109,20 @@ class RetrievalConfig:
             raise InvalidLimitError("variable_co_readers must be an integer >= 0")
         if not _number(self.may_call_factor) or not 0 <= self.may_call_factor <= 1:
             raise InvalidQueryError("may_call_factor must be within [0, 1]")
+        if any(not isinstance(flag, bool) for flag in (
+            self.use_result_expansion, self.expansion_boost_existing,
+        )):
+            raise InvalidQueryError("expansion flags must be booleans")
+        if (isinstance(self.expansion_seeds, bool) or not isinstance(self.expansion_seeds, int)
+                or self.expansion_seeds < 1):
+            raise InvalidLimitError("expansion_seeds must be an integer >= 1")
+        if not _number(self.expansion_decay) or not 0 < self.expansion_decay <= 1:
+            raise InvalidQueryError("expansion_decay must be within (0, 1]")
+        if not isinstance(self.expansion_relations, tuple) or any(
+            not isinstance(relation, str) or relation not in _RELATIONS
+            for relation in self.expansion_relations
+        ):
+            raise InvalidQueryError("expansion_relations must be a tuple of known relation names")
 
 
 RT1_FLAG_DEFAULTS: dict[str, object] = {
@@ -105,6 +130,9 @@ RT1_FLAG_DEFAULTS: dict[str, object] = {
     "use_trace_component": False, "public_api_from_ports": False,
     # Later opt-in flags follow the same rule (spec 2026-11-15 §4).
     "use_variable_references": False, "variable_co_readers": 3,
+    # Second-round expansion (spec 2026-12-08 §4): same rule.
+    "use_result_expansion": False, "expansion_seeds": 5, "expansion_decay": 0.5,
+    "expansion_relations": (), "expansion_boost_existing": False,
 }
 READS_RULE = "python.layer1.reads.v1"
 
