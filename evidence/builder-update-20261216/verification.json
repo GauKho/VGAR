@@ -1,0 +1,31 @@
+{
+  "status": "LATEST_MERGED_BUILDER_VERIFIED",
+  "builder_commit": "874b6f8071fa6a75f767049696068e7bf0dfdd87",
+  "snapshot": "D:\\Project\\CAPSTONES\\repository-graph-viewer\\snapshots\\meridian-vgar-874b6f80-20261216",
+  "nodes": 128078,
+  "edges": 196409,
+  "analyzed_files": 1932,
+  "previous_existing_files_and_input_unchanged": 42,
+  "prior_inventory_missing_paths": 6551,
+  "prior_inventory_status": "PATHS_MISSING",
+  "prior_missing_groups": {
+    "folder-20261216-231850-596-3797ac2f": 230,
+    "library-example-verified": 12,
+    "meridian-large-20261216": 2028,
+    "meridian-large-20261216-fix": 2022,
+    "zip-20261216-225418-578-6bde41a0": 1,
+    "zip-20261216-230733-487-b97e9830": 230,
+    "zip-20261216-231917-432-b091d3f4": 2028
+  },
+  "tests_passed": 39,
+  "model_calls": 0,
+  "docker_calls": 0,
+  "source_mode": {
+    "resolver": "static",
+    "scip": "off",
+    "lsp": "off",
+    "tsg": "off",
+    "joern": "off",
+    "jarvis": "off"
+  }
+}

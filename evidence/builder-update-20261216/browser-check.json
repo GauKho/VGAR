@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "initial": {
+    "nodes": 24,
+    "edges": 27,
+    "anchor": "vgar:Meridian:python:class:benchmark/benchlib.py:benchmark.benchlib.Op",
+    "mode": "neighborhood",
+    "totalNodes": 128078,
+    "totalEdges": 196409
+  },
+  "interaction": {
+    "status": {
+      "nodes": 80,
+      "edges": 66,
+      "anchor": "vgar:Meridian:python:class:benchmark/benchlib.py:benchmark.benchlib.Op",
+      "mode": "overview",
+      "totalNodes": 128078,
+      "totalEdges": 196409
+    },
+    "searchResults": "pricingComponent · pricingModule · benchmark/gen/contexts/pricing.pypricingModule · meridian/pricing/__init__.pypricingModule · tests/unit/pricing/__init__.pyPricingControllerClass · meridian/pricing/api/router.pyPricingErrorClass · meridian/pricing/errors.pyPricingOverviewClass · meridian/pricing/overview.pypricing_floor_tableFunction · benchmark/gen/emit_tables.py4887 kết quả · hiển thị tối đa 8",
+    "repository": "Meridian"
+  },
+  "jsErrors": [],
+  "externalRequests": []
+}
