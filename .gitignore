@@ -1,0 +1,12 @@
+﻿# Generated runtime and snapshots stay local; see README for setup.
+runtimes/
+snapshots/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+.env
+.env.*
